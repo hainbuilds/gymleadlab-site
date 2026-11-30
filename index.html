@@ -35,10 +35,23 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--night) radial-gradient(ellipse 90% 60% at 50% 115%, rgba(62,123,250,.5), transparent 70%); background-attachment: fixed; color: var(--paper); font-family: var(--f-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--f-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
 a { color: var(--text); }
 a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
-.shell { min-height: 100%; display: flex; flex-direction: column; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+/* background motion: a slowly drifting blue glow, a faint lime glow, and thin 18° lines that move to the right,
+   like the logo. All behind the content, never under the pointer, and still when the visitor prefers less motion. */
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.glow { position: absolute; border-radius: 50%; filter: blur(60px); will-change: transform; }
+.glow.blue { width: 90vmax; height: 60vmax; left: 50%; bottom: -38vmax; margin-left: -45vmax; background: radial-gradient(closest-side, rgba(62,123,250,.55), transparent); animation: drift-a 26s ease-in-out infinite alternate; }
+.glow.lime { width: 40vmax; height: 40vmax; right: -12vmax; top: -14vmax; background: radial-gradient(closest-side, rgba(198,244,50,.09), transparent); animation: drift-b 34s ease-in-out infinite alternate; }
+.lines { position: absolute; top: -10%; bottom: -10%; left: -30%; right: -30%; transform: skewX(-18deg); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); }
+.lines::before { content: ""; position: absolute; inset: 0 -160px 0 -160px; background: repeating-linear-gradient(90deg, rgba(148,163,184,.13) 0 1px, transparent 1px 160px); animation: slide 40s linear infinite; will-change: transform; }
+@keyframes drift-a { from { transform: translate3d(-6vmax, 0, 0) scale(1); } to { transform: translate3d(6vmax, -3vmax, 0) scale(1.08); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-8vmax, 6vmax, 0); } }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(160px); } }
+@media (prefers-reduced-motion: reduce) { .glow, .lines::before { animation: none; } }
+
+.shell { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
 .top, .foot { width: 100%; max-width: 1200px; margin: 0 auto; }
 .lockup { display: inline-flex; align-items: center; gap: .3em; font-family: var(--f-logo); font-weight: 700; letter-spacing: -.025em; line-height: 1; white-space: nowrap; color: var(--paper); text-decoration: none; font-size: 1.1rem; }
 .lockup svg { width: 1.55em; height: 1.13em; flex: none; margin-right: .1em; }
@@ -105,6 +118,12 @@ body:has(#privacy:target) .center { display: none; }
   </defs>
 </svg>
 
+<div class="bg" aria-hidden="true">
+  <div class="glow blue"></div>
+  <div class="glow lime"></div>
+  <div class="lines"></div>
+</div>
+
 <div class="shell">
   <header class="top">
     <a class="lockup" href="#top" aria-label="Gym Lead Lab"><svg aria-hidden="true"><use href="#mark-sig"/></svg>Gym Lead<span class="tag"><span>Lab</span></span></a>
@@ -137,7 +156,7 @@ body:has(#privacy:target) .center { display: none; }
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
         <div class="done" id="done" hidden><b>Köszönjük, megkaptuk!</b><span>Hamarosan hívunk, és átbeszéljük, hogyan tudunk segíteni.</span></div>
         <p class="msg" id="msg" role="status" aria-live="polite"></p>
-        <p class="fine" id="fine">Két gyors lépés: e-mail, majd telefonszám. Felhívunk, és megnézzük, tudunk-e segíteni. <a href="#privacy">Adatvédelem</a></p>
+        <p class="fine" id="fine">Két gyors lépés: e-mail, majd telefonszám. Felhívunk, és kötelezettség nélkül átbeszéljük, tudunk-e segíteni. <a href="#privacy">Adatvédelem</a></p>
       </form>
     </div>
   </main>
@@ -188,7 +207,7 @@ document.documentElement.lang = 'hu';
     fine.querySelector('b').textContent = email.value.trim();
     fine.querySelector('#back').addEventListener('click', () => {
       step2.hidden = true; step1.hidden = false; email.focus();
-      fine.innerHTML = 'Két gyors lépés: e-mail, majd telefonszám. Felhívunk, és megnézzük, tudunk-e segíteni. <a href="#privacy">Adatvédelem</a>';
+      fine.innerHTML = 'Két gyors lépés: e-mail, majd telefonszám. Felhívunk, és kötelezettség nélkül átbeszéljük, tudunk-e segíteni. <a href="#privacy">Adatvédelem</a>';
     });
     phone.focus();
   }
