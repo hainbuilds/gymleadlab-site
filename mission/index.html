@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Küldetésünk | Gym Lead Lab</title>
+<meta name="description" content="Hain Särg, a Gym Lead Lab alapítója arról, miért hozta létre a céget: hogy többen válasszák az edzőtermet a kanapé helyett.">
+<meta property="og:title" content="Küldetésünk | Gym Lead Lab">
+<meta property="og:description" content="Hogy többen válasszák az edzőtermet a kanapé helyett. Hain Särg, alapító.">
+<meta property="og:image" content="https://gymleadlab.eu/og.png">
+<meta property="og:url" content="https://gymleadlab.eu/mission/">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+</head>
+<body>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@700;800&display=swap">
+<style>
+/* Mission page: same night background and brand as the homepage. A founder's letter in one readable column,
+   Hungarian by default with an English switch (?lang=en). Neon lime only on the button. */
+:root {
+  --night: #0B0F1A;
+  --night-2: #121A2B;
+  --paper: #FFFFFF;
+  --navy: #0C1A31;
+  --blue: #3E7BFA;
+  --signal: #C6F432;
+  --slate: #94A3B8;
+  --text: #DCE3EE;
+  --f-sans: "Geist", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --f-logo: "Sora", var(--f-sans);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--f-sans); font-size: 1.0625rem; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--text); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
+
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.glow { position: absolute; border-radius: 50%; filter: blur(60px); will-change: transform; }
+.glow.blue { width: 90vmax; height: 60vmax; left: 50%; bottom: -44vmax; margin-left: -45vmax; background: radial-gradient(closest-side, rgba(62,123,250,.45), transparent); animation: drift-a 26s ease-in-out infinite alternate; }
+.glow.lime { width: 40vmax; height: 40vmax; right: -12vmax; top: -14vmax; background: radial-gradient(closest-side, rgba(198,244,50,.08), transparent); animation: drift-b 34s ease-in-out infinite alternate; }
+@keyframes drift-a { from { transform: translate3d(-6vmax, 0, 0) scale(1); } to { transform: translate3d(6vmax, -3vmax, 0) scale(1.08); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-8vmax, 6vmax, 0); } }
+@media (prefers-reduced-motion: reduce) { .glow { animation: none; } }
+
+.shell { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.top, .foot { width: 100%; max-width: 1200px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lockup { display: inline-flex; align-items: center; gap: .3em; font-family: var(--f-logo); font-weight: 700; letter-spacing: -.025em; line-height: 1; white-space: nowrap; color: var(--paper); text-decoration: none; font-size: 1.1rem; }
+.lockup svg { width: 1.55em; height: 1.13em; flex: none; margin-right: .1em; }
+.tag { display: inline-block; background: var(--signal); color: var(--navy); font-family: var(--f-logo); font-weight: 800; font-size: .7em; line-height: 1.15; padding: .04em .42em .08em; margin-left: .12em; transform: skewX(-20deg); }
+.tag > span { display: inline-block; transform: skewX(20deg); }
+
+.lang { display: inline-flex; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 3px; background: var(--night-2); }
+.lang a { font-size: .78rem; font-weight: 600; color: var(--slate); text-decoration: none; padding: 4px 10px; border-radius: 999px; }
+.lang a[aria-current="true"] { background: rgba(148,163,184,.18); color: var(--paper); }
+
+main { flex: 1; width: 100%; max-width: 680px; margin: 0 auto; padding-block: clamp(40px, 9vh, 96px) clamp(40px, 8vh, 80px); }
+.kicker { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 500; color: var(--signal); }
+.kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(198,244,50,.15); }
+h1 { margin: 16px 0 0; font-size: clamp(2.1rem, 6vw, 3.4rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+h1 span { color: var(--blue); }
+
+.author { display: flex; align-items: center; gap: 14px; margin: 36px 0 32px; }
+.author img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--night-2); border: 1px solid rgba(148,163,184,.25); flex: none; }
+.author b { display: block; font-weight: 600; color: var(--paper); }
+.author span { display: block; font-size: .88rem; color: var(--slate); }
+
+.letter p { margin: 0; color: var(--text); text-wrap: pretty; }
+.letter p + p { margin-top: 18px; }
+.letter p.lead { font-size: 1.2rem; color: var(--paper); line-height: 1.5; }
+.letter h2 { margin: 40px 0 14px; font-size: 1.35rem; line-height: 1.25; letter-spacing: -.025em; font-weight: 600; color: var(--paper); }
+.letter strong { color: var(--paper); font-weight: 600; }
+
+/* gap chart: share of the population with a gym membership, US vs Europe. One measure, two bars on one 0-30% scale;
+   Europe in brand blue (the point of the story), the US in slate as the reference. Names and values are written out. */
+.gap { margin: 28px 0 8px; background: var(--night-2); border: 1px solid rgba(148,163,184,.2); border-radius: 20px; padding: 22px 22px 18px; }
+.gap h3 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--paper); letter-spacing: -.01em; }
+.gap .sub { margin: 2px 0 18px; font-size: .85rem; color: var(--slate); }
+.bars { display: grid; gap: 14px; }
+.bar { display: grid; gap: 6px; }
+.bar .lbl { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .92rem; color: var(--text); }
+.bar .lbl b { font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; color: var(--paper); }
+.bar .track { position: relative; height: 14px; border-radius: 0 4px 4px 0; background: rgba(148,163,184,.08); }
+.bar .fill { position: absolute; inset: 0 auto 0 0; border-radius: 0 4px 4px 0; background: var(--slate); }
+.bar.eu .fill { background: var(--blue); }
+.bar .meta { font-size: .78rem; color: var(--slate); }
+.gap .src { margin: 16px 0 0; font-size: .74rem; line-height: 1.45; color: var(--slate); }
+.gap .src a { color: var(--slate); }
+
+.sign { margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(148,163,184,.18); }
+.sign .name { font-family: var(--f-logo); font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em; color: var(--paper); }
+.sign .role { font-size: .88rem; color: var(--slate); }
+
+.cta { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; background: var(--night-2); border: 1px solid rgba(148,163,184,.2); border-radius: 20px; padding: 20px 22px; }
+.cta p { margin: 0; flex: 1 1 260px; color: var(--text); font-size: .98rem; }
+.btn { flex: none; display: inline-block; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: 11px 20px; background: var(--signal); color: var(--navy); text-decoration: none; white-space: nowrap; }
+.btn:hover { filter: brightness(1.05); }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .8rem; color: var(--slate); }
+.foot a { color: var(--slate); }
+.foot nav { display: flex; gap: 16px; }
+
+[data-lang] { display: none; }
+html[lang="hu"] [data-lang="hu"], html[lang="en"] [data-lang="en"] { display: revert; }
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mark-sig" viewBox="0 0 66 48">
+      <g transform="translate(14 0) skewX(-18)" fill="currentColor"><rect x="0" y="8" width="7" height="34"/><rect x="0" y="8" width="17" height="7"/><rect x="0" y="35" width="17" height="7"/><rect x="10" y="24" width="7" height="18"/><rect x="8" y="24" width="9" height="6"/><rect x="21" y="8" width="7" height="34"/><rect x="21" y="35" width="11" height="7"/><rect x="35" y="2" width="7" height="40"/><rect x="35" y="35" width="11" height="7"/></g>
+      <circle cx="61" cy="5" r="4" fill="#C6F432"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true">
+  <div class="glow blue"></div>
+  <div class="glow lime"></div>
+</div>
+
+<div class="shell">
+  <header class="top">
+    <a class="lockup" href="/" aria-label="Gym Lead Lab"><svg aria-hidden="true"><use href="#mark-sig"/></svg>Gym Lead<span class="tag"><span>Lab</span></span></a>
+    <nav class="lang" aria-label="Nyelv / Language">
+      <a href="?lang=hu" data-set="hu" lang="hu">HU</a>
+      <a href="?lang=en" data-set="en" lang="en">EN</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hungarian -->
+    <article data-lang="hu" lang="hu">
+      <span class="kicker"><i aria-hidden="true"></i>Küldetésünk</span>
+      <h1>Hogy többen válasszák az edzőtermet <span>a kanapé helyett.</span></h1>
+
+      <div class="author">
+        <img src="hain-sarg.png" alt="Hain Särg" width="64" height="64">
+        <div><b>Hain Särg</b><span>Alapító, Gym Lead Lab</span></div>
+      </div>
+
+      <div class="letter">
+        <p class="lead">Szia, Hain Särg vagyok. Szenvedélyesen szeretem a sportot, és minden nap edzek. Ezt a céget egyetlen céllal hoztam létre: hogy minél több embernek segítsek legyőzni a félelmet, ami visszatartja attól, hogy elmenjen az edzőterembe.</p>
+        <p>Nyolc évet dolgoztam értékesítésben, és megtanultam úgy értékesíteni, hogy az emberek kedvet kapjanak, és ne hagyják abba. A legjobb példa erre Oliver. Facebookon írt nekem, és addig soha nem járt edzőterembe. Elkezdtünk együtt edzeni, és közben barátok lettünk. Ez egy éve volt, és azóta is rendszeresen edz. Amikor három hónapra az Egyesült Államokba utaztam, egyedül is tovább járt. Ezt szeretném sokkal több embernek, és ezt csinálja ez a cég.</p>
+        <p>Az egész lényege egyszerű: minél több ember járjon edzőterembe, és dolgozzon edzővel. Ezért hoztuk létre ezt a <strong>labort</strong>: azt vizsgáljuk, mi működik a gyakorlatban, és ezzel segítünk az edzőterem-tulajdonosoknak elérni a saját céljaikat. Tudjuk, hogy egy vállalkozásnak nyereségesnek is kell lennie. Segítünk nyereséges edzőtermet építeni, hogy egyre több vendéget tudj kiszolgálni, és őket életük legjobb formájába hozni.</p>
+
+        <h2>Európa le van maradva</h2>
+        <p>Az Egyesült Államokban nagyjából minden negyedik ember tagja egy edzőteremnek. Európában csak minden tizenegyedik. A célom, hogy ez a különbség csökkenjen, és Európában is sokkal többen éljenek egészséges, aktív életet.</p>
+        <figure class="gap" aria-labelledby="gap-hu-title">
+          <h3 id="gap-hu-title">Edzőtermi tagok aránya a lakosságban, 2025</h3>
+          <p class="sub">Az USA-ban majdnem háromszor annyi ember jár edzőterembe, mint Európában.</p>
+          <div class="bars">
+            <div class="bar us" title="USA: 26,1% · 81 millió tag (2025)">
+              <div class="lbl"><span>Egyesült Államok</span><b>26,1%</b></div>
+              <div class="track"><div class="fill" style="width:87%"></div></div>
+              <div class="meta">81 millió tag</div>
+            </div>
+            <div class="bar eu" title="Európa: 9,3% · 75,5 millió tag (2025)">
+              <div class="lbl"><span>Európa</span><b>9,3%</b></div>
+              <div class="track"><div class="fill" style="width:31%"></div></div>
+              <div class="meta">75,5 millió tag</div>
+            </div>
+          </div>
+          <p class="src">Források: <a href="https://sgbonline.com/hfa-gym-membership-climbs-5-6-percent-in-2025/" rel="noopener">HFA, U.S. Health &amp; Fitness Consumer Report 2026</a> (6 év feletti lakosság); <a href="https://www.europeactive.eu/blog/press-corner-4/strong-growth-in-members-and-revenues-for-european-health-fitness-market-in-2025-140" rel="noopener">EuropeActive / Deloitte, European Health &amp; Fitness Market Report 2025</a> (teljes lakosság). A két felmérés kissé eltérően számol, de a különbség így is nagy.</p>
+        </figure>
+
+        <h2>„De nem lesz ettől tolakodó az értékesítés?”</h2>
+        <p>Értem az aggodalmat. A hírnév mindennél fontosabb, és senki sem akar az a tolakodó értékesítő lenni. Én soha nem így értékesítettem. <strong>A nem az nem.</strong> Amit az Egyesült Államokban tanultam, az az udvarias kitartás, és ezeket a bevált amerikai módszereket hozom át Európába.</p>
+
+        <div class="sign">
+          <div class="name">Hain Särg</div>
+          <div class="role">Alapító, Gym Lead Lab</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <p>Szeretnél több tagot az edzőtermedbe? Hagyd meg az elérhetőségedet, és felhívunk.</p>
+        <a class="btn" href="/#top">Jelentkezem</a>
+      </div>
+    </article>
+
+    <!-- English -->
+    <article data-lang="en" lang="en">
+      <span class="kicker"><i aria-hidden="true"></i>Our mission</span>
+      <h1>Help more people choose the gym <span>over the couch.</span></h1>
+
+      <div class="author">
+        <img src="hain-sarg.png" alt="Hain Särg" width="64" height="64">
+        <div><b>Hain Särg</b><span>Founder, Gym Lead Lab</span></div>
+      </div>
+
+      <div class="letter">
+        <p class="lead">Hey, my name is Hain Särg. I'm deeply passionate about fitness and I train every day. I created this company with one purpose: to help more people overcome the fear of going to the gym.</p>
+        <p>I've spent 8 years working in sales, and I've learned how to sell in a way that makes people want to keep going. The best example I have is Oliver. He messaged me on Facebook, and he had never been to a gym. We started training together and became friends along the way. That was a year ago, and he has trained regularly ever since. When I spent three months in the United States, he kept going on his own. That's what I want for a lot more people, and it's what this company does.</p>
+        <p>The whole idea is simple: more people going to the gym, and working with a coach while they're there. That's why we have this <strong>lab</strong>, where we study what actually works and use it to help gym owners reach their own goals. We understand that a business has to make a profit too. We help gym owners build a profitable business, so they can serve more and more people and help them get into the best shape of their lives.</p>
+
+        <h2>Europe is lagging behind</h2>
+        <p>In the United States, about one in four people belongs to a gym. In Europe, it's about one in eleven. My goal is to close that gap, so many more people in Europe live a healthy, active life.</p>
+        <figure class="gap" aria-labelledby="gap-en-title">
+          <h3 id="gap-en-title">Share of the population with a gym membership, 2025</h3>
+          <p class="sub">Nearly three times as many people go to the gym in the US as in Europe.</p>
+          <div class="bars">
+            <div class="bar us" title="United States: 26.1% · 81 million members (2025)">
+              <div class="lbl"><span>United States</span><b>26.1%</b></div>
+              <div class="track"><div class="fill" style="width:87%"></div></div>
+              <div class="meta">81 million members</div>
+            </div>
+            <div class="bar eu" title="Europe: 9.3% · 75.5 million members (2025)">
+              <div class="lbl"><span>Europe</span><b>9.3%</b></div>
+              <div class="track"><div class="fill" style="width:31%"></div></div>
+              <div class="meta">75.5 million members</div>
+            </div>
+          </div>
+          <p class="src">Sources: <a href="https://sgbonline.com/hfa-gym-membership-climbs-5-6-percent-in-2025/" rel="noopener">HFA, U.S. Health &amp; Fitness Consumer Report 2026</a> (population aged 6+); <a href="https://www.europeactive.eu/blog/press-corner-4/strong-growth-in-members-and-revenues-for-european-health-fitness-market-in-2025-140" rel="noopener">EuropeActive / Deloitte, European Health &amp; Fitness Market Report 2025</a> (total population). The two reports count slightly differently, but the gap is large either way.</p>
+        </figure>
+
+        <h2>"But won't sales hurt my reputation?"</h2>
+        <p>I get the worry. Reputation is everything, and nobody wants to be the pushy salesperson. That has never been the way I sell. <strong>No means no.</strong> Being politely persistent is exactly what I learned in the United States, and I'm bringing those best practices from the USA to the rest of Europe.</p>
+
+        <div class="sign">
+          <div class="name">Hain Särg</div>
+          <div class="role">Founder, Gym Lead Lab</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <p>Want more members in your gym? Leave your details and we'll give you a call.</p>
+        <a class="btn" href="/#top">Apply</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Gym Lead Lab · OÜ Eulers, <span data-lang="hu">Észtország</span><span data-lang="en">Estonia</span></span>
+    <nav>
+      <a href="/"><span data-lang="hu">Főoldal</span><span data-lang="en">Home</span></a>
+      <a href="/#privacy"><span data-lang="hu">Adatvédelem</span><span data-lang="en">Privacy</span></a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* Language: Hungarian by default; ?lang=en (or the switch) shows English and is remembered on this device. */
+(function () {
+  const meta = {
+    hu: { title: 'Küldetésünk | Gym Lead Lab' },
+    en: { title: 'Our mission | Gym Lead Lab' }
+  };
+  function apply(l) {
+    document.documentElement.lang = l;
+    document.title = meta[l].title;
+    document.querySelectorAll('.lang a').forEach((a) => a.setAttribute('aria-current', String(a.dataset.set === l)));
+  }
+  let lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'hu' && lang !== 'en') { try { lang = localStorage.getItem('gll-lang'); } catch (e) {} }
+  apply(lang === 'en' ? 'en' : 'hu');
+  document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const l = a.dataset.set;
+    apply(l);
+    try { localStorage.setItem('gll-lang', l); } catch (e2) {}
+    history.replaceState(null, '', '?lang=' + l);
+  }));
+})();
+</script>
+
+</body>
+</html>
