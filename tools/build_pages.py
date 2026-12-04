@@ -196,7 +196,7 @@ P = {
        ("Kas pean lepingu sõlmima?", "Pikka lepingut pole. Tingimused räägime läbi lühikese kõnega ja paneme enne algust kirja. Lõpetada võid igal ajal ja kõik tehtu jääb sulle."),
        ("Mis saab pärast seda, kui kontaktid jätsin?", "Helistame. Umbes veerand tunniga selgub, kas saame su klubi aidata. Kui saame, räägime tingimustest. Kui mitte, ütleme seda otse.")],
   last_h2="Tahad klubisse rohkem liikmeid?", last_lead="Jäta e-post ja number, helistame sulle.", last_cta="Soovin pakkumist",
-  mission_line="Vähem diivanit, rohkem trenni.",
+  mission_line="Trenni alustamist ei peaks keegi kartma.",
   privacy_h="Privaatsustingimused",
   privacy="""<p>Gym Lead Labi taga on OÜ Eulers (registrikood 14942836, Mäe tn 2a, Elva). Kontakt: hain.sarg@gmail.com</p>
       <h3>Mis andmeid kogume?</h3>
@@ -247,7 +247,7 @@ P = {
        ("Is there a contract?", "No long contract. We agree the terms on a short call and put them in writing before we start. You can stop any time, and everything we built stays yours."),
        ("What happens after I apply?", "We call you and spend about 15 minutes working out whether we can help your gym. If we can, we explain the terms. If not, we'll tell you honestly.")],
   last_h2="Want more members in your gym?", last_lead="Leave your email and phone number, and we'll call you.", last_cta="Apply",
-  mission_line="Help more people choose the gym over the couch.",
+  mission_line="No one should be afraid to start.",
   privacy_h="Privacy notice",
   privacy="""<p>Gym Lead Lab is run by OÜ Eulers (registry code 14942836, Mäe tn 2a, Elva, Estonia). Contact: hain.sarg@gmail.com</p>
       <h3>What data do we collect?</h3>
