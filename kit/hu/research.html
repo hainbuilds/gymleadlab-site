@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research | Gym Lead Lab</title>
+<meta name="description" content="The research behind the 2027 Budapest Membership Growth Kit: 21 Budapest conversations, a speed test of 213 Budapest gym websites, 249 expert videos and 5 published studies.">
+<link rel="icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --night: #0B0F1A; --navy: #0C1A31; --navy-2: #13223D; --blue: #3E7BFA; --signal: #C6F432;
+  --paper: #FFFFFF; --soft: #D6DEEA; --dim: #9FADC4; --muted: #7A8699; --rule: rgba(255,255,255,.14);
+  --f-sans: "Geist", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --f-logo: "Sora", var(--f-sans);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--f-sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: var(--signal); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+h1, h2, h3 { font-family: var(--f-logo); letter-spacing: -.025em; line-height: 1.1; margin: 0; }
+em { font-style: normal; color: var(--signal); }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--signal); }
+p { margin: 0 0 14px; }
+
+/* logo */
+.lockup { display: inline-flex; align-items: center; gap: .3em; font-family: var(--f-logo); font-weight: 700; letter-spacing: -.025em; line-height: 1; white-space: nowrap; color: var(--paper); text-decoration: none; font-size: 18px; }
+.tag { display: inline-block; background: var(--signal); color: var(--navy); font-family: var(--f-logo); font-weight: 800; font-size: .7em; line-height: 1.15; padding: .04em .42em .08em; margin-left: .12em; transform: skewX(-20deg); }
+.tag > span { display: inline-block; transform: skewX(20deg); }
+
+/* background motion, same as gymleadlab.eu */
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.glow { position: absolute; border-radius: 50%; filter: blur(60px); will-change: transform; }
+.glow.blue { width: 90vmax; height: 60vmax; left: 50%; bottom: -38vmax; margin-left: -45vmax; background: radial-gradient(closest-side, rgba(62,123,250,.45), transparent); animation: drift-a 26s ease-in-out infinite alternate; }
+.glow.lime { width: 40vmax; height: 40vmax; right: -12vmax; top: -14vmax; background: radial-gradient(closest-side, rgba(198,244,50,.09), transparent); animation: drift-b 34s ease-in-out infinite alternate; }
+.lines { position: absolute; top: -10%; bottom: -10%; left: -30%; right: -30%; transform: skewX(-18deg); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); }
+.lines::before { content: ""; position: absolute; inset: 0 -160px 0 -160px; background: repeating-linear-gradient(90deg, rgba(148,163,184,.13) 0 1px, transparent 1px 160px); animation: slide 40s linear infinite; will-change: transform; }
+@keyframes drift-a { from { transform: translate3d(-6vmax, 0, 0) scale(1); } to { transform: translate3d(6vmax, -3vmax, 0) scale(1.08); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-8vmax, 6vmax, 0); } }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(160px); } }
+@media (prefers-reduced-motion: reduce) { .glow, .lines::before { animation: none; } }
+header, main, footer { position: relative; z-index: 1; }
+
+header { border-bottom: 1px solid var(--rule); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; gap: 16px; }
+header nav { display: flex; align-items: center; gap: 18px; }
+header nav a.plain { color: var(--soft); text-decoration: none; font-size: 15px; }
+header a.cta-link { white-space: nowrap; font-family: var(--f-mono); font-size: 13px; color: var(--navy); background: var(--signal); padding: 9px 16px; border-radius: 999px; text-decoration: none; font-weight: 500; }
+
+/* hero */
+.hero { padding: 64px 0 40px; }
+.hero h1 { font-size: clamp(36px, 5vw, 58px); margin: 14px 0 18px; max-width: 820px; }
+.hero p.lede { font-size: 19px; color: var(--soft); max-width: 680px; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+.tile { border: 1px solid var(--rule); border-radius: 18px; padding: 20px; background: rgba(11,15,26,.6); }
+.tile b { display: block; font-family: var(--f-logo); font-size: 40px; line-height: 1; color: var(--signal); margin-bottom: 8px; letter-spacing: -.03em; }
+.tile span { font-size: 14.5px; color: var(--soft); line-height: 1.4; display: block; }
+.toc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.toc a { font-family: var(--f-mono); font-size: 13px; color: var(--soft); text-decoration: none; border: 1px solid var(--rule); border-radius: 999px; padding: 7px 14px; }
+.toc a:hover { border-color: var(--signal); color: var(--signal); }
+
+/* sections */
+.band { padding: 64px 0; border-top: 1px solid var(--rule); }
+.band h2 { font-size: clamp(28px, 3.6vw, 40px); margin: 10px 0 14px; }
+.band p.sub { color: var(--soft); max-width: 700px; font-size: 18px; margin-bottom: 30px; }
+.two { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: start; }
+.card { border: 1px solid var(--rule); border-radius: 20px; padding: 26px; background: rgba(11,15,26,.6); }
+.card h3 { font-size: 19px; margin-bottom: 6px; }
+.card .cap { font-size: 14px; color: var(--dim); margin-bottom: 18px; }
+.method { display: grid; gap: 12px; }
+.method div { display: grid; grid-template-columns: 30px 1fr; gap: 10px; font-size: 16px; color: var(--soft); }
+.method b.k { font-family: var(--f-mono); color: var(--signal); font-weight: 500; font-size: 14px; padding-top: 2px; }
+.method strong { color: var(--paper); font-weight: 600; }
+
+/* bar charts: one series, value labels on every bar, hover tooltip */
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; grid-template-columns: minmax(120px, 42%) 1fr 54px; gap: 12px; align-items: center; font-size: 15px; position: relative; }
+.bar .label { color: var(--soft); line-height: 1.3; }
+.bar .track { height: 14px; border-radius: 4px; background: rgba(255,255,255,.06); overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 0 4px 4px 0; background: var(--blue); transition: filter .15s; }
+.bar .fill.muted { background: var(--muted); }
+.bar .val { font-family: var(--f-mono); font-size: 14px; color: var(--paper); text-align: right; }
+.bar:hover .fill { filter: brightness(1.25); }
+.bar .tip { position: absolute; left: 42%; top: -34px; background: var(--paper); color: var(--navy); font-size: 13px; padding: 5px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(4px); transition: opacity .12s, transform .12s; z-index: 2; }
+.bar:hover .tip, .bar:focus-within .tip { opacity: 1; transform: none; }
+.key { display: flex; gap: 18px; font-size: 13px; color: var(--dim); margin-top: 16px; }
+.key i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+.stats-row div { border: 1px solid var(--rule); border-radius: 14px; padding: 14px; }
+.stats-row b { display: block; font-family: var(--f-logo); font-size: 26px; color: var(--paper); line-height: 1.1; }
+.stats-row span { font-size: 13.5px; color: var(--dim); }
+
+details { border: 1px solid var(--rule); border-radius: 16px; padding: 16px 20px; margin-top: 22px; background: rgba(11,15,26,.6); }
+summary { cursor: pointer; font-weight: 600; color: var(--paper); }
+summary::marker { color: var(--signal); }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 14.5px; }
+th, td { text-align: left; padding: 9px 8px; border-top: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); font-weight: 400; border-top: 0; }
+td { color: var(--soft); }
+td a { color: var(--paper); }
+td .t { font-family: var(--f-mono); font-size: 12px; color: var(--signal); white-space: nowrap; }
+
+.studies { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.big { font-family: var(--f-logo); font-size: 44px; line-height: 1; color: var(--signal); letter-spacing: -.03em; margin: 6px 0 10px; display: block; }
+.ladder { display: grid; gap: 8px; margin-top: 8px; }
+.ladder div { display: grid; grid-template-columns: 32px 1fr; border: 1px solid var(--rule); border-radius: 10px; padding: 9px 12px; font-size: 15px; }
+.ladder div:first-child { border-color: var(--signal); }
+.ladder i { font-style: normal; font-family: var(--f-mono); color: var(--signal); font-size: 13px; padding-top: 1px; }
+.small { font-size: 14px; color: var(--dim); }
+
+.lessons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.lessons div { border: 1px solid var(--rule); border-radius: 18px; padding: 22px; background: rgba(11,15,26,.6); }
+.lessons b.k { font-family: var(--f-logo); font-size: 30px; color: var(--signal); display: block; line-height: 1; margin-bottom: 10px; }
+.lessons h3 { font-size: 18px; margin-bottom: 6px; }
+.lessons p { font-size: 15px; color: var(--soft); margin: 0; }
+.cos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 26px; margin-top: 26px; font-size: 15px; }
+.cos div { border-top: 1px solid var(--rule); padding-top: 10px; color: var(--soft); }
+.cos b { color: var(--paper); }
+.cos span { font-family: var(--f-mono); font-size: 12px; color: var(--dim); margin-left: 6px; }
+
+.limits { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.limits div { border-left: 3px solid var(--blue); padding: 4px 0 4px 16px; color: var(--soft); font-size: 16px; }
+.limits b { color: var(--paper); }
+
+ol.src { margin: 0; padding-left: 22px; display: grid; gap: 10px; color: var(--soft); font-size: 15px; columns: 1; }
+ol.src a { word-break: break-word; }
+.srcgrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; }
+.srcgrid h3 { font-size: 16px; margin-bottom: 12px; font-family: var(--f-mono); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+
+.final { text-align: center; }
+.final .btn { display: inline-block; margin-top: 20px; font-family: var(--f-logo); font-weight: 700; font-size: 17px; padding: 15px 30px; border-radius: 999px; background: var(--signal); color: var(--navy); text-decoration: none; }
+
+footer { border-top: 1px solid var(--rule); padding: 28px 0 40px; font-size: 14px; color: var(--dim); }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+footer a { color: var(--dim); }
+
+@media (max-width: 880px) {
+  .tiles { grid-template-columns: 1fr 1fr; }
+  .two, .studies, .lessons, .limits, .srcgrid, .cos { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: 1fr 1fr 1fr; }
+  header nav a.plain { display: none; }
+  .bar { grid-template-columns: 38% 1fr 46px; gap: 8px; font-size: 14px; }
+  .bar .tip { left: 0; }
+  table { font-size: 13.5px; }
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="glow blue"></div><div class="glow lime"></div><div class="lines"></div></div>
+
+<header><div class="wrap">
+  <a class="lockup" href="./">Gym Lead<span class="tag"><span>Lab</span></span></a>
+  <nav><a class="plain" href="#sources">Sources</a><a class="cta-link" href="landing.html#get">Get the 2027 kit</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Research · December 2026</div>
+  <h1>The research behind the <em>2027 Membership Growth Kit</em></h1>
+  <p class="lede">Everything in our reports comes from four places: what people in Budapest actually ask, a speed test of Budapest gym websites, published studies, and what works for fast-growing gyms in the US and Europe. Here's how we did it, and what we found.</p>
+  <div class="tiles">
+    <div class="tile"><b>21</b><span>Budapest conversations from people choosing a gym</span></div>
+    <div class="tile"><b>213</b><span>Budapest gym websites speed-tested on mobile</span></div>
+    <div class="tile"><b>249</b><span>expert videos on gym growth, from 14 companies</span></div>
+    <div class="tile"><b>5</b><span>published studies, from Hungary to the US</span></div>
+  </div>
+  <div class="toc">
+    <a href="#conversations">01 · Budapest conversations</a>
+    <a href="#speed">02 · Website speed test</a>
+    <a href="#studies">03 · Published studies</a>
+    <a href="#experts">04 · Gym growth experts</a>
+    <a href="#limits">05 · Limits</a>
+    <a href="#sources">06 · Sources</a>
+  </div>
+</div></section>
+
+<!-- 01 CONVERSATIONS -->
+<section class="band" id="conversations"><div class="wrap">
+  <div class="eyebrow">01 · Budapest conversations</div>
+  <h2>What people ask <em>before they choose a gym</em></h2>
+  <p class="sub">We read public Reddit threads where someone in Budapest was choosing a gym, a coach or a class, and counted what each person asked about.</p>
+  <div class="two">
+    <div class="card">
+      <h3>What the 21 conversations asked about</h3>
+      <div class="cap">Number of threads that raised each question. One thread can raise several.</div>
+      <div class="bars" role="list">
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Is it for someone like me?</span><div class="track"><div class="fill" style="width:61.9%"></div></div><span class="val">13</span><span class="tip">13 of 21 threads (62%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Is it near me and open when I can go?</span><div class="track"><div class="fill" style="width:38.1%"></div></div><span class="val">8</span><span class="tip">8 of 21 threads (38%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">What will it cost?</span><div class="track"><div class="fill" style="width:38.1%"></div></div><span class="val">8</span><span class="tip">8 of 21 threads (38%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Will someone help me start?</span><div class="track"><div class="fill" style="width:33.3%"></div></div><span class="val">7</span><span class="tip">7 of 21 threads (33%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Will it be packed?</span><div class="track"><div class="fill" style="width:23.8%"></div></div><span class="val">5</span><span class="tip">5 of 21 threads (24%)</span></div>
+      </div>
+    </div>
+    <div class="method">
+      <div><b class="k">01</b><span><strong>Where:</strong> r/budapest, r/hungary and r/askhungary, searched in English and Hungarian (gym, personal trainer, boxing, classes, edzőterem, konditerem, edző).</span></div>
+      <div><b class="k">02</b><span><strong>What we kept:</strong> 21 threads from October 2021 to October 2026 where someone in Budapest was choosing. Visitors looking for a day pass, and posts without a question, were left out.</span></div>
+      <div><b class="k">03</b><span><strong>How we counted:</strong> we tagged what each original post asked. Replies were not counted. Hungarian posts were translated by us.</span></div>
+      <div><b class="k">04</b><span><strong>Also notable:</strong> 4 threads asked for coaching in English, 3 for a women-only gym, and 7 came from complete beginners.</span></div>
+    </div>
+  </div>
+  <details>
+    <summary>See all 21 conversations</summary>
+    <table>
+      <thead><tr><th>Thread</th><th>Date</th><th>Asked about</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.reddit.com/r/askhungary/comments/1tgg3bn/">Which gym should I choose?</a></td><td>May 2026</td><td><span class="t">Location · Crowds · Help · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/askhungary/comments/1v1njxj/">Cheap gym in Budapest under 20k?</a></td><td>Jul 2026</td><td><span class="t">Cost</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/askhungary/comments/1mzunsw/">Personal training, gym in Budapest?</a></td><td>Aug 2025</td><td><span class="t">Location · Crowds · Help · Cost · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/askhungary/comments/1k9tz5j/">Gym recommendations, District XV</a></td><td>Apr 2025</td><td><span class="t">Location · Help</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/1x3785z/">Morning combat sports training</a></td><td>Oct 2026</td><td><span class="t">Location · Cost</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/1whzvw4/">Gym with calisthenics areas</a></td><td>Sep 2026</td><td><span class="t">Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/1qm8mwk/">English-speaking MMA/Muay Thai gym</a></td><td>Jan 2026</td><td><span class="t">Cost · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/1lil0o2/">Experience at a gym in Újbuda</a></td><td>Jun 2025</td><td><span class="t">Help · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/1au4vs5/">Kickboxing class for beginners</a></td><td>Feb 2024</td><td><span class="t">Help</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/1ah6sku/">Boxing for a complete beginner</a></td><td>Feb 2024</td><td><span class="t">Help</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/hungary/comments/q61snw/">Gym with free machines at 7–8 p.m.?</a></td><td>Oct 2021</td><td><span class="t">Location · Crowds · Cost</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/hungary/comments/srmq1n/">Gym + personal trainer in District XI?</a></td><td>Feb 2022</td><td><span class="t">Location · Help</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/askhungary/comments/1as870l/">Reviews of a gym network?</a></td><td>Feb 2024</td><td><span class="t">Cost · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/askhungary/comments/1ihmz9l/">A gym only women can go to?</a></td><td>Feb 2025</td><td><span class="t">Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/18krcni/">Private gym space to rent for an hour?</a></td><td>Dec 2023</td><td><span class="t">Crowds · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/115hv3e/">English-speaking Pilates class</a></td><td>Feb 2023</td><td><span class="t">Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/hungary/comments/rudiwf/">Gyms inside the Grand Boulevard?</a></td><td>Jan 2022</td><td><span class="t">Location · Crowds · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/hungary/comments/tgvwl8/">Affordable gym downtown</a></td><td>Mar 2022</td><td><span class="t">Location · Cost · Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/vggqq6/">Women-only gym in Pest?</a></td><td>Jun 2022</td><td><span class="t">Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/1dn10gn/">Boxing or MMA gym</a></td><td>Jun 2024</td><td><span class="t">Fit</span></td></tr>
+        <tr><td><a href="https://www.reddit.com/r/budapest/comments/12txpnx/">Cheapest fitness studios in Budapest?</a></td><td>Apr 2023</td><td><span class="t">Cost</span></td></tr>
+      </tbody>
+    </table>
+  </details>
+</div></section>
+
+<!-- 02 SPEED -->
+<section class="band" id="speed"><div class="wrap">
+  <div class="eyebrow">02 · Website speed test</div>
+  <h2><em>9 in 10</em> Budapest gym websites we tested are slow on a phone</h2>
+  <p class="sub">Half of mobile visitors leave a page that takes more than 3 seconds to load.<a href="#s4"><sup>4</sup></a> So we tested how long Budapest gym websites take to show their main content on a phone.</p>
+  <div class="two">
+    <div class="card">
+      <h3>How long the main content took to appear</h3>
+      <div class="cap">213 Budapest gym websites, standard mobile test. Grey = under 3 seconds, blue = over.</div>
+      <div class="bars" role="list">
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Under 2.5 s</span><div class="track"><div class="fill muted" style="width:13.3%"></div></div><span class="val">10</span><span class="tip">10 sites (5%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">2.5–3 s</span><div class="track"><div class="fill muted" style="width:8%"></div></div><span class="val">6</span><span class="tip">6 sites (3%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">3–5 s</span><div class="track"><div class="fill" style="width:45.3%"></div></div><span class="val">34</span><span class="tip">34 sites (16%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">5–10 s</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val">75</span><span class="tip">75 sites (35%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">10–20 s</span><div class="track"><div class="fill" style="width:85.3%"></div></div><span class="val">64</span><span class="tip">64 sites (30%)</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Over 20 s</span><div class="track"><div class="fill" style="width:32%"></div></div><span class="val">24</span><span class="tip">24 sites (11%)</span></div>
+      </div>
+      <div class="key"><span><i style="background:var(--muted)"></i>Under 3 seconds: 16 sites</span><span><i style="background:var(--blue)"></i>Over 3 seconds: 197 sites</span></div>
+      <div class="stats-row">
+        <div><b>8.3 s</b><span>median time</span></div>
+        <div><b>92%</b><span>over 3 seconds</span></div>
+        <div><b>1 in 12</b><span>scored “good” in Google's test</span></div>
+      </div>
+    </div>
+    <div class="method">
+      <div><b class="k">01</b><span><strong>Which sites:</strong> the websites of 420 Budapest gyms listed on Google Maps, 239 unique sites. 21 could not be reached, and 5 links that were not gym websites were left out, leaving 213.</span></div>
+      <div><b class="k">02</b><span><strong>The test:</strong> Google Lighthouse in mobile mode, the same test Google's PageSpeed Insights runs. It simulates a mid-range phone on a slow 4G connection.</span></div>
+      <div><b class="k">03</b><span><strong>What we measured:</strong> when the largest piece of content appears on screen. Google treats under 2.5 seconds as good.</span></div>
+      <div><b class="k">04</b><span><strong>Double-checked:</strong> we re-tested 20 random sites one at a time. All 20 landed on the same side of the 3-second line.</span></div>
+      <div><b class="k">05</b><span><strong>Fair to everyone:</strong> we don't publish any gym's name or result. Want yours? Test it free on Google PageSpeed Insights, or ask us.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 03 STUDIES -->
+<section class="band" id="studies"><div class="wrap">
+  <div class="eyebrow">03 · Published studies</div>
+  <h2>What the <em>bigger studies</em> say</h2>
+  <p class="sub">Five published sources back up what Budapest people ask about.</p>
+  <div class="studies">
+    <div class="card">
+      <h3>Hungary: what gym-goers rate highest<a href="#s1"><sup>1</sup></a></h3>
+      <div class="cap">753 gym-goers, average score from 1 (not important) to 4 (very important).</div>
+      <div class="bars" role="list">
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Clean gym floor</span><div class="track"><div class="fill" style="width:88.25%"></div></div><span class="val">3.53</span><span class="tip">3.53 out of 4</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Equipment</span><div class="track"><div class="fill" style="width:86.25%"></div></div><span class="val">3.45</span><span class="tip">3.45 out of 4</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Clean changing rooms</span><div class="track"><div class="fill" style="width:85.25%"></div></div><span class="val">3.41</span><span class="tip">3.41 out of 4</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Quality of service</span><div class="track"><div class="fill" style="width:81.25%"></div></div><span class="val">3.25</span><span class="tip">3.25 out of 4</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">The trainer</span><div class="track"><div class="fill" style="width:79.5%"></div></div><span class="val">3.18</span><span class="tip">3.18 out of 4</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Price</span><div class="track"><div class="fill" style="width:76.75%"></div></div><span class="val">3.07</span><span class="tip">3.07 out of 4</span></div>
+        <div class="bar" role="listitem" tabindex="0"><span class="label">Location</span><div class="track"><div class="fill" style="width:75.5%"></div></div><span class="val">3.02</span><span class="tip">3.02 out of 4</span></div>
+      </div>
+      <p class="small" style="margin:14px 0 0">Surveyed in 2017, outside Budapest. In a big city, location is likely to matter more.</p>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="card">
+        <h3>Europe: location has overtaken price<a href="#s2"><sup>2</sup></a></h3>
+        <div class="cap">About 13,000 people in 19 countries, January 2025.</div>
+        <div class="ladder"><div><i>01</i>Location</div><div><i>02</i>Price</div><div><i>03</i>Value, opening hours, equipment</div></div>
+      </div>
+      <div class="card">
+        <h3>Distance changes how often people go<a href="#s5"><sup>5</sup></a></h3>
+        <span class="big">5×</span>
+        <p class="small" style="margin:0">People living within about 6 km of their gym went five times as often as people 8 km or more away. Location data from 7.5 million gym visitors.</p>
+      </div>
+      <div class="card">
+        <h3>What people value when choosing a gym<a href="#s3"><sup>3</sup></a></h3>
+        <p style="margin:6px 0 0;color:var(--soft)"><b style="color:var(--signal);font-family:var(--f-logo);font-size:22px">58%</b> cost · <b style="color:var(--paper);font-family:var(--f-logo);font-size:22px">46%</b> location · <b style="color:var(--paper);font-family:var(--f-logo);font-size:22px">39%</b> equipment</p>
+        <p class="small" style="margin:6px 0 0">1,120 adults, 2022.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 04 EXPERTS -->
+<section class="band" id="experts"><div class="wrap">
+  <div class="eyebrow">04 · Gym growth experts</div>
+  <h2>What works for <em>fast-growing gyms</em></h2>
+  <p class="sub">We analysed 249 videos and websites from 14 gym-growth companies and owners in the US, UK, Ireland, Germany, the Netherlands, Spain and Italy. Three lessons stand out.</p>
+  <div class="lessons">
+    <div><b class="k">01</b><h3>Fix follow-up before buying ads</h3><p>Reply within 5 minutes, book the first visit within 2 days, and send reminders. More leads don't help if enquiries go cold.</p></div>
+    <div><b class="k">02</b><h3>Sell a result, not sessions</h3><p>Offers that name one type of person, one result and one start date beat “12 sessions for 60,000 Ft”.</p></div>
+    <div><b class="k">03</b><h3>Keep them in the first 12 weeks</h3><p>Half of new members leave within 3 months. Gyms that build a routine early, with someone who knows their name, keep them.</p></div>
+  </div>
+  <div class="cos">
+    <div><b>Gym Members Now</b><span>US</span><br>Lead follow-up, landing pages, reminders</div>
+    <div><b>The Gym Business Coach</b><span>US</span><br>Sales process, semi-private training</div>
+    <div><b>Gym Launch</b><span>US</span><br>Result-based programmes, retention</div>
+    <div><b>Loud Rumor / GSD Show</b><span>US</span><br>Front desk, show rates, referrals</div>
+    <div><b>Grow Your Fitness Business</b><span>UK</span><br>Result-based offers, phone sales</div>
+    <div><b>Ministry of Fitness</b><span>UK</span><br>Retention, honest pricing, local ads</div>
+    <div><b>The Gym Owners Forum</b><span>UK / IE</span><br>Staffing, referral contests, usage data</div>
+    <div><b>Fitnessunternehmer Podcast</b><span>DE</span><br>Presales, site choice, follow-up</div>
+    <div><b>FitNation, MILO, 4Select</b><span>NL</span><br>Pricing, onboarding, retention</div>
+    <div><b>Marketing para Gimnasios</b><span>ES</span><br>Sales targets, recurring billing</div>
+    <div><b>FitnessVincente, Businessfit</b><span>IT</span><br>Community, value ladder, gym valuation</div>
+  </div>
+  <p class="small" style="margin-top:20px">Figures from these companies are what they report about their own gyms and clients, gathered from public videos and websites in November 2026. Gym Lead Lab is not affiliated with any company named.</p>
+</div></section>
+
+<!-- 05 LIMITS -->
+<section class="band" id="limits"><div class="wrap">
+  <div class="eyebrow">05 · Limits</div>
+  <h2>What this research <em>can't tell you</em></h2>
+  <p class="sub">We'd rather be clear about the limits than oversell the numbers.</p>
+  <div class="limits">
+    <div><b>21 conversations is a small sample.</b> It shows what people ask, not how common each worry is across Budapest. English-speaking newcomers are probably over-represented.</div>
+    <div><b>The speed test is a lab test.</b> Real visitors on fast connections may see faster pages. But it's the same test Google uses to judge mobile speed.</div>
+    <div><b>Expert figures are self-reported.</b> They come from the companies' own gyms and clients, not audited accounts. Treat them as what's possible, not a promise.</div>
+    <div><b>Some studies are from elsewhere.</b> The European, UK and US figures aren't Budapest-specific. We use them only where they agree with what Budapest people ask.</div>
+  </div>
+</div></section>
+
+<!-- 06 SOURCES -->
+<section class="band" id="sources"><div class="wrap">
+  <div class="eyebrow">06 · Sources</div>
+  <h2>All sources</h2>
+  <div class="srcgrid" style="margin-top:24px">
+    <div>
+      <h3>Studies and data</h3>
+      <ol class="src">
+        <li id="s1">Bartha É. J. &amp; Bácsné Bába É. (2019). Study of the main factors influencing fitness consumers' choice of sport facilities. <i>Taylor</i> 2019/1, No. 35. <a href="https://analecta.hu/index.php/taylor/article/view/21996">analecta.hu</a></li>
+        <li id="s2">EuropeActive &amp; Deloitte, European Health &amp; Fitness Market Report 2025, as summarised by its Deloitte authors. <a href="https://www.fittechglobal.com/fit-tech-features/Research-New-heights/37743">fittechglobal.com</a></li>
+        <li id="s3">YouGov (2022). What are people looking for in a gym membership? <a href="https://yougov.com/articles/41119-uk-what-are-people-looking-gym-membership">yougov.com</a></li>
+        <li id="s4">Google (2016). The need for mobile speed. <a href="https://blog.google/products/admanager/the-need-for-mobile-speed/">blog.google</a></li>
+        <li id="s5">Dstillery gym location study, 7.5 million US gym visitors (2017), as reported by <a href="https://www.coachweb.com/fitness/6456/here-s-how-close-your-gym-needs-to-be-to-ensure-you-go-regularly">Coach</a>.</li>
+        <li>Gym Lead Lab Budapest website speed test, December 2026 (section 02).</li>
+        <li>21 Budapest Reddit conversations, 2021–2026 (section 01).</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Gym growth experts</h3>
+      <ol class="src">
+        <li>Gym Members Now, JP Middleton. <a href="https://www.youtube.com/watch?v=CTyvC4mG1yE">YouTube</a></li>
+        <li>The Gym Business Coach, Tim Lyons. <a href="https://gymbusinesscoach.com">gymbusinesscoach.com</a></li>
+        <li>Gym Launch. <a href="https://gymlaunch.com">gymlaunch.com</a></li>
+        <li>Loud Rumor / GSD Show, Mike Arce. <a href="https://gsdgyms.com">gsdgyms.com</a></li>
+        <li>Grow Your Fitness Business, Justin Devonshire. <a href="https://justindevonshire.substack.com">justindevonshire.substack.com</a></li>
+        <li>Ministry of Fitness, Bristol, Tom Blackman.</li>
+        <li>The Gym Owners Forum (UK and Ireland).</li>
+        <li>Fitnessunternehmer Podcast, incl. Grow Member Consulting (Germany).</li>
+        <li>FitNation, MILO Education and 4Select (Netherlands).</li>
+        <li>Marketing para Gimnasios, Nacho Perelló. <a href="https://marketingparagimnasios.com">marketingparagimnasios.com</a></li>
+        <li>FitnessVincente and Businessfit Consulting (Italy).</li>
+      </ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band final"><div class="wrap">
+  <h2>Put the research <em>to work</em></h2>
+  <p class="sub" style="margin:10px auto 0">The 2027 Membership Growth Kit turns all of this into simple steps for your gym or studio.</p>
+  <a class="btn" href="landing.html#get">Get our 2027 Membership Growth Kit →</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 Gym Lead Lab · OÜ Eulers, Estonia</span>
+  <span><a href="./">Home</a> · <a href="landing.html#privacy">Privacy notice</a></span>
+</div></footer>
+</body>
+</html>
