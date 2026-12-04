@@ -161,6 +161,15 @@ body:has(#privacy:target) .more { display: none; }
 .langs { display: inline-flex; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 3px; background: var(--night-2); }
 .langs a { font-size: .74rem; font-weight: 600; color: var(--slate); text-decoration: none; padding: 3px 9px; border-radius: 999px; }
 .langs a[aria-current="page"] { background: rgba(148,163,184,.18); color: var(--paper); }
+.langs a { display: inline-flex; align-items: center; gap: 6px; }
+.langs svg { width: 20px; height: 14px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+.langs a:not([aria-current="page"]) svg { opacity: .8; }
+.navcta { font-size: .88rem; font-weight: 600; color: var(--signal); text-decoration: none; }
+.navcta:hover { text-decoration: underline; }
+.navcta { white-space: nowrap; }
+.navcta .short { display: none; }
+@media (max-width: 520px) { .navcta .long { display: none; } .navcta .short { display: inline; } .nav { gap: 12px; } }
+@media (max-width: 520px) { .langs a span { display: none; } }
 .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .how summary { cursor: pointer; font-size: .85rem; color: var(--slate); }
@@ -193,7 +202,7 @@ body:has(#privacy:target) .more { display: none; }
     <a class="lockup" href="/en/" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
     <nav class="nav" aria-label="Menu">
       <a class="navlink opt" href="/en/">Home</a>
-      <span class="langs" aria-label="Keel / Nyelv / Language"><a href="/feltetelek/" hreflang="hu" lang="hu">HU</a><a href="/et/tingimused/" hreflang="et" lang="et">ET</a><a href="/en/terms/" hreflang="en" lang="en" aria-current="page">EN</a></span>
+      <span class="langs" aria-label="Keel / Nyelv / Language"><a href="/feltetelek/" hreflang="hu" lang="hu" title="Magyar"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>HU</span></a><a href="/et/tingimused/" hreflang="et" lang="et" title="Eesti"><svg viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>ET</span></a><a href="/en/terms/" hreflang="en" lang="en" title="English" aria-current="page"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a></span>
     </nav>
   </header>
   <main class="legal">

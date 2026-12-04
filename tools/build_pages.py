@@ -13,6 +13,15 @@ EXTRA_CSS = """
 .langs { display: inline-flex; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 3px; background: var(--night-2); }
 .langs a { font-size: .74rem; font-weight: 600; color: var(--slate); text-decoration: none; padding: 3px 9px; border-radius: 999px; }
 .langs a[aria-current="page"] { background: rgba(148,163,184,.18); color: var(--paper); }
+.langs a { display: inline-flex; align-items: center; gap: 6px; }
+.langs svg { width: 20px; height: 14px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+.langs a:not([aria-current="page"]) svg { opacity: .8; }
+.navcta { font-size: .88rem; font-weight: 600; color: var(--signal); text-decoration: none; }
+.navcta:hover { text-decoration: underline; }
+.navcta { white-space: nowrap; }
+.navcta .short { display: none; }
+@media (max-width: 520px) { .navcta .long { display: none; } .navcta .short { display: inline; } .nav { gap: 12px; } }
+@media (max-width: 520px) { .langs a span { display: none; } }
 .offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .how summary { cursor: pointer; font-size: .85rem; color: var(--slate); }
@@ -134,10 +143,19 @@ def offer_section(l, sid):
     </section>
     <!-- OFFER:END -->"""
 
+FLAGS = {
+ "hu": '<svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg>',
+ "et": '<svg viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg>',
+ "en": '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',
+}
+LANG_NAMES = {"hu": "Magyar", "et": "Eesti", "en": "English"}
+
+def flag_links(cur, hrefs):
+    return "".join(f'<a href="{hrefs[l]}" hreflang="{l}" lang="{l}" title="{LANG_NAMES[l]}"' + (' aria-current="page"' if l == cur else "")
+                   + f'>{FLAGS[l]}<span>{l.upper()}</span></a>' for l in ("hu", "et", "en"))
+
 def langs(cur):
-    items = [("hu", "/", "HU"), ("et", "/et/", "ET"), ("en", "/en/", "EN")]
-    a = "".join(f'<a href="{h}" hreflang="{l}" lang="{l}"' + (' aria-current="page"' if l == cur else "") + f">{t}</a>" for l, h, t in items)
-    return f'<span class="langs" aria-label="Keel / Nyelv / Language">{a}</span>'
+    return f'<span class="langs" aria-label="Keel / Nyelv / Language">{flag_links(cur, {"hu": "/", "et": "/et/", "en": "/en/"})}</span>'
 
 ALTS = """<link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/">
 <link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/">
@@ -153,8 +171,6 @@ hu = src.replace(src[src.index("<style>"):src.index("</style>") + 8], STYLE)
 hu = re.sub(r'<link rel="alternate" hreflang="hu"[^\n]*\n<link rel="alternate" hreflang="x-default"[^\n]*', ALTS, hu)
 hu = re.sub(r'(<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n)+<link rel="alternate" hreflang="x-default"[^\n]*', ALTS, hu)
 hu = re.sub(r'\n[ \t]*<span class="langs"[^\n]*?</a></span>', "", hu)
-hu = hu.replace('<a class="navlink" href="/mission/">Küldetésünk</a>', '<a class="navlink opt" href="/mission/">Küldetésünk</a>')
-hu = hu.replace('<a class="navlink opt" href="#gyik">GYIK</a>', '<a class="navlink opt" href="#ajanlat">Ajánlat</a>\n      <a class="navlink opt" href="#gyik">GYIK</a>') if 'href="#ajanlat">Ajánlat' not in hu else hu
 hu = hu.replace('</nav>\n  </header>', "  " + langs("hu") + '\n    </nav>\n  </header>', 1)
 block = offer_section("hu", "ajanlat")
 if "<!-- OFFER:START" in hu:
@@ -168,10 +184,10 @@ P = {
  "et": dict(
   path="et", title="Rohkem liikmeid spordiklubile | Gym Lead Lab",
   desc="Aitame Eesti spordiklubidel ja stuudiotel huvilistest liikmeid teha. Viis esimest klubi ei maksa meile ette midagi: arve tuleb alles siis, kui uus liige on liitunud.",
-  locale="et_EE", nav=[("#kuidas", "Kuidas käib"), ("#uuring", "Uuring"), ("#pakkumine", "Pakkumine"), ("#kkk", "KKK")],
+  locale="et_EE", nav_cta=("/kit/et/", "Tasuta juhend 2027", "Juhend"),
   mission=("/mission/?lang=et", "Meist"), f_href="/mission/?lang=et", offer_id="pakkumine",
-  status="Spordiklubidele ja stuudiotele", h1='Rohkem liikmeid. <span>Tasu ainult tulemuse eest.</span>',
-  pitch="Seame asjad nii, et huvilisel oleks lihtne trenni tulla ja liikmeks hakata. Viis esimest klubi ei maksa ette midagi: arve tuleb alles siis, kui uus liige on liitunud, ja see on tema esimese kuu tasu.",
+  status="Otsime viit klubi, kellega alustada", h1='Rohkem liikmeid. <span>Tasu ainult tulemuse eest.</span>',
+  pitch="Aitame huvilistest liikmeid teha. Ette ei maksa midagi: tasud alles siis, kui uus liige on liitunud.",
   email_label="E-post", email_ph="E-posti aadress", btn1="Soovin pakkumist",
   phone_label="Telefoninumber", phone_ph="Telefoninumber", btn2="Saada",
   consent='Gym Lead Lab võib minuga ühendust võtta telefoni või e-posti teel. Rohkem infot <a href="#privacy">privaatsustingimustes</a>. Nõusoleku saan alati tagasi võtta.',
@@ -217,10 +233,10 @@ P = {
  "en": dict(
   path="en", title="More members for your gym | Gym Lead Lab",
   desc="For independent gyms and studios: we set up how you answer and follow up every enquiry, so more of them become members. The first 5 gyms in each country pay nothing upfront, only each new member's first month's fee.",
-  locale="en_GB", nav=[("#how", "How it works"), ("#research", "Research"), ("#offer", "Offer"), ("#faq", "FAQ")],
+  locale="en_GB", nav_cta=None,
   mission=("/mission/?lang=en", "Our mission"), offer_id="offer",
-  status="For gyms that want to grow", h1='Want more members <span>in your gym?</span>',
-  pitch="We set up how your gym answers and follows up every enquiry, so more of them become members. The first 5 gyms pay nothing upfront: only each new member's first month's fee.",
+  status="Looking for our first 5 gyms", h1='Want more members <span>in your gym?</span>',
+  pitch="We help turn enquiries into members. Nothing upfront: you pay only when a new member joins.",
   email_label="Email address", email_ph="Your email address", btn1="Apply",
   phone_label="Phone number", phone_ph="Your phone number", btn2="Send",
   consent='I agree that Gym Lead Lab may contact me by phone and email about my application, as described in the <a href="#privacy">privacy notice</a>. I can withdraw my consent at any time.',
@@ -275,7 +291,7 @@ def page(l):
         {"@type": "WebPage", "@id": url, "url": url, "name": p["title"], "inLanguage": l, "isPartOf": {"@id": "https://gymleadlab.eu/#website"}},
         {"@type": "Service", "name": p["service"], "provider": {"@id": "https://gymleadlab.eu/#org"}, "areaServed": p["area"], "description": p["desc"]},
         {"@type": "FAQPage", "inLanguage": l, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}]}
-    nav = "\n      ".join(f'<a class="navlink opt" href="{h}">{t}</a>' for h, t in p["nav"])
+    nav = f'<a class="navcta" href="{p["nav_cta"][0]}"><span class="long">{p["nav_cta"][1]}</span><span class="short">{p["nav_cta"][2]}</span></a>' if p.get("nav_cta") else ""
     stats = "\n        ".join(f'<div class="card"><b>{n}</b><span>{t}</span></div>' for n, t in p["r_stats"])
     steps = "\n        ".join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in p["steps"])
     faq = "\n        ".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
@@ -323,7 +339,6 @@ def page(l):
     <a class="lockup" href="#top" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
     <nav class="nav" aria-label="Menu">
       {nav}
-      <a class="navlink opt" href="{p['mission'][0]}">{p['mission'][1]}</a>
       {langs(l)}
     </nav>
   </header>
@@ -529,7 +544,7 @@ def terms_page(l):
     ul = lambda xs: "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in xs) + "</ul>"
     tiers = ul([f"{a}. {b}" for a, b in o["tiers"]])
     alts = "\n".join(f'<link rel="alternate" hreflang="{k}" href="https://gymleadlab.eu/{v["path"]}/">' for k, v in TERMS.items())
-    sw = "".join(f'<a href="/{v["path"]}/" hreflang="{k}" lang="{k}"' + (' aria-current="page"' if k == l else "") + f'>{k.upper()}</a>' for k, v in TERMS.items())
+    sw = flag_links(l, {k: f"/{v['path']}/" for k, v in TERMS.items()})
     sec = lambda h, body: f"<h3>{html.escape(h)}</h3>{body}"
     body = "".join([
         sec(t["who"][0], f"<p>{html.escape(t['who'][1])}</p>"),
