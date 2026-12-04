@@ -320,6 +320,17 @@ body:has(#privacy:target) .more { display: none; }
 .offer-foot .method { flex: 1 1 320px; }
 .kitlink { display: inline-block; font-weight: 600; color: var(--signal); text-decoration: none; }
 .kitlink:hover { text-decoration: underline; }
+.gll-lang { position: relative; }
+.gll-lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid rgba(148,163,184,.28); border-radius: 999px; background: rgba(18,26,43,.75); color: #E6ECF5; line-height: 1; }
+.gll-lang summary::-webkit-details-marker { display: none; }
+.gll-lang summary:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }
+.gll-lang svg.f { width: 22px; height: 15px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.gll-lang .chev { width: 10px; height: 10px; opacity: .7; transition: transform .15s; }
+.gll-lang[open] .chev { transform: rotate(180deg); }
+.gll-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px; background: #121A2B; border: 1px solid rgba(148,163,184,.28); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.45); z-index: 60; display: grid; gap: 2px; }
+.gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
+.gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
+.gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
 </style>
 
 
@@ -334,15 +345,15 @@ body:has(#privacy:target) .more { display: none; }
     <a class="lockup" href="#top" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
     <nav class="nav" aria-label="Fő menü">
       <a class="navcta" href="/kit/hu/"><span class="long">Ingyenes 2027-es csomag</span><span class="short">Csomag</span></a>
-      <span class="langs" aria-label="Keel / Nyelv / Language"><a href="/" hreflang="hu" lang="hu" title="Magyar" aria-current="page"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>HU</span></a><a href="/et/" hreflang="et" lang="et" title="Eesti"><svg viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>ET</span></a><a href="/en/" hreflang="en" lang="en" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>EN</span></a></span>
+      <details class="gll-lang"><summary aria-label="Keel / Nyelv / Language: Magyar"><span class="gll-cur"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/" hreflang="hu" lang="hu" aria-current="page"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a><a href="/et/" hreflang="et" lang="et"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/en/" hreflang="en" lang="en"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script>
     </nav>
   </header>
 
   <main class="center" id="top">
     <div class="box">
-      <span class="status"><i aria-hidden="true"></i>5 edzőtermet keresünk az induláshoz</span>
+      <span class="status"><i aria-hidden="true"></i>5 edzőtermet vagy stúdiót keresünk az induláshoz</span>
       <h1>Több tagot szeretnél <span>az edzőtermedbe?</span></h1>
-      <p class="pitch">Segítünk, hogy az érdeklődőkből tagok legyenek. Előre semmit nem fizetsz: csak akkor, ha új tag csatlakozik.</p>
+      <p class="pitch">Edzőtermeknek, fitneszkluboknak és stúdióknak: segítünk, hogy az érdeklődőkből tagok legyenek. Előre semmit nem fizetsz, csak akkor, ha új tag csatlakozik.</p>
       <form id="apply" novalidate>
         <div class="row" id="step1">
           <label class="sr" for="email">E-mail-cím</label>

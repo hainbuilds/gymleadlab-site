@@ -143,19 +143,41 @@ def offer_section(l, sid):
     </section>
     <!-- OFFER:END -->"""
 
-FLAGS = {
- "hu": '<svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg>',
- "et": '<svg viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg>',
- "en": '<svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>',
-}
-LANG_NAMES = {"hu": "Magyar", "et": "Eesti", "en": "English"}
+def flag(l, uid=""):
+    if l == "hu":
+        return '<svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg>'
+    if l == "et":
+        return '<svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg>'
+    cid = f"uk{uid}"
+    return (f'<svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="{cid}"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath>'
+            f'<rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#{cid})" stroke="#C8102E" stroke-width="4"/>'
+            '<path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg>')
 
-def flag_links(cur, hrefs):
-    return "".join(f'<a href="{hrefs[l]}" hreflang="{l}" lang="{l}" title="{LANG_NAMES[l]}"' + (' aria-current="page"' if l == cur else "")
-                   + f'>{FLAGS[l]}<span>{l.upper()}</span></a>' for l in ("hu", "et", "en"))
+LANG_NAMES = {"hu": "Magyar", "et": "Eesti", "en": "English"}
+SWITCH_CSS = """.gll-lang { position: relative; }
+.gll-lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid rgba(148,163,184,.28); border-radius: 999px; background: rgba(18,26,43,.75); color: #E6ECF5; line-height: 1; }
+.gll-lang summary::-webkit-details-marker { display: none; }
+.gll-lang summary:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }
+.gll-lang svg.f { width: 22px; height: 15px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.gll-lang .chev { width: 10px; height: 10px; opacity: .7; transition: transform .15s; }
+.gll-lang[open] .chev { transform: rotate(180deg); }
+.gll-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px; background: #121A2B; border: 1px solid rgba(148,163,184,.28); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.45); z-index: 60; display: grid; gap: 2px; }
+.gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
+.gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
+.gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }"""
+SWITCH_JS = "<script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script>"
+CHEV = '<svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+def switcher(cur, hrefs, data_set=False):
+    """One-line flag dropdown: shows the current flag; the menu lists the other languages."""
+    items = "".join(f'<a href="{hrefs[l]}" hreflang="{l}" lang="{l}"' + (f' data-set="{l}"' if data_set else "")
+                    + (f' aria-current="{"true" if data_set else "page"}"' if l == cur else (' aria-current="false"' if data_set else ""))
+                    + f'>{flag(l, "-" + l)}<span>{LANG_NAMES[l]}</span></a>' for l in ("hu", "et", "en"))
+    return (f'<details class="gll-lang"><summary aria-label="Keel / Nyelv / Language: {LANG_NAMES[cur]}"><span class="gll-cur">{flag(cur, "-cur")}</span>{CHEV}</summary>'
+            f'<div class="gll-menu">{items}</div></details>{SWITCH_JS}')
 
 def langs(cur):
-    return f'<span class="langs" aria-label="Keel / Nyelv / Language">{flag_links(cur, {"hu": "/", "et": "/et/", "en": "/en/"})}</span>'
+    return switcher(cur, {"hu": "/", "et": "/et/", "en": "/en/"})
 
 ALTS = """<link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/">
 <link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/">
@@ -164,13 +186,13 @@ ALTS = """<link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/">
 
 style = src[src.index("<style>"):src.index("</style>")]
 style = re.sub(r"\n/\* language switch and pilot offer.*", "", style, flags=re.S)  # idempotent
-STYLE = style + EXTRA_CSS + "</style>"
+STYLE = style + EXTRA_CSS + SWITCH_CSS + "\n</style>"
 
 # ---------- Hungarian page: in-place updates ----------
 hu = src.replace(src[src.index("<style>"):src.index("</style>") + 8], STYLE)
 hu = re.sub(r'<link rel="alternate" hreflang="hu"[^\n]*\n<link rel="alternate" hreflang="x-default"[^\n]*', ALTS, hu)
 hu = re.sub(r'(<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n)+<link rel="alternate" hreflang="x-default"[^\n]*', ALTS, hu)
-hu = re.sub(r'\n[ \t]*<span class="langs"[^\n]*?</a></span>', "", hu)
+hu = re.sub(r'\n[ \t]*<(?:span class="langs"|details class="gll-lang")[^\n]*', "", hu)
 hu = hu.replace('</nav>\n  </header>', "  " + langs("hu") + '\n    </nav>\n  </header>', 1)
 block = offer_section("hu", "ajanlat")
 if "<!-- OFFER:START" in hu:
@@ -186,8 +208,8 @@ P = {
   desc="Aitame Eesti spordiklubidel ja stuudiotel huvilistest liikmeid teha. Viis esimest klubi ei maksa meile ette midagi: arve tuleb alles siis, kui uus liige on liitunud.",
   locale="et_EE", nav_cta=("/kit/et/", "Tasuta juhend 2027", "Juhend"),
   mission=("/mission/?lang=et", "Meist"), f_href="/mission/?lang=et", offer_id="pakkumine",
-  status="Otsime viit klubi, kellega alustada", h1='Rohkem liikmeid. <span>Tasu ainult tulemuse eest.</span>',
-  pitch="Aitame huvilistest liikmeid teha. Ette ei maksa midagi: tasud alles siis, kui uus liige on liitunud.",
+  status="Otsime viit klubi või stuudiot, kellega alustada", h1='Rohkem liikmeid. <span>Tasu ainult tulemuse eest.</span>',
+  pitch="Spordiklubidele, jõusaalidele ja treeningstuudiotele: aitame huvilistest liikmeid teha. Ette ei maksa midagi, tasud alles siis, kui uus liige on liitunud.",
   email_label="E-post", email_ph="E-posti aadress", btn1="Soovin pakkumist",
   phone_label="Telefoninumber", phone_ph="Telefoninumber", btn2="Saada",
   consent='Gym Lead Lab võib minuga ühendust võtta telefoni või e-posti teel. Rohkem infot <a href="#privacy">privaatsustingimustes</a>. Nõusoleku saan alati tagasi võtta.',
@@ -235,8 +257,8 @@ P = {
   desc="For independent gyms and studios: we set up how you answer and follow up every enquiry, so more of them become members. The first 5 gyms in each country pay nothing upfront, only each new member's first month's fee.",
   locale="en_GB", nav_cta=None,
   mission=("/mission/?lang=en", "Our mission"), offer_id="offer",
-  status="Looking for our first 5 gyms", h1='Want more members <span>in your gym?</span>',
-  pitch="We help turn enquiries into members. Nothing upfront: you pay only when a new member joins.",
+  status="Looking for our first 5 gyms and studios", h1='Want more members <span>in your gym?</span>',
+  pitch="For gyms, fitness clubs and studios: we help turn enquiries into members. Nothing upfront, you pay only when a new member joins.",
   email_label="Email address", email_ph="Your email address", btn1="Apply",
   phone_label="Phone number", phone_ph="Your phone number", btn2="Send",
   consent='I agree that Gym Lead Lab may contact me by phone and email about my application, as described in the <a href="#privacy">privacy notice</a>. I can withdraw my consent at any time.',
@@ -544,7 +566,7 @@ def terms_page(l):
     ul = lambda xs: "<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in xs) + "</ul>"
     tiers = ul([f"{a}. {b}" for a, b in o["tiers"]])
     alts = "\n".join(f'<link rel="alternate" hreflang="{k}" href="https://gymleadlab.eu/{v["path"]}/">' for k, v in TERMS.items())
-    sw = flag_links(l, {k: f"/{v['path']}/" for k, v in TERMS.items()})
+    sw = switcher(l, {k: f"/{v['path']}/" for k, v in TERMS.items()})
     sec = lambda h, body: f"<h3>{html.escape(h)}</h3>{body}"
     body = "".join([
         sec(t["who"][0], f"<p>{html.escape(t['who'][1])}</p>"),
@@ -578,7 +600,7 @@ def terms_page(l):
     <a class="lockup" href="{t['home']}" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
     <nav class="nav" aria-label="Menu">
       <a class="navlink opt" href="{t['home']}">{t['nav']}</a>
-      <span class="langs" aria-label="Keel / Nyelv / Language">{sw}</span>
+      {sw}
     </nav>
   </header>
   <main class="legal">
@@ -602,4 +624,22 @@ for l in ("et", "en"):
     d = ROOT / P[l]["path"]
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(page(l), encoding="utf-8")
-print("built hu (updated), et, en, terms pages")
+def put_switch(path, cur, hrefs, data_set=False, where=None):
+    f = ROOT / path
+    t = f.read_text(encoding="utf-8")
+    css = '<style id="gll-lang-css">\n' + SWITCH_CSS + '\n</style>\n'
+    t = re.sub(r'<style id="gll-lang-css">.*?</style>\n', "", t, flags=re.S)
+    t = t.replace("</head>", css + "</head>", 1)
+    t = re.sub(r'<details class="gll-lang">.*?</details><script>if\(!window.__gllLang\).*?</script>', "", t, flags=re.S)
+    t = where(t, switcher(cur, hrefs, data_set))
+    f.write_text(t, encoding="utf-8")
+
+KIT = {"hu": "/kit/hu/", "et": "/kit/et/", "en": "/en/"}
+put_switch("kit/hu/index.html", "hu", KIT, where=lambda t, sw: t.replace('<span class="hdr-r">', '<span class="hdr-r">' + sw, 1))
+put_switch("kit/et/index.html", "et", KIT, where=lambda t, sw: t.replace('<span class="hdr-r">', '<span class="hdr-r">' + sw, 1))
+def mission_where(t, sw):
+    t = re.sub(r'<nav class="lang" aria-label="[^"]*">.*?</nav>', '<nav class="lang-wrap" aria-label="Nyelv / Keel / Language"></nav>', t, flags=re.S)
+    return t.replace('<nav class="lang-wrap" aria-label="Nyelv / Keel / Language"></nav>', '<nav class="lang-wrap" aria-label="Nyelv / Keel / Language">' + sw + '</nav>', 1)
+put_switch("mission/index.html", "hu", {"hu": "?lang=hu", "et": "?lang=et", "en": "?lang=en"}, data_set=True, where=mission_where)
+
+print("built hu (updated), et, en, terms pages, switcher on mission and guide pages")
