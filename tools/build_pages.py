@@ -101,7 +101,7 @@ OFFER = {
  "en": dict(
   eyebrow="Founding Gym Pilot · 5 spots per country",
   h2="The first 5 gyms in each country: €0 upfront, you pay us only for new members",
-  lead="We're looking for 5 gyms in Estonia and 5 in Hungary to launch the system with. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Facebook.",
+  lead="We're starting in Estonia and Hungary, with 5 gyms in each. Elsewhere in Europe? Apply anyway, and we'll tell you honestly whether we can help. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Facebook.",
   build_h="What we build for you",
   build=["A lead page and trial offer on your website, or on ours if you don't have one",
          "Automatic email and WhatsApp follow-ups for new leads",
@@ -264,10 +264,10 @@ P = {
   consent='I agree that Gym Lead Lab may contact me by phone and email about my application, as described in the <a href="#privacy">privacy notice</a>. I can withdraw my consent at any time.',
   done_b="Thanks, we've got it!", done_s="We'll call you soon to talk about how we can help.",
   fine='Two quick steps: email, then phone. We call you and talk, with no obligation, about whether we can help. <a href="#privacy">Privacy</a>',
-  r_id="research", r_eyebrow="From Gym Lead Lab research · Estonia", r_h2="We read the websites of Estonia's gyms and studios",
-  r_big="Only 14% of the Estonian gym and studio websites we read mention a free trial or intro offer. The rest give a new person no easy first step.",
-  r_stats=[("437", "gyms and studios mapped across Estonia, 623 locations"), ("42%", "of the websites we read show no price")], how="How we measured",
-  r_method="In December 2026 we listed Estonia's gyms, training studios and personal training businesses from public Business Register and Google Maps data. 248 of the 437 businesses have a website; we read 226 of them and checked for prices, a class schedule, a trial offer and online booking. We never publish any gym's name or result.",
+  r_id="research", r_eyebrow="From Gym Lead Lab research · Estonia and Hungary", r_h2="We studied gym websites in two European markets",
+  r_num="92%", r_big="of the 213 Budapest gym websites we tested take more than 3 seconds to load on a phone. Not every interested person waits that long.",
+  r_stats=[("14%", "of the 226 Estonian gym and studio websites we read mention a free trial or intro offer"), ("42%", "of those Estonian websites show no price")], how="How we measured",
+  r_method="Estonia: in December 2026 we listed the country's gyms, training studios and personal training businesses from public Business Register and Google Maps data. 248 of the 437 businesses have a website; we read 226 of them and checked for prices, a class schedule, a trial offer and online booking. Hungary: we tested 213 Budapest gym websites listed on Google Maps with Google Lighthouse on mobile (the same test PageSpeed Insights runs) and measured when the main content appears. We never publish any gym's name or result.",
   kit=("/kit/et/", "Free guide (in Estonian): 6 reasons people skip your gym, and how to fix them →"),
   h_eyebrow="How it works", h_id="how", h_h2="You pay us only when a new member joins",
   steps=[("A 15-minute call", "We look at your gym and your numbers together and show you where you lose the most interested people. No obligation."),
@@ -281,6 +281,7 @@ P = {
   faq=[("What is Gym Lead Lab?", "Gym Lead Lab helps independent gyms and studios get more members. We build the system that answers new enquiries fast and make your Instagram and Facebook ads. The company is run by OÜ Eulers in Estonia."),
        ("How much does it cost?", 'In the pilot, €0 upfront and €0 a month. For each new member you pay their first month\'s fee, and you spend at least €300 a month on ads in your own account. After 90 days: €290 or €490 a month, or stop. <a href="/en/terms/">Full terms</a>.'),
        ("Is there a contract?", "No long-term contract. We put the terms in writing before we start. You can stop any time: your ad account, the ads and your lead list stay yours."),
+       ("Do you work outside Estonia and Hungary?", "The pilot starts in Estonia and Hungary, with 5 spots in each. If your gym is elsewhere in Europe, apply anyway: we'll tell you honestly whether we can help."),
        ("What happens after I apply?", "We call you and spend about 15 minutes working out whether we can help your gym. If we can, we explain the terms. If not, we'll tell you honestly.")],
   last_h2="Want more members in your gym?", last_lead="Leave your email and phone number, and we'll call you.", last_cta="Apply",
   mission_line="No one should be afraid to start.",
@@ -317,7 +318,7 @@ def page(l):
     stats = "\n        ".join(f'<div class="card"><b>{n}</b><span>{t}</span></div>' for n, t in p["r_stats"])
     steps = "\n        ".join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in p["steps"])
     faq = "\n        ".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
-    big_num, big_rest = "14%", p["r_big"]
+    big_num, big_rest = p.get("r_num", "14%"), p["r_big"]
     js = p["js"]
     return f"""<!doctype html>
 <html lang="{l}">
@@ -427,7 +428,7 @@ def page(l):
     <section class="sec" aria-labelledby="founder-title">
       <p class="eyebrow" id="founder-title">{p['f_eyebrow']}</p>
       <div class="card founder">
-        <img src="/mission/hain-sarg.png" width="132" height="132" alt="{p['f_alt']}" loading="lazy">
+        <img src="/mission/hain-portrait.png" width="170" height="170" alt="{p['f_alt']}" loading="lazy">
         <div>
           <blockquote>{p['f_quote']}</blockquote>
           <p class="who">{p['f_who']}</p>

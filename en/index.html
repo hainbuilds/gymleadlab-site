@@ -89,6 +89,14 @@
     },
     {
      "@type": "Question",
+     "name": "Do you work outside Estonia and Hungary?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The pilot starts in Estonia and Hungary, with 5 spots in each. If your gym is elsewhere in Europe, apply anyway: we'll tell you honestly whether we can help."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "What happens after I apply?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -228,9 +236,10 @@ body:has(#privacy:target) .more { display: none; }
 .steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-logo); font-weight: 700; font-size: .95rem; color: var(--navy); background: var(--paper); }
 .steps h3 { margin: 6px 0 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; }
 .steps p { margin: 0; color: var(--slate); font-size: .96rem; }
-.founder { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 26px; align-items: center; }
-@media (max-width: 560px) { .founder { grid-template-columns: 1fr; } }
-.founder img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(148,163,184,.3); }
+.founder { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px; align-items: end; padding-bottom: 0; overflow: hidden; }
+.founder > div { padding-bottom: 26px; }
+.founder img { display: block; width: 170px; height: 170px; object-fit: contain; object-position: bottom; }
+@media (max-width: 560px) { .founder { grid-template-columns: 1fr; gap: 0; padding-top: 18px; } .founder > div { padding-top: 0; } .founder img { width: 150px; height: 150px; } }
 .founder blockquote { margin: 0; font-size: 1.12rem; line-height: 1.5; color: var(--text); text-wrap: pretty; }
 .founder .who { margin: 12px 0 0; font-size: .9rem; color: var(--slate); }
 .founder .who b { color: var(--paper); font-weight: 600; }
@@ -351,17 +360,17 @@ body:has(#privacy:target) .more { display: none; }
 
   <div class="more">
     <section class="sec" id="research" aria-labelledby="research-title">
-      <p class="eyebrow">From Gym Lead Lab research · Estonia</p>
-      <h2 id="research-title">We read the websites of Estonia's gyms and studios</h2>
+      <p class="eyebrow">From Gym Lead Lab research · Estonia and Hungary</p>
+      <h2 id="research-title">We studied gym websites in two European markets</h2>
       <div class="card big">
-        <span class="num">14%</span>
-        <p>Only 14% of the Estonian gym and studio websites we read mention a free trial or intro offer. The rest give a new person no easy first step.</p>
+        <span class="num">92%</span>
+        <p>of the 213 Budapest gym websites we tested take more than 3 seconds to load on a phone. Not every interested person waits that long.</p>
       </div>
       <div class="stats">
-        <div class="card"><b>437</b><span>gyms and studios mapped across Estonia, 623 locations</span></div>
-        <div class="card"><b>42%</b><span>of the websites we read show no price</span></div>
+        <div class="card"><b>14%</b><span>of the 226 Estonian gym and studio websites we read mention a free trial or intro offer</span></div>
+        <div class="card"><b>42%</b><span>of those Estonian websites show no price</span></div>
       </div>
-      <details class="how"><summary>How we measured</summary><p class="method">In December 2026 we listed Estonia's gyms, training studios and personal training businesses from public Business Register and Google Maps data. 248 of the 437 businesses have a website; we read 226 of them and checked for prices, a class schedule, a trial offer and online booking. We never publish any gym's name or result.</p></details>
+      <details class="how"><summary>How we measured</summary><p class="method">Estonia: in December 2026 we listed the country's gyms, training studios and personal training businesses from public Business Register and Google Maps data. 248 of the 437 businesses have a website; we read 226 of them and checked for prices, a class schedule, a trial offer and online booking. Hungary: we tested 213 Budapest gym websites listed on Google Maps with Google Lighthouse on mobile (the same test PageSpeed Insights runs) and measured when the main content appears. We never publish any gym's name or result.</p></details>
       <a class="kitlink" href="/kit/et/">Free guide (in Estonian): 6 reasons people skip your gym, and how to fix them →</a>
     </section>
 
@@ -379,7 +388,7 @@ body:has(#privacy:target) .more { display: none; }
     <section class="sec" id="offer" aria-labelledby="offer-title">
       <p class="eyebrow">Founding Gym Pilot · 5 spots per country</p>
       <h2 id="offer-title">The first 5 gyms in each country: €0 upfront, you pay us only for new members</h2>
-      <p class="lead">We're looking for 5 gyms in Estonia and 5 in Hungary to launch the system with. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Facebook.</p>
+      <p class="lead">We're starting in Estonia and Hungary, with 5 gyms in each. Elsewhere in Europe? Apply anyway, and we'll tell you honestly whether we can help. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Facebook.</p>
       <div class="offer-grid">
         <div class="card"><h3>What we build for you</h3><ul class="ticks"><li>A lead page and trial offer on your website, or on ours if you don&#x27;t have one</li><li>Automatic email and WhatsApp follow-ups for new leads</li><li>An alert to you for every new lead</li><li>Ready Instagram and Facebook ad templates: you pick the ones you like, and we launch them together</li></ul></div>
         <div class="card pay"><h3>What you pay</h3><b class="zero">€0</b><span>setup and monthly fee for 90 days</span><p class="note">For each new member, their first month&#x27;s fee. No new members, no invoice.</p><p class="note">No long-term contract. You can stop any time: your ad account, the ads and your lead list stay yours.</p><p class="note">After 90 days: €290 or €490 a month, or stop.</p></div>
@@ -392,7 +401,7 @@ body:has(#privacy:target) .more { display: none; }
     <section class="sec" aria-labelledby="founder-title">
       <p class="eyebrow" id="founder-title">Who's behind it</p>
       <div class="card founder">
-        <img src="/mission/hain-sarg.png" width="132" height="132" alt="Hain Särg, founder of Gym Lead Lab" loading="lazy">
+        <img src="/mission/hain-portrait.png" width="170" height="170" alt="Hain Särg, founder of Gym Lead Lab" loading="lazy">
         <div>
           <blockquote>“I've spent 8 years selling face to face and leading sales teams. Now I help gyms do the same.”</blockquote>
           <p class="who"><b>Hain Särg</b>, founder, Gym Lead Lab</p>
@@ -408,6 +417,7 @@ body:has(#privacy:target) .more { display: none; }
         <details><summary>What is Gym Lead Lab?</summary><p>Gym Lead Lab helps independent gyms and studios get more members. We build the system that answers new enquiries fast and make your Instagram and Facebook ads. The company is run by OÜ Eulers in Estonia.</p></details>
         <details><summary>How much does it cost?</summary><p>In the pilot, €0 upfront and €0 a month. For each new member you pay their first month's fee, and you spend at least €300 a month on ads in your own account. After 90 days: €290 or €490 a month, or stop. <a href="/en/terms/">Full terms</a>.</p></details>
         <details><summary>Is there a contract?</summary><p>No long-term contract. We put the terms in writing before we start. You can stop any time: your ad account, the ads and your lead list stay yours.</p></details>
+        <details><summary>Do you work outside Estonia and Hungary?</summary><p>The pilot starts in Estonia and Hungary, with 5 spots in each. If your gym is elsewhere in Europe, apply anyway: we'll tell you honestly whether we can help.</p></details>
         <details><summary>What happens after I apply?</summary><p>We call you and spend about 15 minutes working out whether we can help your gym. If we can, we explain the terms. If not, we'll tell you honestly.</p></details>
       </div>
     </section>

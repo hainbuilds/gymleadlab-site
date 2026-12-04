@@ -261,9 +261,10 @@ body:has(#privacy:target) .more { display: none; }
 .steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-logo); font-weight: 700; font-size: .95rem; color: var(--navy); background: var(--paper); }
 .steps h3 { margin: 6px 0 0; font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; }
 .steps p { margin: 0; color: var(--slate); font-size: .96rem; }
-.founder { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 26px; align-items: center; }
-@media (max-width: 560px) { .founder { grid-template-columns: 1fr; } }
-.founder img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; border: 1px solid rgba(148,163,184,.3); }
+.founder { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px; align-items: end; padding-bottom: 0; overflow: hidden; }
+.founder > div { padding-bottom: 26px; }
+.founder img { display: block; width: 170px; height: 170px; object-fit: contain; object-position: bottom; }
+@media (max-width: 560px) { .founder { grid-template-columns: 1fr; gap: 0; padding-top: 18px; } .founder > div { padding-top: 0; } .founder img { width: 150px; height: 150px; } }
 .founder blockquote { margin: 0; font-size: 1.12rem; line-height: 1.5; color: var(--text); text-wrap: pretty; }
 .founder .who { margin: 12px 0 0; font-size: .9rem; color: var(--slate); }
 .founder .who b { color: var(--paper); font-weight: 600; }
@@ -424,7 +425,7 @@ body:has(#privacy:target) .more { display: none; }
     <section class="sec" aria-labelledby="alapito-title">
       <p class="eyebrow" id="alapito-title">Ki áll mögötte</p>
       <div class="card founder">
-        <img src="/mission/hain-sarg.png" width="132" height="132" alt="Hain Särg, a Gym Lead Lab alapítója" loading="lazy">
+        <img src="/mission/hain-portrait.png" width="170" height="170" alt="Hain Särg, a Gym Lead Lab alapítója" loading="lazy">
         <div>
           <blockquote>„8 éve értékesítek személyesen és vezetek értékesítési csapatokat. Most abban segítek az edzőtermeknek, hogy ugyanezt tegyék.”</blockquote>
           <p class="who"><b>Hain Särg</b>, alapító, Gym Lead Lab</p>
