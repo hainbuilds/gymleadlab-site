@@ -101,7 +101,7 @@
      "name": "Mi az a Gym Lead Lab?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A Gym Lead Lab független budapesti edzőtermeknek és stúdióknak segít több tagot szerezni. Felépítjük az érdeklődők fogadásának rendszerét, Instagram- és Facebook-hirdetéseket készítünk, a csapatodnak pedig forgatókönyvet a hívásokhoz és az első látogatáshoz. Amit javaslunk, az saját kutatásra épül: 213 budapesti edzőtermi weboldalt teszteltünk, és 249 amerikai és európai szakértői videót elemeztünk. A céget az észtországi OÜ Eulers üzemelteti."
+      "text": "A Gym Lead Lab független edzőtermeknek és stúdióknak segít több tagot szerezni. Felépítjük a rendszert, amely gyorsan válaszol az új érdeklődőknek, Instagram- és Facebook-hirdetéseket készítünk, a csapatodnak pedig forgatókönyvet adunk a hívásokhoz és az első látogatáshoz. A céget az észtországi OÜ Eulers üzemelteti."
      }
     },
     {
@@ -109,23 +109,7 @@
      "name": "Mennyibe kerül?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A pilotban 0 € előre és 0 € havidíj. Minden új tagért, aki a mi űrlapunkon vagy egy közösen indított hirdetésen keresztül érkezik, és 60 napon belül fizetős bérletet vagy csomagot vásárol, az első havi díját fizeted. Az ingyenes vagy kedvezményes próba nem számít. A hirdetésekre te költesz legalább havi 300 €-t (kb. 120 000 Ft) a saját fiókodból. 90 nap után folytathatod havi 290 € vagy 490 € díjjal, tagonként, vagy kiszállhatsz."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Mit jelent az „első havi díj” az én termemben?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Havi bérletes teremben annak a bérletnek egy havi ára, amellyel a tag csatlakozik. Ha alkalmas bérletet vagy csomagot árulsz (jóga, pilates, csoportos órák), akkor az első teljes árú csomag, amelyet a próbaajánlat után vásárol, de legfeljebb a havi korlátlan bérleted ára. Személyi edzőnél az ügyfél által vásárolt csomagból egy hónapnyi edzés ára. Éves vagy szezonális bérletnél az ár egy hónapra eső része. Az ingyenes vagy kedvezményes próba sosem számít."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Kinek szól?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Független budapesti edzőtermeknek, stúdióknak, személyi edzőknek, box- és küzdősporttermeknek, jóga- és pilatesstúdióknak. Nem neked szól, ha franchise vagy, és a marketinget a központ intézi, vagy ha a termed már most is tele van."
+      "text": "A pilotban 0 € előre és 0 € havidíj. Minden új tagért az első havi díját fizeted, a hirdetésekre pedig legalább havi 300 €-t (kb. 120 000 Ft) költesz a saját fiókodból. 90 nap után havi 290 € vagy 490 €, vagy kiszállsz. <a href=\"/feltetelek/\">Minden feltétel</a>."
      }
     },
     {
@@ -133,15 +117,7 @@
      "name": "Van szerződés?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Hosszú szerződés nincs. A feltételeket egy rövid hívásban egyeztetjük, és írásba foglaljuk, mielőtt bármi elindul. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések, a forgatókönyvek és az érdeklődők listája nálad marad."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Mire van szükségetek tőlem?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Az ajánlatodra és az áraidra, legalább havi 300 € hirdetési keretre a saját fiókodban, arra, hogy az új érdeklődőket 15 percen belül felhívd, és hogy a rendszerben jelöld, ki csatlakozott."
+      "text": "Nincs hosszú távú szerződés. A feltételeket indulás előtt írásba foglaljuk. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések, a forgatókönyvek és az érdeklődők listája nálad marad."
      }
     },
     {
@@ -310,7 +286,13 @@ body:has(#privacy:target) .more { display: none; }
 .langs { display: inline-flex; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 3px; background: var(--night-2); }
 .langs a { font-size: .74rem; font-weight: 600; color: var(--slate); text-decoration: none; padding: 3px 9px; border-radius: 999px; }
 .langs a[aria-current="page"] { background: rgba(148,163,184,.18); color: var(--paper); }
-.offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.how summary { cursor: pointer; font-size: .85rem; color: var(--slate); }
+.how .method { margin-top: 8px; }
+.legal h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.1; }
+.legal ul { margin: 0; padding-left: 20px; color: var(--slate); font-size: .96rem; display: grid; gap: 4px; }
+.legal ul + p, .legal p + ul { margin-top: 8px; }
 @media (max-width: 820px) { .offer-grid { grid-template-columns: 1fr; } }
 .offer-grid h3 { margin: 0 0 12px; font-size: 1.08rem; font-weight: 600; letter-spacing: -.01em; }
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -395,10 +377,8 @@ body:has(#privacy:target) .more { display: none; }
       <div class="stats">
         <div class="card"><b>213</b><span>budapesti edzőtermi weboldalt teszteltünk mobilon</span></div>
         <div class="card"><b>8,3 mp</b><span>a betöltési idő mediánja telefonon</span></div>
-        <div class="card"><b>21</b><span>beszélgetés budapestiekkel, akik edzőtermet, edzőt vagy órát választanak</span></div>
-        <div class="card"><b>249</b><span>elemzett szakértői videó amerikai és európai edzőtermi tanácsadóktól</span></div>
       </div>
-      <p class="method">Módszer: a Google Térképen listázott 420 budapesti edzőterem 239 egyedi weboldalát teszteltük Google Lighthouse mobilteszttel (ugyanez fut a PageSpeed Insightsban), és azt mértük, mikor jelenik meg a fő tartalom. 21 oldal nem volt elérhető, 5 link nem edzőtermi weboldal volt, így 213 maradt. Egyetlen edzőterem nevét vagy eredményét sem tesszük közzé. A sajátodat ingyen megmérheted a <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a> oldalán.</p>
+      <details class="how"><summary>Hogyan mértük?</summary><p class="method">A Google Térképen listázott 420 budapesti edzőterem 239 egyedi weboldalát teszteltük Google Lighthouse mobilteszttel (ugyanez fut a PageSpeed Insightsban), és azt mértük, mikor jelenik meg a fő tartalom. 21 oldal nem volt elérhető, 5 link nem edzőtermi weboldal volt, így 213 maradt. Egyetlen edzőterem nevét vagy eredményét sem tesszük közzé. A sajátodat ingyen megmérheted a <a href="https://pagespeed.web.dev/" rel="noopener">PageSpeed Insights</a> oldalán.</p></details>
     </section>
 
     <section class="sec" id="hogyan" aria-labelledby="hogyan-title">
@@ -418,11 +398,10 @@ body:has(#privacy:target) .more { display: none; }
       <p class="lead">5 magyarországi edzőtermet keresünk, akikkel együtt indítjuk el a rendszert. Ha nincs új tag, nekünk nem fizetsz semmit. A saját költséged a hirdetési keret, amelyet közvetlenül a Metának fizetsz.</p>
       <div class="offer-grid">
         <div class="card"><h3>Amit felépítünk neked</h3><ul class="ticks"><li>Érdeklődő oldal és próbaajánlat a weboldaladon, vagy ha nincs, a miénken</li><li>Automatikus követés: e-mailek és WhatsApp-üzenetek az érdeklődőknek</li><li>Értesítés neked minden új érdeklődőről</li><li>10–15 Instagram- és Facebook-hirdetés és egy indító hívás</li><li>Telefonos és első látogatási forgatókönyv a csapatodnak</li><li>Havi 30 perces áttekintés a számokról</li></ul></div>
-        <div class="card pay"><h3>Amit fizetsz</h3><b class="zero">0 €</b><span>beállítás és havidíj 90 napig</span><p class="note">Minden új tagért az első havi tagdíját. Nincs új tag, nincs számla.</p><p class="note">Nincs hosszú távú szerződés. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések, a forgatókönyvek és az érdeklődők listája nálad marad.</p></div>
+        <div class="card pay"><h3>Amit fizetsz</h3><b class="zero">0 €</b><span>beállítás és havidíj 90 napig</span><p class="note">Minden új tagért az első havi tagdíját. Nincs új tag, nincs számla.</p><p class="note">Nincs hosszú távú szerződés. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések, a forgatókönyvek és az érdeklődők listája nálad marad.</p><p class="note">90 nap után havi 290 € vagy 490 €, vagy kiszállsz.</p></div>
         <div class="card"><h3>Amit tőled kérünk</h3><ul class="ticks"><li>Legalább havi 300 € (kb. 120 000 Ft) hirdetési keret 90 napig, a saját hirdetési fiókodból</li><li>Az új érdeklődőket 15 percen belül felhívod</li><li>A rendszerben jelölöd, ki csatlakozott</li><li>Engedély, hogy az eredményeket esettanulmányként bemutassuk</li></ul></div>
-        <div class="card"><h3>90 nap után, ha folytatnád</h3><div class="tiers"><div><b>Stúdió · 290 €/hó (kb. 115 000 Ft)</b><span>A 490 € beállítási díj elmarad. Az a hónap, amikor 3-nál kevesebb új tag jön, ingyenes.</span></div><div><b>Pro · 490 €/hó (kb. 195 000 Ft)</b><span>Az a hónap, amikor 5-nél kevesebb új tag jön, ingyenes.</span></div><div><b>Tagonként</b><span>Maradsz a tagonkénti díjnál, havi minimum 150 €.</span></div></div></div>
       </div>
-      <div class="offer-foot"><p class="method">Új tagnak az számít, aki a mi űrlapunkon vagy egy közösen indított hirdetésen keresztül érkezett, és 60 napon belül fizetős bérletet vagy csomagot vásárolt. Az ingyenes vagy kedvezményes próba nem számít. A forintösszegek tájékoztató jellegűek.</p><a class="cta" href="#top" data-to-form>Kérek egy helyet az 5-ből</a></div>
+      <div class="offer-foot"><p class="method">Új tag: aki a mi űrlapunkon vagy közös hirdetésünkön keresztül érkezik, és 60 napon belül fizetős bérletet vesz. <a href="/feltetelek/">Minden feltétel →</a></p><a class="cta" href="#top" data-to-form>Kérek egy helyet az 5-ből</a></div>
     </section>
     <!-- OFFER:END -->
 
@@ -433,7 +412,6 @@ body:has(#privacy:target) .more { display: none; }
         <div>
           <blockquote>„8 éve értékesítek személyesen és vezetek értékesítési csapatokat. Most abban segítek az edzőtermeknek, hogy ugyanezt tegyék: gyorsan válaszoljanak, elvezessék az embereket az igenig, és megtartsák őket.”</blockquote>
           <p class="who"><b>Hain Särg</b>, alapító, Gym Lead Lab</p>
-          <p class="facts">8 év értékesítésben · 15 000+ értékesítési beszélgetés · 2 100+ személyes eladás</p>
           <a href="/mission/">Miért hoztam létre a Gym Lead Labet →</a>
         </div>
       </div>
@@ -443,12 +421,9 @@ body:has(#privacy:target) .more { display: none; }
       <p class="eyebrow">Gyakori kérdések</p>
       <h2 id="gyik-title">Mielőtt jelentkezel</h2>
       <div class="faq">
-        <details><summary>Mi az a Gym Lead Lab?</summary><p>A Gym Lead Lab független budapesti edzőtermeknek és stúdióknak segít több tagot szerezni. Felépítjük az érdeklődők fogadásának rendszerét, Instagram- és Facebook-hirdetéseket készítünk, a csapatodnak pedig forgatókönyvet a hívásokhoz és az első látogatáshoz. Amit javaslunk, az saját kutatásra épül: 213 budapesti edzőtermi weboldalt teszteltünk, és 249 amerikai és európai szakértői videót elemeztünk. A céget az észtországi OÜ Eulers üzemelteti.</p></details>
-        <details><summary>Mennyibe kerül?</summary><p>A pilotban 0 € előre és 0 € havidíj. Minden új tagért, aki a mi űrlapunkon vagy egy közösen indított hirdetésen keresztül érkezik, és 60 napon belül fizetős bérletet vagy csomagot vásárol, az első havi díját fizeted. Az ingyenes vagy kedvezményes próba nem számít. A hirdetésekre te költesz legalább havi 300 €-t (kb. 120 000 Ft) a saját fiókodból. 90 nap után folytathatod havi 290 € vagy 490 € díjjal, tagonként, vagy kiszállhatsz.</p></details>
-        <details><summary>Mit jelent az „első havi díj” az én termemben?</summary><p>Havi bérletes teremben annak a bérletnek egy havi ára, amellyel a tag csatlakozik. Ha alkalmas bérletet vagy csomagot árulsz (jóga, pilates, csoportos órák), akkor az első teljes árú csomag, amelyet a próbaajánlat után vásárol, de legfeljebb a havi korlátlan bérleted ára. Személyi edzőnél az ügyfél által vásárolt csomagból egy hónapnyi edzés ára. Éves vagy szezonális bérletnél az ár egy hónapra eső része. Az ingyenes vagy kedvezményes próba sosem számít.</p></details>
-        <details><summary>Kinek szól?</summary><p>Független budapesti edzőtermeknek, stúdióknak, személyi edzőknek, box- és küzdősporttermeknek, jóga- és pilatesstúdióknak. Nem neked szól, ha franchise vagy, és a marketinget a központ intézi, vagy ha a termed már most is tele van.</p></details>
-        <details><summary>Van szerződés?</summary><p>Hosszú szerződés nincs. A feltételeket egy rövid hívásban egyeztetjük, és írásba foglaljuk, mielőtt bármi elindul. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések, a forgatókönyvek és az érdeklődők listája nálad marad.</p></details>
-        <details><summary>Mire van szükségetek tőlem?</summary><p>Az ajánlatodra és az áraidra, legalább havi 300 € hirdetési keretre a saját fiókodban, arra, hogy az új érdeklődőket 15 percen belül felhívd, és hogy a rendszerben jelöld, ki csatlakozott.</p></details>
+        <details><summary>Mi az a Gym Lead Lab?</summary><p>A Gym Lead Lab független edzőtermeknek és stúdióknak segít több tagot szerezni. Felépítjük a rendszert, amely gyorsan válaszol az új érdeklődőknek, Instagram- és Facebook-hirdetéseket készítünk, a csapatodnak pedig forgatókönyvet adunk a hívásokhoz és az első látogatáshoz. A céget az észtországi OÜ Eulers üzemelteti.</p></details>
+        <details><summary>Mennyibe kerül?</summary><p>A pilotban 0 € előre és 0 € havidíj. Minden új tagért az első havi díját fizeted, a hirdetésekre pedig legalább havi 300 €-t (kb. 120 000 Ft) költesz a saját fiókodból. 90 nap után havi 290 € vagy 490 €, vagy kiszállsz. <a href="/feltetelek/">Minden feltétel</a>.</p></details>
+        <details><summary>Van szerződés?</summary><p>Nincs hosszú távú szerződés. A feltételeket indulás előtt írásba foglaljuk. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések, a forgatókönyvek és az érdeklődők listája nálad marad.</p></details>
         <details><summary>Mi történik, miután jelentkeztem?</summary><p>Felhívunk, és nagyjából 15 percben átbeszéljük, tudunk-e segíteni az edzőtermednek. Ha igen, elmondjuk a feltételeket. Ha nem, azt is őszintén megmondjuk.</p></details>
       </div>
     </section>

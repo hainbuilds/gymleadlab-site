@@ -29,4 +29,25 @@
     <loc>https://gymleadlab.eu/mission/</loc>
     <lastmod>2026-12-02</lastmod>
   </url>
+  <url>
+    <loc>https://gymleadlab.eu/feltetelek/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/feltetelek/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/tingimused/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/terms/"/>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/et/tingimused/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/feltetelek/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/tingimused/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/terms/"/>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/en/terms/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/feltetelek/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/tingimused/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/terms/"/>
+    <lastmod>2026-12-04</lastmod>
+  </url>
 </urlset>

@@ -68,7 +68,7 @@
      "name": "What is Gym Lead Lab?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Gym Lead Lab helps independent gyms and studios get more members. We build the system that handles new enquiries, make your Instagram and Facebook ads and give your team a script for calls and first visits. What we recommend is based on our own research: we mapped 437 gyms and studios in Estonia, speed-tested 213 gym websites in Budapest and analysed 249 expert videos from the US and Europe. The company is run by OÜ Eulers in Estonia."
+      "text": "Gym Lead Lab helps independent gyms and studios get more members. We build the system that answers new enquiries fast, make your Instagram and Facebook ads and give your team a script for calls and first visits. The company is run by OÜ Eulers in Estonia."
      }
     },
     {
@@ -76,31 +76,7 @@
      "name": "How much does it cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In the pilot, €0 upfront and €0 a month. For each person who comes through our form or an ad we launched together and buys a paid membership or package within 60 days, you pay their first month's fee. Free or discounted trials don't count. You spend at least €300 a month on ads in your own account. After 90 days you can continue at €290 or €490 a month, per member, or stop."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Why do I run the ads myself?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "So the ad account, the data and the whole history stay yours. We make the ads and help you launch them on Instagram and Facebook; you pay Meta directly."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Who is it for?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Independent gyms, studios, personal trainers, boxing and martial arts gyms, yoga and Pilates studios and CrossFit boxes in Estonia and Hungary. It's not a fit for franchises whose marketing is run centrally, or for gyms that are already full."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What counts as the “first month's fee” for my gym or studio?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "With monthly memberships, one month of the plan the new member joins on. If you sell class packs or drop-ins (yoga, Pilates, group classes), it's the first full-price pack they buy after the intro offer, capped at your monthly unlimited price. For personal trainers, one month's worth of sessions from the package the client buys. For annual or term plans, one month's share of the price. Free or discounted trials never count."
+      "text": "In the pilot, €0 upfront and €0 a month. For each new member you pay their first month's fee, and you spend at least €300 a month on ads in your own account. After 90 days: €290 or €490 a month, or stop. <a href=\"/en/terms/\">Full terms</a>."
      }
     },
     {
@@ -108,7 +84,7 @@
      "name": "Is there a contract?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No long contract. We agree the terms on a short call and put them in writing before we start. You can stop any time: your ad account, the ads, the scripts and your lead list stay yours."
+      "text": "No long-term contract. We put the terms in writing before we start. You can stop any time: your ad account, the ads, the scripts and your lead list stay yours."
      }
     },
     {
@@ -277,7 +253,13 @@ body:has(#privacy:target) .more { display: none; }
 .langs { display: inline-flex; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 3px; background: var(--night-2); }
 .langs a { font-size: .74rem; font-weight: 600; color: var(--slate); text-decoration: none; padding: 3px 9px; border-radius: 999px; }
 .langs a[aria-current="page"] { background: rgba(148,163,184,.18); color: var(--paper); }
-.offer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.offer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.how summary { cursor: pointer; font-size: .85rem; color: var(--slate); }
+.how .method { margin-top: 8px; }
+.legal h1 { margin: 0 0 6px; font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.1; }
+.legal ul { margin: 0; padding-left: 20px; color: var(--slate); font-size: .96rem; display: grid; gap: 4px; }
+.legal ul + p, .legal p + ul { margin-top: 8px; }
 @media (max-width: 820px) { .offer-grid { grid-template-columns: 1fr; } }
 .offer-grid h3 { margin: 0 0 12px; font-size: 1.08rem; font-weight: 600; letter-spacing: -.01em; }
 .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -361,11 +343,9 @@ body:has(#privacy:target) .more { display: none; }
       </div>
       <div class="stats">
         <div class="card"><b>437</b><span>gyms and studios mapped across Estonia, 623 locations</span></div>
-        <div class="card"><b>43%</b><span>of those businesses have no website at all</span></div>
         <div class="card"><b>42%</b><span>of the websites we read show no price</span></div>
-        <div class="card"><b>77%</b><span>of locations have fewer than 20 Google reviews</span></div>
       </div>
-      <p class="method">Method: in December 2026 we listed Estonia's gyms, training studios and personal training businesses from public Business Register and Google Maps data. 248 of the 437 businesses have a website; we read 226 of them and checked for prices, a class schedule, a trial offer and online booking. We never publish any gym's name or result.</p>
+      <details class="how"><summary>How we measured</summary><p class="method">In December 2026 we listed Estonia's gyms, training studios and personal training businesses from public Business Register and Google Maps data. 248 of the 437 businesses have a website; we read 226 of them and checked for prices, a class schedule, a trial offer and online booking. We never publish any gym's name or result.</p></details>
       <a class="kitlink" href="/kit/et/">Free guide (in Estonian): 6 reasons people skip your gym →</a>
     </section>
 
@@ -386,11 +366,10 @@ body:has(#privacy:target) .more { display: none; }
       <p class="lead">We're looking for 5 gyms in Estonia and 5 in Hungary to launch the system with. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Meta.</p>
       <div class="offer-grid">
         <div class="card"><h3>What we build for you</h3><ul class="ticks"><li>A lead page and trial offer on your website, or on ours if you don&#x27;t have one</li><li>Automatic email and WhatsApp follow-ups for new leads</li><li>An alert to you for every new lead</li><li>10–15 Instagram and Facebook ads and a launch call</li><li>A phone and first-visit script for your team</li><li>A 30-minute review of the numbers every month</li></ul></div>
-        <div class="card pay"><h3>What you pay</h3><b class="zero">€0</b><span>setup and monthly fee for 90 days</span><p class="note">For each new member, their first month&#x27;s fee. No new members, no invoice.</p><p class="note">No long-term contract. You can stop any time: your ad account, the ads, the scripts and your lead list stay yours.</p></div>
+        <div class="card pay"><h3>What you pay</h3><b class="zero">€0</b><span>setup and monthly fee for 90 days</span><p class="note">For each new member, their first month&#x27;s fee. No new members, no invoice.</p><p class="note">No long-term contract. You can stop any time: your ad account, the ads, the scripts and your lead list stay yours.</p><p class="note">After 90 days: €290 or €490 a month, or stop.</p></div>
         <div class="card"><h3>What we ask from you</h3><ul class="ticks"><li>An ad budget of at least €300 a month for 90 days, in your own ad account</li><li>You call new leads within 15 minutes</li><li>You mark in the system who joined</li><li>Permission to share the results as a case study</li></ul></div>
-        <div class="card"><h3>After 90 days, if you want to continue</h3><div class="tiers"><div><b>Studio · €290/month</b><span>The €490 setup fee is waived. Any month with fewer than 3 new members is free.</span></div><div><b>Pro · €490/month</b><span>Any month with fewer than 5 new members is free.</span></div><div><b>Per member</b><span>Stay on a fee per new member, with a €150 monthly minimum.</span></div></div></div>
       </div>
-      <div class="offer-foot"><p class="method">A new member is someone who came through our form or an ad we launched together and bought a paid membership or package within 60 days. Free or discounted trials don't count. Prices exclude VAT.</p><a class="cta" href="#top" data-to-form>Claim a spot</a></div>
+      <div class="offer-foot"><p class="method">A new member is someone who came through our form or ads and bought a paid membership within 60 days. <a href="/en/terms/">Full terms →</a></p><a class="cta" href="#top" data-to-form>Claim a spot</a></div>
     </section>
     <!-- OFFER:END -->
 
@@ -401,7 +380,6 @@ body:has(#privacy:target) .more { display: none; }
         <div>
           <blockquote>“I've spent 8 years selling face to face and leading sales teams. Now I help gyms do the same: answer fast, guide people to a yes, and keep them coming.”</blockquote>
           <p class="who"><b>Hain Särg</b>, founder, Gym Lead Lab</p>
-          <p class="facts">8 years in sales · 15,000+ sales conversations · 2,100+ sales made face to face</p>
           <a href="/mission/?lang=en">Why I started Gym Lead Lab →</a>
         </div>
       </div>
@@ -411,12 +389,9 @@ body:has(#privacy:target) .more { display: none; }
       <p class="eyebrow">Questions</p>
       <h2 id="faq-title">Before you apply</h2>
       <div class="faq">
-        <details><summary>What is Gym Lead Lab?</summary><p>Gym Lead Lab helps independent gyms and studios get more members. We build the system that handles new enquiries, make your Instagram and Facebook ads and give your team a script for calls and first visits. What we recommend is based on our own research: we mapped 437 gyms and studios in Estonia, speed-tested 213 gym websites in Budapest and analysed 249 expert videos from the US and Europe. The company is run by OÜ Eulers in Estonia.</p></details>
-        <details><summary>How much does it cost?</summary><p>In the pilot, €0 upfront and €0 a month. For each person who comes through our form or an ad we launched together and buys a paid membership or package within 60 days, you pay their first month's fee. Free or discounted trials don't count. You spend at least €300 a month on ads in your own account. After 90 days you can continue at €290 or €490 a month, per member, or stop.</p></details>
-        <details><summary>Why do I run the ads myself?</summary><p>So the ad account, the data and the whole history stay yours. We make the ads and help you launch them on Instagram and Facebook; you pay Meta directly.</p></details>
-        <details><summary>Who is it for?</summary><p>Independent gyms, studios, personal trainers, boxing and martial arts gyms, yoga and Pilates studios and CrossFit boxes in Estonia and Hungary. It's not a fit for franchises whose marketing is run centrally, or for gyms that are already full.</p></details>
-        <details><summary>What counts as the “first month's fee” for my gym or studio?</summary><p>With monthly memberships, one month of the plan the new member joins on. If you sell class packs or drop-ins (yoga, Pilates, group classes), it's the first full-price pack they buy after the intro offer, capped at your monthly unlimited price. For personal trainers, one month's worth of sessions from the package the client buys. For annual or term plans, one month's share of the price. Free or discounted trials never count.</p></details>
-        <details><summary>Is there a contract?</summary><p>No long contract. We agree the terms on a short call and put them in writing before we start. You can stop any time: your ad account, the ads, the scripts and your lead list stay yours.</p></details>
+        <details><summary>What is Gym Lead Lab?</summary><p>Gym Lead Lab helps independent gyms and studios get more members. We build the system that answers new enquiries fast, make your Instagram and Facebook ads and give your team a script for calls and first visits. The company is run by OÜ Eulers in Estonia.</p></details>
+        <details><summary>How much does it cost?</summary><p>In the pilot, €0 upfront and €0 a month. For each new member you pay their first month's fee, and you spend at least €300 a month on ads in your own account. After 90 days: €290 or €490 a month, or stop. <a href="/en/terms/">Full terms</a>.</p></details>
+        <details><summary>Is there a contract?</summary><p>No long-term contract. We put the terms in writing before we start. You can stop any time: your ad account, the ads, the scripts and your lead list stay yours.</p></details>
         <details><summary>What happens after I apply?</summary><p>We call you and spend about 15 minutes working out whether we can help your gym. If we can, we explain the terms. If not, we'll tell you honestly.</p></details>
       </div>
     </section>
