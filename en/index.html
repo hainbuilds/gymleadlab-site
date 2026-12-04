@@ -76,7 +76,7 @@
      "name": "How much does it cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "In the pilot, €0 upfront and €0 a month. For each new member you pay their first month's fee, and you spend at least €300 a month on ads in your own account. After 90 days: €290 or €490 a month, or stop. <a href=\"/en/terms/\">Full terms</a>."
+      "text": "In the pilot, €0 upfront and €0 a month. For each new member you pay their first month's fee, and you spend at least €300 a month on ads in your own account. After 90 days you decide whether to continue. <a href=\"/en/terms/\">Full terms</a>."
      }
     },
     {
@@ -307,6 +307,12 @@ body:has(#privacy:target) .more { display: none; }
 .gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
 .gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
 .gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
+.catch { margin-top: 26px; padding: 28px 30px; }
+.catch h3 { margin: 0 0 10px; font-size: 1.3rem; color: var(--paper); }
+.catch p { margin: 0; color: var(--text); line-height: 1.65; max-width: 68ch; text-wrap: pretty; }
+.catch .sig { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .9rem; color: var(--slate); }
+.catch .sig img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: rgba(148,163,184,.15); }
+.catch .sig b { color: var(--paper); font-weight: 600; }
 .guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 22px; padding: 30px 32px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
 .guide:hover { border-color: rgba(198,244,50,.55); transform: translateY(-2px); }
 .guide .pages { position: relative; height: 236px; }
@@ -411,10 +417,15 @@ body:has(#privacy:target) .more { display: none; }
       <p class="lead">We're starting in Estonia and Hungary, with 5 gyms in each. Elsewhere in Europe? Apply anyway, and we'll tell you honestly whether we can help. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Facebook.</p>
       <div class="offer-grid">
         <div class="card"><h3>What we build for you</h3><ul class="ticks"><li>A lead page and trial offer on your website, or on ours if you don&#x27;t have one</li><li>Reminders so interested people actually show up</li><li>An alert to you for every new lead</li><li>Ready Instagram and Facebook ad templates: you pick the ones you like, and we launch them together</li></ul></div>
-        <div class="card pay"><h3>What you pay</h3><b class="zero">€0</b><span>setup and monthly fee for 90 days</span><p class="note">For each new member, their first month&#x27;s fee. No new members, no invoice.</p><p class="note">No long-term contract. You can stop any time: your ad account, the ads and your lead list stay yours.</p><p class="note">After 90 days: €290 or €490 a month, or stop.</p></div>
+        <div class="card pay"><h3>What you pay</h3><b class="zero">€0</b><span>setup and monthly fee for 90 days</span><p class="note">For each new member, their first month&#x27;s fee. No new members, no invoice.</p><p class="note">No long-term contract. You can stop any time: your ad account, the ads and your lead list stay yours.</p></div>
         <div class="card"><h3>What we ask from you</h3><ul class="ticks"><li>An ad budget of at least €300 a month for 90 days, in your own ad account</li><li>You call new leads within 15 minutes</li><li>You mark in the system who joined</li><li>Permission to share the results as a case study</li></ul></div>
       </div>
       <div class="offer-foot"><p class="method">A new member is someone who came through our form or ads and bought a paid membership within 60 days. <a href="/en/terms/">Full terms →</a></p><a class="cta" href="#top" data-to-form>Claim a spot</a></div>
+      <div class="card catch">
+        <h3>What&#x27;s the catch?</h3>
+        <p>Building trust is the hardest part of sales. I believe that if I help you reach your goals, you&#x27;ll want to keep working with me afterwards. If the project works within the 90 days, I&#x27;ll offer you the chance to continue as a paying client. If the price is right and it pays off for your business, our business benefits too.</p>
+        <div class="sig"><img src="/mission/hain-sarg.png" width="40" height="40" alt="" loading="lazy"><span><b>Hain Särg</b>, founder</span></div>
+      </div>
     </section>
     <!-- OFFER:END -->
 
@@ -435,7 +446,7 @@ body:has(#privacy:target) .more { display: none; }
       <h2 id="faq-title">Before you apply</h2>
       <div class="faq">
         <details><summary>What is Gym Lead Lab?</summary><p>Gym Lead Lab helps independent gyms and studios get more members. We build the system that answers new enquiries fast and make your Instagram and Facebook ads. The company is run by OÜ Eulers in Estonia.</p></details>
-        <details><summary>How much does it cost?</summary><p>In the pilot, €0 upfront and €0 a month. For each new member you pay their first month's fee, and you spend at least €300 a month on ads in your own account. After 90 days: €290 or €490 a month, or stop. <a href="/en/terms/">Full terms</a>.</p></details>
+        <details><summary>How much does it cost?</summary><p>In the pilot, €0 upfront and €0 a month. For each new member you pay their first month's fee, and you spend at least €300 a month on ads in your own account. After 90 days you decide whether to continue. <a href="/en/terms/">Full terms</a>.</p></details>
         <details><summary>Is there a contract?</summary><p>No long-term contract. We put the terms in writing before we start. You can stop any time: your ad account, the ads and your lead list stay yours.</p></details>
         <details><summary>Do you work outside Estonia and Hungary?</summary><p>The pilot starts in Estonia and Hungary, with 5 spots in each. If your gym is elsewhere in Europe, apply anyway: we'll tell you honestly whether we can help.</p></details>
         <details><summary>What happens after I apply?</summary><p>We call you and spend about 15 minutes working out whether we can help your gym. If we can, we explain the terms. If not, we'll tell you honestly.</p></details>

@@ -76,7 +76,7 @@
      "name": "Palju see maksab?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Esimesed 90 päeva pole liitumis- ega kuutasu. Iga uue liikme eest maksad tema esimese kuu tasu ja reklaamile kulub sul ise vähemalt 300 € kuus. Pärast 90 päeva: 290 € või 490 € kuus või lõpetad. <a href=\"/et/tingimused/\">Kõik tingimused</a>."
+      "text": "Esimesed 90 päeva pole liitumis- ega kuutasu. Iga uue liikme eest maksad tema esimese kuu tasu ja reklaamile kulub sul ise vähemalt 300 € kuus. Pärast 90 päeva otsustad ise, kas jätkad. <a href=\"/et/tingimused/\">Kõik tingimused</a>."
      }
     },
     {
@@ -299,6 +299,12 @@ body:has(#privacy:target) .more { display: none; }
 .gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
 .gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
 .gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
+.catch { margin-top: 26px; padding: 28px 30px; }
+.catch h3 { margin: 0 0 10px; font-size: 1.3rem; color: var(--paper); }
+.catch p { margin: 0; color: var(--text); line-height: 1.65; max-width: 68ch; text-wrap: pretty; }
+.catch .sig { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .9rem; color: var(--slate); }
+.catch .sig img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: rgba(148,163,184,.15); }
+.catch .sig b { color: var(--paper); font-weight: 600; }
 .guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 22px; padding: 30px 32px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
 .guide:hover { border-color: rgba(198,244,50,.55); transform: translateY(-2px); }
 .guide .pages { position: relative; height: 236px; }
@@ -412,10 +418,15 @@ body:has(#privacy:target) .more { display: none; }
       <p class="lead">Otsime Eestist viit klubi, kellega koos alustada. Kui uusi liikmeid ei tule, ei maksa sa meile sentigi. Sinu enda kulu on reklaamieelarve, mis läheb otse Facebookile.</p>
       <div class="offer-grid">
         <div class="card"><h3>Mis me ära teeme</h3><ul class="ticks"><li>Päringuleht ja proovitrenni pakkumine sinu kodulehele või, kui seda pole, meie omale</li><li>Meeldetuletused, et huvilised ka kohale jõuaksid</li><li>Teavitus sulle iga uue päringu kohta</li><li>Valmis reklaamipõhjad Instagrami ja Facebooki jaoks: valid sobivad välja ja paneme need koos käima</li></ul></div>
-        <div class="card pay"><h3>Mis see maksab</h3><b class="zero">0 €</b><span>esimesed 90 päeva ei liitumis- ega kuutasu</span><p class="note">Iga uue liikme eest maksad meile tema esimese kuu tasu. Pole uusi liikmeid, pole ka arvet.</p><p class="note">Pikka lepingut pole. Lõpetada võid igal ajal ning reklaamikonto, reklaamid ja huviliste nimekiri jäävad sulle.</p><p class="note">90 päeva pärast 290 € või 490 € kuus või lõpetad.</p></div>
+        <div class="card pay"><h3>Mis see maksab</h3><b class="zero">0 €</b><span>esimesed 90 päeva ei liitumis- ega kuutasu</span><p class="note">Iga uue liikme eest maksad meile tema esimese kuu tasu. Pole uusi liikmeid, pole ka arvet.</p><p class="note">Pikka lepingut pole. Lõpetada võid igal ajal ning reklaamikonto, reklaamid ja huviliste nimekiri jäävad sulle.</p></div>
         <div class="card"><h3>Mida me sinult vajame</h3><ul class="ticks"><li>Reklaamieelarve vähemalt 300 € kuus 90 päeva jooksul, sinu enda kontolt</li><li>Uuele huvilisele helistatakse 15 minuti jooksul</li><li>Süsteemis on märgitud, kes liitus</li><li>Tulemusi võime teistele klubidele näidata</li></ul></div>
       </div>
       <div class="offer-foot"><p class="method">Uus liige on see, kes tuli meie vormi või reklaami kaudu ja ostis 60 päeva jooksul tasulise kuukaardi või paketi. <a href="/et/tingimused/">Kõik tingimused →</a></p><a class="cta" href="#top" data-to-form>Võtan ühe koha</a></div>
+      <div class="card catch">
+        <h3>Milles konks on?</h3>
+        <p>Usalduse loomine on müügis kõige keerulisem osa. Usun, et kui aitan sul su eesmärgid saavutada, jätkad minuga koostööd ka hiljem. Kui projekt 90 päeva lõpuks õnnestub, pakun sulle võimalust minu teenuse eest edasi maksta. Kui hind sobib ja tasub sinu ettevõttele ära, teenib sellest ka meie ettevõte.</p>
+        <div class="sig"><img src="/mission/hain-sarg.png" width="40" height="40" alt="" loading="lazy"><span><b>Hain Särg</b>, asutaja</span></div>
+      </div>
     </section>
     <!-- OFFER:END -->
 
@@ -436,7 +447,7 @@ body:has(#privacy:target) .more { display: none; }
       <h2 id="kkk-title">Enne kui kirjutad</h2>
       <div class="faq">
         <details><summary>Mis on Gym Lead Lab?</summary><p>Aitame spordiklubidel ja stuudiotel liikmeid juurde saada. Paneme püsti süsteemi, mis võtab huvilisega kohe ühendust, ja teeme Instagrami ja Facebooki reklaamid. Firma taga on Eesti OÜ Eulers.</p></details>
-        <details><summary>Palju see maksab?</summary><p>Esimesed 90 päeva pole liitumis- ega kuutasu. Iga uue liikme eest maksad tema esimese kuu tasu ja reklaamile kulub sul ise vähemalt 300 € kuus. Pärast 90 päeva: 290 € või 490 € kuus või lõpetad. <a href="/et/tingimused/">Kõik tingimused</a>.</p></details>
+        <details><summary>Palju see maksab?</summary><p>Esimesed 90 päeva pole liitumis- ega kuutasu. Iga uue liikme eest maksad tema esimese kuu tasu ja reklaamile kulub sul ise vähemalt 300 € kuus. Pärast 90 päeva otsustad ise, kas jätkad. <a href="/et/tingimused/">Kõik tingimused</a>.</p></details>
         <details><summary>Kas pean lepingu sõlmima?</summary><p>Pikka lepingut pole. Tingimused paneme enne algust kirja. Lõpetada võid igal ajal ning reklaamikonto, reklaamid ja huviliste nimekiri jäävad sulle.</p></details>
         <details><summary>Mis saab pärast seda, kui kontaktid jätsin?</summary><p>Helistame. Umbes veerand tunniga selgub, kas saame su klubi aidata. Kui saame, räägime tingimustest. Kui mitte, ütleme seda otse.</p></details>
       </div>

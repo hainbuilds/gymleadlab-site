@@ -109,7 +109,7 @@
      "name": "Mennyibe kerül?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A pilotban 0 € előre és 0 € havidíj. Minden új tagért az első havi díját fizeted, a hirdetésekre pedig legalább havi 300 €-t (kb. 120 000 Ft) költesz a saját fiókodból. 90 nap után havi 290 € vagy 490 €, vagy kiszállsz. <a href=\"/feltetelek/\">Minden feltétel</a>."
+      "text": "A pilotban 0 € előre és 0 € havidíj. Minden új tagért az első havi díját fizeted, a hirdetésekre pedig legalább havi 300 €-t (kb. 120 000 Ft) költesz a saját fiókodból. 90 nap után te döntöd el, hogy folytatod-e. <a href=\"/feltetelek/\">Minden feltétel</a>."
      }
     },
     {
@@ -332,6 +332,12 @@ body:has(#privacy:target) .more { display: none; }
 .gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
 .gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
 .gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
+.catch { margin-top: 26px; padding: 28px 30px; }
+.catch h3 { margin: 0 0 10px; font-size: 1.3rem; color: var(--paper); }
+.catch p { margin: 0; color: var(--text); line-height: 1.65; max-width: 68ch; text-wrap: pretty; }
+.catch .sig { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: .9rem; color: var(--slate); }
+.catch .sig img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: rgba(148,163,184,.15); }
+.catch .sig b { color: var(--paper); font-weight: 600; }
 .guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 22px; padding: 30px 32px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
 .guide:hover { border-color: rgba(198,244,50,.55); transform: translateY(-2px); }
 .guide .pages { position: relative; height: 236px; }
@@ -444,10 +450,15 @@ body:has(#privacy:target) .more { display: none; }
       <p class="lead">5 magyarországi edzőtermet keresünk, akikkel együtt indítjuk el a rendszert. Ha nincs új tag, nekünk nem fizetsz semmit. A saját költséged a hirdetési keret, amelyet közvetlenül a Facebooknak fizetsz.</p>
       <div class="offer-grid">
         <div class="card"><h3>Amit felépítünk neked</h3><ul class="ticks"><li>Érdeklődő oldal és próbaajánlat a weboldaladon, vagy ha nincs, a miénken</li><li>Emlékeztetők, hogy az érdeklődők el is jöjjenek</li><li>Értesítés neked minden új érdeklődőről</li><li>Kész Instagram- és Facebook-hirdetéssablonok: kiválasztod a neked tetszőket, és együtt indítjuk el őket</li></ul></div>
-        <div class="card pay"><h3>Amit fizetsz</h3><b class="zero">0 €</b><span>beállítás és havidíj 90 napig</span><p class="note">Minden új tagért az első havi tagdíját. Nincs új tag, nincs számla.</p><p class="note">Nincs hosszú távú szerződés. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések és az érdeklődők listája nálad marad.</p><p class="note">90 nap után havi 290 € vagy 490 €, vagy kiszállsz.</p></div>
+        <div class="card pay"><h3>Amit fizetsz</h3><b class="zero">0 €</b><span>beállítás és havidíj 90 napig</span><p class="note">Minden új tagért az első havi tagdíját. Nincs új tag, nincs számla.</p><p class="note">Nincs hosszú távú szerződés. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések és az érdeklődők listája nálad marad.</p></div>
         <div class="card"><h3>Amit tőled kérünk</h3><ul class="ticks"><li>Legalább havi 300 € (kb. 120 000 Ft) hirdetési keret 90 napig, a saját hirdetési fiókodból</li><li>Az új érdeklődőket 15 percen belül felhívod</li><li>A rendszerben jelölöd, ki csatlakozott</li><li>Engedély, hogy az eredményeket esettanulmányként bemutassuk</li></ul></div>
       </div>
       <div class="offer-foot"><p class="method">Új tag: aki a mi űrlapunkon vagy közös hirdetésünkön keresztül érkezik, és 60 napon belül fizetős bérletet vesz. <a href="/feltetelek/">Minden feltétel →</a></p><a class="cta" href="#top" data-to-form>Kérek egy helyet az 5-ből</a></div>
+      <div class="card catch">
+        <h3>Hol a csapda?</h3>
+        <p>Az eladásban a bizalom kiépítése a legnehezebb. Hiszek abban, hogy ha segítek elérni a céljaidat, utána is szívesen dolgozol majd velem. Ha a projekt 90 nap alatt beválik, felajánlom, hogy fizetős ügyfélként folytassuk. Ha az ár megfelel, és megtérül a vállalkozásodnak, abból mi is profitálunk.</p>
+        <div class="sig"><img src="/mission/hain-sarg.png" width="40" height="40" alt="" loading="lazy"><span><b>Hain Särg</b>, alapító</span></div>
+      </div>
     </section>
     <!-- OFFER:END -->
 
@@ -468,7 +479,7 @@ body:has(#privacy:target) .more { display: none; }
       <h2 id="gyik-title">Mielőtt jelentkezel</h2>
       <div class="faq">
         <details><summary>Mi az a Gym Lead Lab?</summary><p>A Gym Lead Lab független edzőtermeknek és stúdióknak segít több tagot szerezni. Felépítjük a rendszert, amely gyorsan válaszol az új érdeklődőknek, és Instagram- és Facebook-hirdetéseket készítünk. A céget az észtországi OÜ Eulers üzemelteti.</p></details>
-        <details><summary>Mennyibe kerül?</summary><p>A pilotban 0 € előre és 0 € havidíj. Minden új tagért az első havi díját fizeted, a hirdetésekre pedig legalább havi 300 €-t (kb. 120 000 Ft) költesz a saját fiókodból. 90 nap után havi 290 € vagy 490 €, vagy kiszállsz. <a href="/feltetelek/">Minden feltétel</a>.</p></details>
+        <details><summary>Mennyibe kerül?</summary><p>A pilotban 0 € előre és 0 € havidíj. Minden új tagért az első havi díját fizeted, a hirdetésekre pedig legalább havi 300 €-t (kb. 120 000 Ft) költesz a saját fiókodból. 90 nap után te döntöd el, hogy folytatod-e. <a href="/feltetelek/">Minden feltétel</a>.</p></details>
         <details><summary>Van szerződés?</summary><p>Nincs hosszú távú szerződés. A feltételeket indulás előtt írásba foglaljuk. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések és az érdeklődők listája nálad marad.</p></details>
         <details><summary>Mi történik, miután jelentkeztem?</summary><p>Felhívunk, és nagyjából 15 percben átbeszéljük, tudunk-e segíteni az edzőtermednek. Ha igen, elmondjuk a feltételeket. Ha nem, azt is őszintén megmondjuk.</p></details>
       </div>
