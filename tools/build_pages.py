@@ -264,11 +264,11 @@ P = {
   consent='I agree that Gym Lead Lab may contact me by phone and email about my application, as described in the <a href="#privacy">privacy notice</a>. I can withdraw my consent at any time.',
   done_b="Thanks, we've got it!", done_s="We'll call you soon to talk about how we can help.",
   fine='Two quick steps: email, then phone. We call you and talk, with no obligation, about whether we can help. <a href="#privacy">Privacy</a>',
-  r_id="research", r_eyebrow="From Gym Lead Lab research · Estonia and Hungary", r_h2="We studied gym websites in two European markets",
-  r_num="92%", r_big="of the 213 Budapest gym websites we tested take more than 3 seconds to load on a phone. Not every interested person waits that long.",
-  r_stats=[("14%", "of the 226 Estonian gym and studio websites we read mention a free trial or intro offer"), ("42%", "of those Estonian websites show no price")], how="How we measured",
-  r_method="Estonia: in December 2026 we listed the country's gyms, training studios and personal training businesses from public Business Register and Google Maps data. 248 of the 437 businesses have a website; we read 226 of them and checked for prices, a class schedule, a trial offer and online booking. Hungary: we tested 213 Budapest gym websites listed on Google Maps with Google Lighthouse on mobile (the same test PageSpeed Insights runs) and measured when the main content appears. We never publish any gym's name or result.",
-  kit=("/kit/et/", "Free guide (in Estonian): 6 reasons people skip your gym, and how to fix them →"),
+  r_id="guide", r_eyebrow="Free guide for 2027", r_h2="What the fastest-growing gyms do differently",
+  r_num="249", r_big="expert videos on gym growth analysed, from 14 companies in the US and Europe, plus 5 published studies. We turned them into one short guide: where gyms lose interested people, and what to fix for 2027.",
+  r_stats=[("6", "places gyms lose people between “maybe” and “member”, each with a fix"), ("7", "countries the gym owners and companies come from: the US, the UK, Ireland, Germany, the Netherlands, Spain and Italy")],
+  r_more=("/kit/hu/research.html", "How we put it together, with every source →"),
+  kit=("/kit/hu/6-reasons-people-skip-your-gym.pdf", "Download the free guide (PDF): 6 reasons people skip your gym, and how to fix them →"),
   h_eyebrow="How it works", h_id="how", h_h2="You pay us only when a new member joins",
   steps=[("A 15-minute call", "We look at your gym and your numbers together and show you where you lose the most interested people. No obligation."),
          ("We build the system", "A lead page and trial offer, automatic follow-ups, and Instagram and Facebook ads. You run the ads in your own account."),
@@ -319,6 +319,12 @@ def page(l):
     steps = "\n        ".join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in p["steps"])
     faq = "\n        ".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
     big_num, big_rest = p.get("r_num", "14%"), p["r_big"]
+    if p.get("r_method"):
+        how = f'<details class="how"><summary>{p["how"]}</summary><p class="method">{p["r_method"]}</p></details>\n      '
+    elif p.get("r_more"):
+        how = f'<p class="method"><a href="{p["r_more"][0]}">{p["r_more"][1]}</a></p>\n      '
+    else:
+        how = ""
     js = p["js"]
     return f"""<!doctype html>
 <html lang="{l}">
@@ -411,8 +417,7 @@ def page(l):
       <div class="stats">
         {stats}
       </div>
-      <details class="how"><summary>{p['how']}</summary><p class="method">{p['r_method']}</p></details>
-      <a class="kitlink" href="{p['kit'][0]}">{p['kit'][1]}</a>
+      {how}<a class="kitlink" href="{p['kit'][0]}">{p['kit'][1]}</a>
     </section>
 
     <section class="sec" id="{p['h_id']}" aria-labelledby="{p['h_id']}-title">
