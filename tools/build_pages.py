@@ -240,11 +240,11 @@ GUIDE_CSS = """
 
 FOUNDER = {
  "hu": dict(eyebrow="Ki áll mögötte", alt="Hain Särg, a Gym Lead Lab alapítója", who="<b>Hain Särg</b>, alapító, Gym Lead Lab",
-            passion="Ez nekem szívügyem.", href="/mission/", link="Olvasd el, miért hoztam létre a Gym Lead Labet →"),
+            passion="Ez nekem szívügyem.", href="/mission/", link="Olvasd el, miért kezdtem bele ebbe a projektbe →"),
  "et": dict(eyebrow="Kes me oleme", alt="Hain Särg, Gym Lead Labi asutaja", who="<b>Hain Särg</b>, Gym Lead Labi asutaja",
-            passion="See on mulle südameasi.", href="/mission/?lang=et", link="Loe, miks ma Gym Lead Labi tegin →"),
+            passion="See on mulle südameasi.", href="/mission/?lang=et", link="Loe, miks ma selle projektiga alustasin →"),
  "en": dict(eyebrow="Who's behind it", alt="Hain Särg, founder of Gym Lead Lab", who="<b>Hain Särg</b>, founder, Gym Lead Lab",
-            passion="This is a passion project of mine.", href="/mission/?lang=en", link="Read why I started Gym Lead Lab →"),
+            passion="This is a passion project of mine.", href="/mission/?lang=en", link="Read why I started this project →"),
 }
 
 
