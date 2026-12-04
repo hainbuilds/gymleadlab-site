@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<title>6 põhjust, miks inimesed sinu klubi vahele jätavad | Gym Lead Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0C1A31; --blue: #3E7BFA; --signal: #C6F432;
+  --paper: #FFFFFF; --soft: #D6DEEA; --dim: #9FADC4; --rule: rgba(255,255,255,.14);
+  --f-sans: "Geist", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --f-logo: "Sora", var(--f-sans);
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--navy); color: var(--paper); font-family: var(--f-sans); font-size: 11pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: var(--signal); text-decoration: none; }
+.page { width: 210mm; height: 297mm; padding: 16mm 18mm 14mm; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; background: var(--navy); }
+.page:last-child { page-break-after: auto; }
+
+/* logo */
+.lockup { display: inline-flex; align-items: center; gap: .3em; font-family: var(--f-logo); font-weight: 700; letter-spacing: -.025em; line-height: 1; white-space: nowrap; color: var(--paper); }
+.tag { display: inline-block; background: var(--signal); color: var(--navy); border: 1px solid var(--signal); font-family: var(--f-logo); font-weight: 800; font-size: .7em; line-height: 1.15; padding: .04em .42em .08em; margin-left: .12em; transform: skewX(-20deg); }
+.tag > span { display: inline-block; transform: skewX(20deg); }
+
+.runhead { display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; color: var(--dim); padding-bottom: 6mm; border-bottom: 1px solid var(--rule); }
+.foot { margin-top: auto; display: flex; justify-content: space-between; gap: 8mm; font-family: var(--f-mono); font-size: 7.5pt; color: var(--dim); padding-top: 4mm; border-top: 1px solid var(--rule); }
+.eyebrow { font-family: var(--f-mono); font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--signal); }
+h1, h2, h3 { font-family: var(--f-logo); letter-spacing: -.025em; margin: 0; line-height: 1.08; }
+h1 em, h2 em, h3 em { font-style: normal; color: var(--signal); }
+p { margin: 0; }
+sup.s { font-family: var(--f-mono); font-size: .55em; font-weight: 500; color: var(--dim); vertical-align: super; line-height: 0; margin-left: .15em; letter-spacing: 0; }
+.do sup.s, .cta sup.s { color: rgba(12,26,49,.55); }
+
+/* cover */
+.cover h1 { font-size: 38pt; margin: 18mm 0 6mm; max-width: 150mm; }
+.lede { font-size: 12.5pt; color: var(--soft); max-width: 140mm; line-height: 1.5; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 12mm; }
+.stat { border: 1px solid var(--rule); border-radius: 14px; padding: 5mm; }
+.stat b { display: block; font-family: var(--f-logo); font-size: 24pt; color: var(--signal); line-height: 1; margin-bottom: 2mm; }
+.stat span { font-size: 9pt; color: #C9D3E3; }
+.qlist { margin-top: 10mm; display: grid; gap: 2.2mm; }
+.qlist .part { font-family: var(--f-mono); font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-top: 2mm; }
+.qlist div { display: grid; grid-template-columns: 9mm 1fr; align-items: center; font-size: 11pt; }
+.qlist i { font-style: normal; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--signal); color: var(--navy); display: grid; place-items: center; font-weight: 700; font-size: 8.5pt; }
+.qlist i.o { background: transparent; border: 1.5px solid var(--signal); color: var(--signal); }
+.deco { position: absolute; right: -12mm; top: 30mm; width: 66mm; height: 100mm; }
+
+/* intro */
+.big-insights { display: grid; gap: 11mm; margin: 6mm 0 10mm; }
+.ins { display: grid; grid-template-columns: 16mm 1fr; gap: 4mm; align-items: start; }
+.ins b.k { font-family: var(--f-logo); font-size: 26pt; line-height: .9; color: var(--signal); }
+.ins h3 { font-size: 16pt; margin-bottom: 1.5mm; }
+.ins p { font-size: 12pt; color: var(--soft); }
+.map { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: auto; margin-bottom: 8mm; }
+.map div { border: 1px solid var(--rule); border-radius: 16px; padding: 5mm 6mm; }
+.map .eyebrow { display: block; margin-bottom: 2mm; }
+.map h3 { font-size: 13pt; margin-bottom: 2mm; }
+.map p { font-size: 10pt; color: var(--soft); }
+
+/* divider */
+.divider h1 { font-size: 40pt; margin: 40mm 0 8mm; max-width: 160mm; }
+.divider .lede { max-width: 145mm; }
+.bigstat { margin-top: 16mm; display: flex; align-items: baseline; gap: 6mm; }
+.bigstat b { font-family: var(--f-logo); font-size: 64pt; line-height: 1; color: var(--signal); letter-spacing: -.04em; }
+.bigstat span { font-size: 12pt; color: var(--soft); max-width: 90mm; }
+
+/* lesson pages */
+.qtop { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; margin-top: 12mm; }
+.bignum { font-family: var(--f-logo); font-weight: 800; font-size: 64pt; line-height: .8; color: var(--signal); letter-spacing: -.04em; }
+.hit { text-align: right; max-width: 70mm; }
+.hit b { display: block; font-family: var(--f-logo); font-size: 26pt; line-height: 1; color: var(--paper); }
+.hit span { font-size: 9pt; color: var(--dim); }
+h2 { font-size: 32pt; margin: 8mm 0 11mm; max-width: 165mm; }
+.sec { font-family: var(--f-mono); font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 4mm; }
+.why { display: grid; gap: 5mm; margin-bottom: 8mm; }
+.why div { border-left: 3px solid var(--blue); padding: .5mm 0 .5mm 5mm; font-size: 12pt; line-height: 1.45; }
+.why div.pro { border-left-color: var(--signal); }
+.why b { color: var(--signal); font-weight: 600; }
+.why q { color: var(--soft); font-style: italic; }
+.do { margin-top: auto; margin-bottom: 8mm; background: var(--signal); color: var(--navy); border-radius: 18px; padding: 7mm 8mm; }
+.do .sec { color: var(--navy); opacity: .7; }
+.do ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 3.5mm; }
+.do li { display: grid; grid-template-columns: 7mm 1fr; font-size: 12.5pt; font-weight: 500; line-height: 1.35; }
+.do li::before { content: "→"; font-weight: 700; }
+.legend { display: flex; gap: 6mm; font-family: var(--f-mono); font-size: 7.5pt; color: var(--dim); margin: -6mm 0 5mm; }
+.legend i { display: inline-block; width: 3mm; height: 3mm; border-radius: 1px; margin-right: 1.5mm; vertical-align: -.3mm; }
+
+/* research */
+.bars { display: grid; gap: 3.6mm; margin: 4mm 0 8mm; }
+.bar { display: grid; grid-template-columns: 58mm 1fr 14mm; gap: 4mm; align-items: center; font-size: 10.5pt; }
+.bar .track { height: 4mm; background: rgba(255,255,255,.08); border-radius: 999px; overflow: hidden; }
+.bar .fill { height: 100%; background: var(--blue); border-radius: 999px; }
+.bar.hi .fill { background: var(--signal); }
+.bar b { font-family: var(--f-mono); font-size: 10pt; text-align: right; }
+.meta { font-size: 10pt; color: var(--dim); line-height: 1.5; }
+.note { border: 1px solid var(--rule); border-radius: 16px; padding: 5mm 6mm; font-size: 11pt; color: var(--soft); }
+.note b { color: var(--paper); }
+.ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 5mm; }
+.ladder div { font-size: 11.5pt; border: 1px solid var(--rule); border-radius: 12px; padding: 4mm 4.5mm; }
+.ladder div:first-child { border-color: var(--signal); }
+.ladder i { display: block; font-style: normal; font-family: var(--f-mono); color: var(--signal); font-size: 9pt; margin-bottom: 1mm; }
+
+/* scoreboard */
+.score { display: grid; gap: 3.5mm; margin-top: 4mm; }
+.row { display: grid; grid-template-columns: 1fr 48mm; gap: 5mm; align-items: center; border: 1px solid var(--rule); border-radius: 14px; padding: 4.5mm 6mm; }
+.row h3 { font-size: 13pt; margin-bottom: 1mm; }
+.row p { font-size: 9.8pt; color: var(--soft); }
+.row .t { font-family: var(--f-logo); font-size: 15pt; color: var(--signal); text-align: right; line-height: 1.1; }
+.row .t small { display: block; font-family: var(--f-mono); font-size: 7.5pt; color: var(--dim); font-weight: 400; margin-top: 1mm; }
+
+/* checklist */
+.check { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 2mm; }
+.ci { display: grid; grid-template-columns: 10mm 1fr; gap: 3mm; border: 1px solid var(--rule); border-radius: 16px; padding: 5mm 5mm; }
+.box { width: 7mm; height: 7mm; border: 2px solid var(--signal); border-radius: 5px; margin-top: .3mm; }
+.ci h3 { font-size: 12.5pt; margin-bottom: 1.5mm; }
+.ci p { font-size: 10pt; color: var(--soft); }
+.ci .n { font-family: var(--f-mono); font-size: 7.5pt; color: var(--dim); display: block; margin-bottom: 1mm; }
+
+/* cta page */
+.cta-page h1 { font-size: 36pt; margin: 22mm 0 7mm; max-width: 160mm; }
+.cta { background: var(--signal); color: var(--navy); border-radius: 20px; padding: 8mm 9mm; margin-top: 10mm; }
+.cta h3 { font-size: 18pt; margin-bottom: 4mm; }
+.cta ul { margin: 0 0 5mm; padding: 0; list-style: none; display: grid; gap: 2.5mm; }
+.cta li { display: grid; grid-template-columns: 7mm 1fr; font-size: 12pt; font-weight: 500; }
+.cta li::before { content: "✓"; font-weight: 700; }
+.cta .btn { display: inline-block; background: var(--navy); color: var(--signal); font-family: var(--f-logo); font-weight: 700; font-size: 12pt; border-radius: 999px; padding: 3.5mm 7mm; }
+.mission { margin-top: auto; margin-bottom: 8mm; font-family: var(--f-logo); font-size: 20pt; line-height: 1.2; letter-spacing: -.02em; }
+.mission small { display: block; font-family: var(--f-mono); font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); margin-bottom: 3mm; }
+
+/* sources */
+.srcs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4mm; }
+.srcs li { display: grid; grid-template-columns: 9mm 1fr; gap: 3mm; }
+.srcs .n { width: 7mm; height: 7mm; border-radius: 50%; border: 1.5px solid var(--signal); color: var(--signal); display: grid; place-items: center; font-family: var(--f-mono); font-size: 8.5pt; }
+.srcs b { display: block; font-size: 10.5pt; }
+.srcs span { font-size: 9pt; color: var(--soft); }
+.srcs a { font-family: var(--f-mono); font-size: 7.6pt; }
+.threads { columns: 2; column-gap: 8mm; font-size: 7.4pt; line-height: 1.3; color: var(--dim); margin-top: 3mm; }
+.threads a { font-family: var(--f-sans); font-size: 7.4pt; color: var(--soft); }
+.threads div { break-inside: avoid; margin-bottom: 1.1mm; }
+
+.founder { margin-top: auto; margin-bottom: 7mm; display: grid; grid-template-columns: 16mm 1fr; gap: 5mm; align-items: start; border: 1px solid var(--rule); border-radius: 16px; padding: 5mm 6mm; }
+.founder .av { width: 16mm; height: 16mm; border-radius: 50%; overflow: hidden; background: var(--signal); color: var(--navy); display: grid; place-items: center; font-family: var(--f-logo); font-weight: 800; font-size: 13pt; }
+.founder .av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; transform: scale(1.35); transform-origin: 50% 20%; }
+.founder b { font-family: var(--f-logo); font-size: 13pt; display: block; }
+.founder span { font-family: var(--f-mono); font-size: 7.8pt; color: var(--dim); letter-spacing: .04em; }
+.founder p { font-size: 10.5pt; color: var(--soft); margin-top: 2mm; line-height: 1.45; }
+
+.flip { display: grid; grid-template-columns: 1fr 10mm 1fr; align-items: center; gap: 3mm; margin-bottom: 7mm; }
+.flip .card { border-radius: 14px; padding: 4mm 5mm; }
+.flip .card .k { font-family: var(--f-mono); font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; }
+.flip .card h3 { font-size: 14pt; margin: 1.2mm 0 1.2mm; }
+.flip .card p { font-size: 9.4pt; line-height: 1.4; }
+.flip .before { border: 1px dashed var(--rule); color: var(--dim); }
+.flip .before h3 { color: var(--soft); }
+.flip .after { background: #EEF9C9; color: var(--navy); }
+.flip .after .k { color: #4A6B00; }
+.flip .arrow { text-align: center; font-size: 18pt; color: var(--signal); }
+
+.srccols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.srccols .sec { margin-bottom: 3mm; }
+.srccols .srcs { gap: 3mm !important; }
+.srccols .srcs li { grid-template-columns: 7mm 1fr; gap: 2mm; }
+.srccols .srcs .n { width: 5.5mm; height: 5.5mm; font-size: 7pt; }
+.srccols .srcs b { font-size: 9.2pt; line-height: 1.25; }
+.srccols .srcs div > span { font-size: 7.9pt; line-height: 1.35; display: block; margin-top: .5mm; }
+.srccols .srcs div > br { display: none; }
+.srccols .srcs div > a { display: block; margin-top: .6mm; }
+.srccols .srcs a { font-size: 7pt; }
+.disc { margin-top: 6mm; font-size: 8pt; color: var(--dim); line-height: 1.45; }
+</style>
+
+<style>
+.journey { display: grid; gap: 3mm; margin-top: 6mm; }
+.step { display: grid; grid-template-columns: 30mm 1fr 18mm; gap: 4mm; align-items: center; border: 1px solid var(--rule); border-radius: 14px; padding: 4mm 5mm; }
+.step .w { font-family: var(--f-mono); font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
+.step h3 { font-size: 13pt; }
+.step .p { font-family: var(--f-mono); font-size: 8pt; color: var(--signal); text-align: right; }
+.leak { color: var(--signal); }
+.script { border: 1px dashed var(--rule); border-radius: 14px; padding: 4mm 5mm; font-size: 10.5pt; color: var(--soft); margin-bottom: 7mm; }
+.script b { color: var(--paper); }
+</style>
+<style>
+/* phone mockups */
+.phones { display: grid; gap: 7mm; align-items: start; justify-content: center; }
+.phone { width: 62mm; border: 2.2mm solid #1E2C45; border-radius: 9mm; background: #F4F6FA; color: var(--navy); overflow: hidden; position: relative; box-shadow: 0 0 0 .4mm rgba(255,255,255,.12); }
+.phone .notch { height: 5mm; background: #1E2C45; width: 22mm; margin: 0 auto; border-radius: 0 0 3mm 3mm; }
+.phone .scr { padding: 3mm 3.5mm 5mm; font-size: 7.4pt; line-height: 1.35; }
+.phone .bar { display: flex; justify-content: space-between; align-items: center; font-size: 6.2pt; color: #556179; margin-bottom: 2.5mm; }
+.phone .logo { font-family: var(--f-logo); font-weight: 800; font-size: 8pt; color: var(--navy); }
+.phone h4 { font-family: var(--f-logo); font-size: 11pt; line-height: 1.1; margin: 0 0 1.5mm; letter-spacing: -.02em; }
+.phone .sub { color: #556179; font-size: 7pt; margin-bottom: 2.5mm; }
+.phone .img { height: 24mm; border-radius: 2.5mm; background: linear-gradient(135deg,#3E7BFA,#0C1A31); margin-bottom: 2.5mm; position: relative; }
+.phone .img.grey { background: repeating-linear-gradient(45deg,#D9DEE7 0 3mm,#E6EAF1 3mm 6mm); }
+.phone .img span { position: absolute; left: 2mm; bottom: 1.5mm; color: #fff; font-size: 6.2pt; }
+.phone .img.grey span { color: #7A8699; }
+.phone .price { display: flex; justify-content: space-between; background: #fff; border-radius: 2mm; padding: 2mm 2.5mm; margin-bottom: 2mm; font-size: 7pt; }
+.phone .price b { font-family: var(--f-logo); }
+.phone .stars { font-size: 7pt; margin-bottom: 2.5mm; color: #556179; }
+.phone .stars b { color: #E8A400; letter-spacing: .3mm; }
+.phone .btn { background: var(--signal); color: var(--navy); text-align: center; font-weight: 700; border-radius: 99mm; padding: 2.2mm; font-size: 7.6pt; }
+.phone .btn.grey { background: #D9DEE7; color: #556179; }
+.phone .menu { display: grid; gap: 1.2mm; margin-bottom: 2.5mm; }
+.phone .menu div { background: #fff; border-radius: 1.5mm; padding: 1.4mm 2mm; color: #556179; font-size: 6.6pt; }
+.phone .field { background: #fff; border: .35mm solid #CBD5E1; border-radius: 2mm; padding: 2.2mm 2.5mm; color: #94A3B8; margin: 2mm 0 3mm; font-size: 7.2pt; }
+.phone .chips { display: grid; gap: 1.5mm; margin: 2mm 0 3mm; }
+.phone .chips div { background: #fff; border: .35mm solid #CBD5E1; border-radius: 2mm; padding: 1.8mm 2.5mm; font-size: 7pt; }
+.phone .chips div.on { border-color: var(--navy); background: #EEF9C9; font-weight: 600; }
+.phone .prog { display: flex; gap: 1mm; margin-bottom: 3mm; }
+.phone .prog i { flex: 1; height: 1mm; border-radius: 1mm; background: #D9DEE7; }
+.phone .prog i.on { background: var(--navy); }
+.phone .tick { display: grid; grid-template-columns: 4mm 1fr; gap: 1.5mm; font-size: 6.4pt; color: #334155; margin-bottom: 1.8mm; }
+.phone .tick i { width: 3.2mm; height: 3.2mm; border: .35mm solid #556179; border-radius: .8mm; margin-top: .3mm; }
+.phone .tick u { color: #2459D6; }
+.cap { text-align: center; font-family: var(--f-mono); font-size: 7.6pt; color: var(--dim); margin-top: 2.5mm; }
+.cap b { color: var(--signal); font-weight: 500; }
+.pin { position: absolute; width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--signal); color: var(--navy); font-weight: 700; font-size: 7.5pt; display: grid; place-items: center; box-shadow: 0 0 0 .6mm var(--navy); }
+.pin.bad { background: #FF6B6B; color: #fff; }
+.notes { display: grid; gap: 3mm; }
+.notes div { display: grid; grid-template-columns: 7mm 1fr; gap: 2mm; font-size: 9.6pt; color: var(--soft); align-items: start; }
+.notes b.k { width: 5.5mm; height: 5.5mm; border-radius: 50%; background: var(--signal); color: var(--navy); display: grid; place-items: center; font-size: 7.5pt; }
+.notes b.k.bad { background: #FF6B6B; color: #fff; }
+.notes strong { color: var(--paper); font-weight: 600; }
+/* timeline */
+.tl { position: relative; margin: 4mm 0 0 4mm; padding-left: 9mm; border-left: 2px solid rgba(198,244,50,.4); display: grid; gap: 4.5mm; }
+.tl div { position: relative; }
+.tl div::before { content: ""; position: absolute; left: -11.3mm; top: 1mm; width: 4mm; height: 4mm; border-radius: 50%; background: var(--navy); border: 2px solid var(--signal); }
+.tl div.hot::before { background: var(--signal); }
+.tl .when { font-family: var(--f-mono); font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; color: var(--signal); }
+.tl h3 { font-size: 13pt; margin: .8mm 0 .8mm; }
+.tl p { font-size: 10pt; color: var(--soft); }
+/* call flow */
+.flow { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4mm; margin-top: 3mm; }
+.fs { border: 1px solid var(--rule); border-radius: 14px; padding: 4.5mm 5mm; }
+.fs .k { font-family: var(--f-mono); font-size: 7.8pt; color: var(--signal); letter-spacing: .06em; text-transform: uppercase; }
+.fs h3 { font-size: 12.5pt; margin: 1mm 0 1.5mm; }
+.fs p { font-size: 9.4pt; color: var(--soft); }
+.fs q { quotes: none; display: block; margin-top: 2mm; font-size: 9.4pt; color: var(--paper); font-style: italic; }
+/* do / don't */
+.dd { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; margin-top: 3mm; }
+.dd .col h3 { font-size: 14pt; margin-bottom: 3mm; display: flex; align-items: center; gap: 2.5mm; }
+.dd .col h3 i { font-style: normal; width: 7mm; height: 7mm; border-radius: 50%; display: grid; place-items: center; font-size: 10pt; }
+.dd .yes h3 i { background: var(--signal); color: var(--navy); }
+.dd .no h3 i { background: #FF6B6B; color: #fff; }
+.dd ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.6mm; }
+.dd li { min-height: 12mm; display: flex; align-items: center; border-radius: 12px; padding: 3.2mm 4mm; font-size: 10pt; line-height: 1.35; }
+.dd .yes li { background: rgba(198,244,50,.1); border: 1px solid rgba(198,244,50,.35); }
+.dd .no li { background: rgba(255,107,107,.08); border: 1px solid rgba(255,107,107,.3); color: var(--soft); }
+/* templates */
+.tpls { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 2mm; }
+.tpl { border: 1px solid var(--rule); border-radius: 14px; padding: 4mm 4.5mm; }
+.tpl .k { font-family: var(--f-mono); font-size: 7.4pt; color: var(--signal); letter-spacing: .06em; text-transform: uppercase; }
+.tpl h3 { font-size: 11pt; margin: 1mm 0 2mm; }
+.tpl .msg { background: #1B2A44; border-radius: 3mm 3mm 3mm .8mm; padding: 3mm 3.5mm; font-size: 9pt; line-height: 1.4; color: var(--paper); }
+.tpl .msg em { font-style: normal; color: var(--signal); }
+</style>
+</head>
+<body>
+
+<!-- 1 · KAAS -->
+<section class="page cover">
+  <div class="runhead">
+    <span class="lockup" style="font-size:12pt">Gym Lead<span class="tag"><span>Lab</span></span></span>
+    <span>Eesti · detsember 2026</span>
+  </div>
+  <svg class="deco" viewBox="0 0 200 300" aria-hidden="true"><polygon points="96,40 140,40 84,300 40,300" fill="#C6F432"/><polygon points="150,40 158,40 102,300 94,300" fill="#FFFFFF" opacity=".85"/><polygon points="176,80 181,80 131,300 126,300" fill="#3E7BFA"/></svg>
+  <div class="eyebrow" style="margin-top:8mm">2027 kasvujuhend spordiklubide ja stuudiote omanikele</div>
+  <h1>6 põhjust, miks inimesed <em>sinu klubi vahele jätavad</em></h1>
+  <p class="lede">Neil oli huvi. Nad otsisid su üles. Ja siis liitusid hoopis kuskil mujal. Siit leiad, kus klubid kaotavad inimesi „võib-olla“ ja „liige“ vahel, kuidas iga leke parandada ja millised sõnumid saata.</p>
+  <div class="stats">
+    <div class="stat"><b>437</b><span>Eesti spordiklubi ja stuudiot, mille kaardistasime</span></div>
+    <div class="stat"><b>14%</b><span>nende kodulehtedest mainib proovitrenni või tutvumispakkumist</span></div>
+    <div class="stat"><b>249</b><span>analüüsitud eksperdivideot klubide kasvust USAst ja Euroopast</span></div>
+  </div>
+  <div class="qlist">
+    <span class="part">Kus inimesed ära kukuvad</span>
+    <div><i>1</i>Sinu pakkumine ei kõneta kedagi</div>
+    <div><i>2</i>Sinu koduleht ei vasta küsimustele</div>
+    <div><i>3</i>Sinu turundusel pole kohta, kus huvilist kinni püüda</div>
+    <div><i>4</i>Sa ei vasta piisavalt kiiresti</div>
+    <div><i>5</i>Sul pole müügiprotsessi</div>
+    <div><i>6</i>Sa oled unustanud need, kes juba küsisid</div>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>Väikesed numbrid nagu see¹ viitavad viimasel lehel olevatele allikatele</span></div>
+</section>
+
+<!-- 2 · LÜHIDALT -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Lühidalt</span></div>
+  <div class="eyebrow" style="margin-top:12mm">Kui loed ainult üht lehte, loe seda</div>
+  <h2 style="margin-bottom:6mm">Rohkem reklaami ei paranda <em>lekkivat ämbrit</em></h2>
+  <p style="font-size:12pt;color:var(--soft);max-width:160mm">Enamik klubiomanikke arvab, et neil on vaja rohkem päringuid. Kõige kiiremini kasvavad klubid teevad kõigepealt midagi muud: nad parandavad selle, mis juhtub inimestega, kes on juba huvi üles näidanud.<sup class="s">3, 4</sup> Iga allolev samm on koht, kus keegi, kes tahtis trenni teha, valib vaikselt teise klubi.</p>
+  <div class="journey">
+    <div class="step"><span class="w">Nad näevad su reklaami</span><h3>Pakkumine on ähmane: „personaaltreening“</h3><span class="p">Leke 1</span></div>
+    <div class="step"><span class="w">Nad leiavad su</span><h3>Kodulehel pole hinda, tunniplaani ega järgmist sammu</h3><span class="p">Leke 2</span></div>
+    <div class="step"><span class="w">Neil tekib huvi</span><h3>Pole lihtsat viisi öelda „mind huvitab“</h3><span class="p">Leke 3</span></div>
+    <div class="step"><span class="w">Nad võtavad ühendust</span><h3>Keegi ei vasta tundide või päevade jooksul</h3><span class="p">Leke 4</span></div>
+    <div class="step"><span class="w">Nad tulevad kohale</span><h3>Keegi ei juhata neid otsuseni</h3><span class="p">Leke 5</span></div>
+    <div class="step"><span class="w">Nad ütlevad „mitte praegu“</span><h3>Keegi ei võta nendega enam kunagi ühendust</h3><span class="p">Leke 6</span></div>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>2</span></div>
+</section>
+
+<!-- LEKE 1 · PAKKUMINE -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 1/6</span></div>
+  <div class="qtop"><div class="bignum">01</div><div class="hit"><b>Tulemus, mitte tunnid</b><span>seda inimesed tegelikult ostavad<sup class="s">5, 6</sup></span></div></div>
+  <h2>Sinu pakkumine <em>ei kõneta kedagi</em></h2>
+  <div class="sec">Miks inimesed lahkuvad</div>
+  <div class="why">
+    <div>Keegi ei ärka hommikul sooviga osta „personaaltreeningut“. Inimesed tahavad tulemust: <b>tugevamat selga, enesekindlust saalis</b>, paremat vormi enne suve.</div>
+    <div class="pro">„10 treeningut 350 €“ paneb inimese kulusid lugema. <b>„Tugev ja enesekindel 6 nädalaga“</b> paneb ta tulemust ette kujutama.<sup class="s">5</sup></div>
+    <div class="pro">Müüvad pakkumised nimetavad <b>ühe sihtrühma, ühe tulemuse ja ühe alguskuupäeva</b>.<sup class="s">5</sup></div>
+  </div>
+  <div class="flip">
+    <div class="card before"><span class="k">Enne</span><h3>Personaaltreening</h3><p>10 treeningut · 350 €<br>Paindlikud ajad</p></div>
+    <div class="arrow">→</div>
+    <div class="card after"><span class="k">Pärast</span><h3>Tugev 6 nädalaga</h3><p>Alustavatele naistele · max 6 grupis<br>Algus 12. jaanuaril · 149 € kõik hinnas</p></div>
+  </div>
+  <div class="do">
+    <div class="sec">Kuidas parandada</div>
+    <ul>
+      <li>Vaata, kes on enamik sinu liikmetest, ja ehita pakkumine nende jaoks.</li>
+      <li>Nimeta nende eesmärk nende sõnadega ja ajaraamiga: 4 kuni 12 nädalat.</li>
+      <li>Lisa päris alguskuupäev ja päris kohtade piirang. Näita üht hinda.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Näidispakkumine. Numbrid on välja mõeldud.</span><span>3</span></div>
+</section>
+
+<!-- LEKE 2 · KODULEHT -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 2/6</span></div>
+  <div class="qtop"><div class="bignum">02</div><div class="hit"><b>42%</b><span>226 Eesti spordiklubi ja stuudio kodulehest ei näidanud ühtegi hinda<sup class="s">2</sup></span></div></div>
+  <h2>Sinu koduleht <em>ei vasta küsimustele</em></h2>
+  <div class="sec">Miks inimesed lahkuvad</div>
+  <div class="why">
+    <div>Inimene, kes sind otsib, tahab teada kolme asja: <b>kui palju see maksab, millal saab tulla ja kuidas alustada</b>. Kui ta neid kohe ei leia, läheb ta järgmise klubi lehele.</div>
+    <div>Lugesime läbi <b>226 Eesti spordiklubi ja stuudio kodulehte</b>. 42% ei näidanud ühtegi hinda, 44% ei näidanud tunniplaani ja ainult 35%-l oli näha online-broneerimist.<sup class="s">2</sup></div>
+    <div class="pro">Paljud vaatavad su lehte telefonist. Kui leht laeb üle 3 sekundi, on <b>pooled juba läinud</b>.<sup class="s">1</sup> Iga reklaamieuro jõuab sellele lehele, nii et nõrk leht teeb <b>iga reklaami kallimaks</b>.</div>
+  </div>
+  <div class="do">
+    <div class="sec">Kuidas parandada</div>
+    <ul>
+      <li>Pane üks pakkumine ja üks hind kohe lehe ülaossa.</li>
+      <li>Lisa tunniplaan ja broneerimisnupp, mis töötab telefonis.</li>
+      <li>Testi lehe kiirust tasuta Google PageSpeed Insightsis, mobiilivaates. Eesmärk: alla 3 sekundi.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>4</span></div>
+</section>
+
+<!-- LEKE 3 · PÜÜDMINE -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 3/6</span></div>
+  <div class="qtop"><div class="bignum">03</div><div class="hit"><b>14%</b><span>Eesti klubide kodulehtedest mainib proovitrenni või tutvumispakkumist<sup class="s">2</sup></span></div></div>
+  <h2>Sinu turundusel pole kohta, kus <em>huvilist kinni püüda</em></h2>
+  <div class="sec">Miks inimesed lahkuvad</div>
+  <div class="why">
+    <div>Sa postitad, sa reklaamid, inimestele meeldib. Aga kui ainus järgmine samm on „astu kunagi läbi“ või kontaktileht, <b>ei astu enamik seda sammu kunagi</b>.</div>
+    <div class="pro">Eesti klubide kodulehtedest mainib proovitrenni või tutvumispakkumist <b>ainult 14%</b>. Ülejäänutel pole uuel huvilisel lihtsat esimest sammu.<sup class="s">2</sup></div>
+    <div class="pro">Kui reklaamiklikid suunati kiirvormi asemel korralikule päringulehele, tõusis broneeringute osakaal <b>35%-lt 56%-ni</b>.<sup class="s">3</sup></div>
+  </div>
+  <div class="do">
+    <div class="sec">Kuidas parandada</div>
+    <ul>
+      <li>Anna igale postitusele ja reklaamile üks järgmine samm: „broneeri tasuta proovitrenn“.</li>
+      <li>Kasuta päringulehte, kus on üks pakkumine ja lühike vorm.</li>
+      <li>Paku kontaktandmete eest midagi kasulikku: 4 nädala kava või kehakoostise mõõtmine.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>5</span></div>
+</section>
+
+<!-- NÄIDE · PÄRINGULEHT -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 3 · Näide</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Kõrvuti</div>
+  <h2 style="margin:3mm 0 8mm">Milline näeb välja leht, mis <em>toob külastusi</em></h2>
+  <div class="phones" style="grid-template-columns: 62mm 62mm;">
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="bar"><span class="logo">IRONHAUS</span><span>☰</span></div>
+          <div class="img grey"><span>Slaidiesitlus · 1/6</span></div>
+          <h4>Tere tulemast Ironhausi</h4>
+          <div class="sub">Kaasaegne jõusaal tipptasemel varustuse ja sõbraliku õhkkonnaga.</div>
+          <div class="menu"><div>Meist</div><div>Teenused</div><div>Galerii</div><div>Hinnad päringu peale</div></div>
+          <div class="btn grey">Võta ühendust</div>
+        </div>
+      </div>
+      <div class="cap">Tavaline koduleht</div>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="scr">
+          <div class="bar"><span class="logo">IRONHAUS</span><span>Kalamaja</span></div>
+          <h4>Esimene nädal treeneriga. 19 €.</h4>
+          <div class="sub">3 min Balti jaamast · max 8 inimest tunnis</div>
+          <div class="img"><span>Treener Kadri uue liikmega</span></div>
+          <div class="price"><span>Edasi alates</span><b>59 € / kuu</b></div>
+          <div class="stars"><b>★★★★★</b> 4,8 · 87 Google'i arvustust</div>
+          <div class="btn">Broneeri esimene nädal →</div>
+        </div>
+      </div>
+      <div class="cap"><b>Leht, mis toob külastusi</b></div>
+    </div>
+  </div>
+  <div class="notes" style="margin-top:8mm">
+    <div><b class="k">1</b><span><strong>Üks pakkumine üleval.</strong> Mida saad ja mis see maksab, enne kui kerima hakkad.</span></div>
+    <div><b class="k">2</b><span><strong>Kus ja kui rahvarohke.</strong> Vasta esimestele küsimustele: peatus, grupi suurus.</span></div>
+    <div><b class="k">3</b><span><strong>Päris inimene, päris hind, päris arvustused.</strong> Ei pildipanga fotosid, ei „hinnad päringu peale“.</span></div>
+    <div><b class="k">4</b><span><strong>Üks nupp.</strong> Mitte kuue valikuga menüü. Üks järgmine samm.</span></div>
+  </div>
+  <div class="foot"><span>Näide. Klubi ja numbrid on välja mõeldud.</span><span>6</span></div>
+</section>
+
+<!-- NÄIDE · VORM -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 3 · Näide</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Üks küsimus korraga</div>
+  <h2 style="margin:3mm 0 4mm">Vorm, mille inimesed <em>päriselt täidavad</em></h2>
+  <p style="font-size:11pt;color:var(--soft);max-width:165mm;margin-bottom:7mm">Pikk vorm kaheksa lahtriga näeb välja nagu töö. Üks lihtne küsimus ekraani kohta tundub hoopis vestlusena.<sup class="s">3</sup></p>
+  <div class="phones" style="grid-template-columns: repeat(3, 50mm); gap: 5mm;">
+    <div>
+      <div class="phone" style="width:50mm"><div class="notch" style="width:18mm"></div><div class="scr">
+        <div class="prog"><i class="on"></i><i></i><i></i></div>
+        <h4 style="font-size:9.5pt">Mis on sinu peamine eesmärk?</h4>
+        <div class="chips"><div>Kaalu langetada</div><div class="on">Tugevamaks saada</div><div>Parem vorm</div><div>Võistluseks valmistuda</div></div>
+        <div class="btn">Edasi →</div>
+      </div></div>
+      <div class="cap">Samm 1 · lihtne valik</div>
+    </div>
+    <div>
+      <div class="phone" style="width:50mm"><div class="notch" style="width:18mm"></div><div class="scr">
+        <div class="prog"><i class="on"></i><i class="on"></i><i></i></div>
+        <h4 style="font-size:9.5pt">Kuhu saata sinu tasuta nädalapääse?</h4>
+        <div class="field">Nimi</div>
+        <div class="field" style="margin-top:-1mm">E-post</div>
+        <div class="btn">Edasi →</div>
+      </div></div>
+      <div class="cap">Samm 2 · nimi ja e-post</div>
+    </div>
+    <div>
+      <div class="phone" style="width:50mm"><div class="notch" style="width:18mm"></div><div class="scr">
+        <div class="prog"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <h4 style="font-size:9.5pt">Mis numbril saame esimese trenni broneerida?</h4>
+        <div class="field">+372 ____ ____</div>
+        <div class="tick"><i></i><span>Võite mulle helistada või kirjutada minu tasuta nädala kohta.</span></div>
+        <div class="tick"><i></i><span>Saatke mulle uudiseid ja pakkumisi. <u>Privaatsus</u></span></div>
+        <div class="btn">Saan tasuta nädala</div>
+      </div></div>
+      <div class="cap">Samm 3 · telefon ja nõusolek</div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:8mm"><b>Euroopa klubidele:</b> hoia nõusolekukastid eraldi, ära märgi neid ette ja lisa link privaatsusteatele. Salvesta, millega ja millal iga inimene nõustus. Helista või kirjuta ainult neile, kes kasti märkisid.</div>
+  <div class="foot"><span>Näide</span><span>7</span></div>
+</section>
+
+
+<!-- LEKE 4 · KIIRUS -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 4/6</span></div>
+  <div class="qtop"><div class="bignum">04</div><div class="hit"><b>42 tundi</b><span>vastab kohalik ettevõte päringule keskmiselt<sup class="s">3</sup></span></div></div>
+  <h2>Sa ei vasta <em>piisavalt kiiresti</em></h2>
+  <div class="sec">Miks inimesed lahkuvad</div>
+  <div class="why">
+    <div>Inimene, kes just täitis su vormi, mõtleb trennile <b>praegu</b>. Tund hiljem mõtleb ta õhtusöögile või vastab klubile, kes helistas esimesena.</div>
+    <div class="pro"><b>Üle 90% broneeringutest</b> tehakse esimese 5 päeva jooksul pärast päringut.<sup class="s">3</sup></div>
+    <div class="pro">Vastamata kõned teevad ka haiget: <b>62 kõnet 100-st</b> kohalikele ettevõtetele jääb vastamata.<sup class="s">3</sup></div>
+  </div>
+  <div class="do">
+    <div class="sec">Kuidas parandada</div>
+    <ul>
+      <li>Saada kohe automaatne sõnum ja helista 5 minuti jooksul.</li>
+      <li>Võta 5 päeva jooksul ühendust telefoni, SMS-i või WhatsAppi kaudu, siis mine üle e-kirjadele.</li>
+      <li>Vasta igale vastamata kõnele automaatselt sõnumiga.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>8</span></div>
+</section>
+
+<!-- NÄIDE · ESIMESED 5 PÄEVA -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 4 · Näide</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Samm-sammult</div>
+  <h2 style="margin:3mm 0 4mm">Esimesed <em>5 päeva</em> pärast päringut</h2>
+  <p style="font-size:11pt;color:var(--soft);margin-bottom:4mm">Lihtne järelkontakti rütm, mis töötab.<sup class="s">3, 5</sup> Lõpeta kohe, kui inimene broneerib.</p>
+  <div class="tl">
+    <div class="hot"><span class="when">Minut 0</span><h3>Automaatne sõnum</h3><p>„Aitäh, Kadri! Siin Martin Ironhausist. Helistan sulle paari minuti pärast, et broneerida sinu tasuta nädal.“</p></div>
+    <div class="hot"><span class="when">Minut 5</span><h3>Kõne</h3><p>Broneeri esimene külastus 2 päeva sisse. Ei vasta? Jäta lühike häälsõnum ja saada SMS.</p></div>
+    <div><span class="when">Samal õhtul</span><h3>Teine kõne</h3><p>Paljud ei saa tööl vastata. Proovi veel kord pärast kella 17.</p></div>
+    <div><span class="when">Päevad 2–5</span><h3>Üks kõne ja üks sõnum päevas</h3><p>Vaheta sõnumit iga päev: liikme lugu, foto tunnist, lihtne küsimus.</p></div>
+    <div><span class="when">Alates 6. päevast</span><h3>Mine üle e-kirjadele</h3><p>Lühike e-kiri iga nädala või kahe tagant. Enamik, kes kohe ei broneeri, tuleb hiljem tagasi.</p></div>
+  </div>
+  <div class="foot"><span>Võta ühendust ainult nendega, kes seda palusid.</span><span>9</span></div>
+</section>
+
+
+<!-- LEKE 5 · MÜÜK -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 5/6</span></div>
+  <div class="qtop"><div class="bignum">05</div><div class="hit"><b>12% → 68%</b><span>liitumismäär, kui üks klubi andis müügi treenerilt üle koolitatud müüjale<sup class="s">4</sup></span></div></div>
+  <h2>Sul pole <em>müügiprotsessi</em></h2>
+  <div class="sec">Miks see viltu läheb</div>
+  <div class="why">
+    <div><b>Hirm: „Müük tundub pealetükkiv.“</b> Seepärast paljud omanikud väldivad seda. Ja inimestele tõesti ei meeldi surve. Aga ilma juhatuseta lähevad nad „järele mõtlema“ ega tule enam tagasi.</div>
+    <div class="pro"><b>Tõde: hea müük on abi.</b> Inimesed tulevad kahtlustega: „Kas ma suudan? Kas ma pean vastu?“ Sinu töö on aidata neil neist kahtlustest üle saada. Parimad müüjad peamiselt küsivad ja kuulavad.<sup class="s">5</sup></div>
+    <div class="pro"><b>Ole viisakalt järjekindel.</b> Ei tähendab ei. Aga „ma mõtlen järele“ ei ole ei. Kuni keegi pole ei öelnud, ei ole sõbralik järelkontakt pealetükkiv, see on teenindus. Hästi tehtult on inimesed rõõmsad, et sa helistasid.</div>
+  </div>
+  <div class="script"><b>Proovi nii:</b> küsimuse „Kas sa tahad liituda?“ asemel paku valikut. „Enamik alustab 2 trenniga nädalas, mõni 3-ga. Kumb sulle paremini sobib?“</div>
+  <div class="do">
+    <div class="sec">Kuidas parandada</div>
+    <ul>
+      <li>Kirjuta oma tutvumiskülastus samm-sammult üles.</li>
+      <li>Anna kaks selget valikut ja võta makse kohe vastu.</li>
+      <li>Võta viisakalt ühendust, kuni saad selge jah või ei.</li>
+      <li>Harjutage seda meeskonnaga iga nädal nagu trenni.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>10</span></div>
+</section>
+
+<!-- NÄIDE · TUTVUMISVESTLUS -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 5 · Näide</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Samm-sammult</div>
+  <h2 style="margin:3mm 0 4mm">Tutvumisvestlus <em>6 sammuga</em></h2>
+  <p style="font-size:11pt;color:var(--soft);margin-bottom:3mm">Telefonis või vastuvõtus. Kuula suurema osa ajast, räägi ülejäänud.<sup class="s">5</sup></p>
+  <div class="flow">
+    <div class="fs"><span class="k">Samm 1 · 30 sekundit</span><h3>Täna ja tutvusta plaani</h3><p>Ütle, kui kaua see võtab ja mis juhtub.</p><q>„Küsin paar küsimust ja siis näitan, mis sulle sobiks. Sobib?“</q></div>
+    <div class="fs"><span class="k">Samm 2</span><h3>Küsi eesmärgi kohta</h3><p>Siis küsi, miks see just nüüd oluline on.</p><q>„Mis pani sind just sel nädalal klubi otsima?“</q></div>
+    <div class="fs"><span class="k">Samm 3</span><h3>Küsi, mis varem takistas</h3><p>Siit saad teada, kuidas aidata.</p><q>„Oled varem trenni teinud? Mis vahele tuli?“</q></div>
+    <div class="fs"><span class="k">Samm 4</span><h3>Ütle see tagasi</h3><p>Näita, et kuulasid, tema enda sõnadega.</p><q>„Ehk sa tahad tugevamaks saada ja eelmine kord ei teadnud, mida teha.“</q></div>
+    <div class="fs"><span class="k">Samm 5</span><h3>Soovita, kahe valikuga</h3><p>Alusta tulemusest, mitte trennide nimekirjast.</p><q>„Enamik alustab 2 treeneriga trenniga nädalas, mõni 3-ga. Kumb sulle sobib?“</q></div>
+    <div class="fs"><span class="k">Samm 6</span><h3>Broneeri kohe</h3><p>Võta makse vastu või broneeri esimene trenn enne kõne lõppu.</p><q>„Super. Kas teisipäev kell 18 sobib esimeseks trenniks?“</q></div>
+  </div>
+  <div class="foot"><span>Harjutage seda meeskonnaga iga nädal.</span><span>11</span></div>
+</section>
+
+<!-- TEE / ÄRA TEE -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Tee ja ära tee</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Kinnita see vastuvõtulauale</div>
+  <h2 style="margin:3mm 0 6mm">Tee ja <em>ära tee</em></h2>
+  <div class="dd">
+    <div class="col yes"><h3><i>✓</i>Tee</h3><ul>
+      <li>Helista 5 minuti jooksul pärast päringut</li>
+      <li>Võta 5 päeva jooksul ühendust telefoni ja sõnumiga</li>
+      <li>Broneeri esimene külastus 2 päeva sisse</li>
+      <li>Saada meeldetuletus eelmisel päeval ja tund enne</li>
+      <li>Küsi küsimusi enne, kui hinnast räägid</li>
+      <li>Paku kaht selget valikut</li>
+      <li>Võta makse või broneering kohe</li>
+      <li>Hoia kõiki päringuid ühes nimekirjas</li>
+      <li>Austa selget ei-d ja täna inimest</li>
+    </ul></div>
+    <div class="col no"><h3><i>✕</i>Ära tee</h3><ul>
+      <li>Vasta e-kirjaga „kui aega saad“</li>
+      <li>Loobu pärast üht vastamata kõnet</li>
+      <li>Paku aega alles järgmisel nädalal</li>
+      <li>Eelda, et nad mäletavad</li>
+      <li>Loe kõigepealt hinnakiri ette</li>
+      <li>Küsi „Noh, kas liitud?“</li>
+      <li>Lase neil „järele mõelda“ ilma järgmise sammuta</li>
+      <li>Jäta vanad päringud postkasti</li>
+      <li>Jätka survestamist pärast ei-d</li>
+    </ul></div>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>12</span></div>
+</section>
+
+
+<!-- LEKE 6 · UNUSTATUD -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Leke 6/6</span></div>
+  <div class="qtop"><div class="bignum">06</div><div class="hit"><b>63%</b><span>päringu teinutest ei osta 3+ kuu jooksul<sup class="s">8</sup></span></div></div>
+  <h2>Sa oled unustanud need, <em>kes juba küsisid</em></h2>
+  <div class="sec">Miks inimesed lahkuvad</div>
+  <div class="why">
+    <div>„Mitte praegu“ tähendab harva „mitte kunagi“. <b>63% päringu teinutest</b> ei osta vähemalt 3 kuud ja iga viies võtab üle aasta.<sup class="s">8</sup></div>
+    <div class="pro"><b>15–25% broneeringutest</b> tuleb inimestelt, kes tegid päringu varem ja tulid hiljem tagasi.<sup class="s">7</sup></div>
+    <div class="pro">Üks klubi saatis endistele liikmetele <b>ühe e-kirja</b> ja sai 10–12 neist tagasi.<sup class="s">9</sup></div>
+  </div>
+  <div class="do">
+    <div class="sec">Kuidas parandada</div>
+    <ul>
+      <li>Hoia kõiki päringuid ja endisi liikmeid ühes nimekirjas, mitte laiali eri postkastides.</li>
+      <li>Saada neile paar korda aastas pakkumine: tasuta nädal, tagasitulekutund.</li>
+      <li>Võta ühendust ainult nendega, kes on nõus sinult kuulma, ja tee loobumine lihtsaks.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>13</span></div>
+</section>
+
+<!-- SÕNUMID 1 -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Kopeeri ja kasuta</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Valmis kasutamiseks</div>
+  <h2 style="margin:3mm 0 3mm">Sõnumid, mida saad <em>täna saata</em></h2>
+  <p style="font-size:11pt;color:var(--soft);margin-bottom:5mm">Muuda rohelised sõnad. Saada SMS-i või WhatsAppi sõnumina.</p>
+  <div class="tpls">
+    <div class="tpl"><span class="k">Kohe</span><h3>Uus päring</h3><div class="msg">Tere, <em>Kadri</em>! Aitäh, et tundsid huvi <em>Ironhausi</em> vastu. Siin <em>Martin</em>. Helistan sulle paari minuti pärast, et broneerida sinu tasuta nädal. Kuulmiseni!</div></div>
+    <div class="tpl"><span class="k">Kohe</span><h3>Vastamata kõne</h3><div class="msg">Tere, siin <em>Martin</em> <em>Ironhausist</em>. Vabandust, et kõne vahele jäi! Kuidas saan aidata? Külastuse saad broneerida ka siit: <em>[link]</em></div></div>
+    <div class="tpl"><span class="k">Kui ei vasta</span><h3>Ei saanud kätte</h3><div class="msg">Tere, <em>Kadri</em>! Proovisin just helistada sinu tasuta nädala asjus. Millal sobiks 5 minutit rääkida? Või vasta siia päevaga, mis sulle sobib.</div></div>
+    <div class="tpl"><span class="k">Eelmisel päeval</span><h3>Meeldetuletus</h3><div class="msg">Tere, <em>Kadri</em>! Ootame sind homme kell <em>18</em>! Võta kaasa mugavad riided ja vesi. <em>Martin</em> ootab sind vastuvõtus.</div></div>
+    <div class="tpl"><span class="k">Tund enne</span><h3>Viimane meeldetuletus</h3><div class="msg">Näeme tunni aja pärast, <em>Kadri</em>! Oleme aadressil <em>Telliskivi 60</em>, 3 min <em>Balti jaamast</em>. Küsi lihtsalt <em>Martinit</em>.</div></div>
+    <div class="tpl"><span class="k">Kui ei tulnud</span><h3>Ilma surveta</h3><div class="msg">Tere, <em>Kadri</em>! Täna sind ei näinud. Pole hullu, elu on kiire! Kas leian sulle sel nädalal uue aja?</div></div>
+  </div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>14</span></div>
+</section>
+
+<!-- SÕNUMID 2 -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Kopeeri ja kasuta</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Valmis kasutamiseks</div>
+  <h2 style="margin:3mm 0 3mm">Too inimesed <em>tagasi</em></h2>
+  <p style="font-size:11pt;color:var(--soft);margin-bottom:5mm">Neile, kes ütlesid „mitte praegu“, ja liikmetele, kes lahkusid. Saada ainult neile, kes on nõus sinult kuulma.</p>
+  <div class="tpls">
+    <div class="tpl"><span class="k">30 päeva hiljem</span><h3>Ütles „mitte praegu“</h3><div class="msg">Tere, <em>Kadri</em>! Siin <em>Martin</em> <em>Ironhausist</em>. Uurisid eelmisel kuul meie juures trennis käimise kohta. Kas nüüd oleks parem aeg? Sinu tasuta nädal ootab endiselt.</div></div>
+    <div class="tpl"><span class="k">Uus hooaeg</span><h3>Vanad päringud</h3><div class="msg">Tere, <em>Kadri</em>! Alustame <em>märtsis uue algajate grupiga</em>, max 8 inimest. Sa oled meie vastu varem huvi tundnud, nii et saad esimesena valida. Kas soovid kohta?</div></div>
+    <div class="tpl"><span class="k">2–3 kuud pärast lahkumist</span><h3>Endised liikmed</h3><div class="msg">Tere, <em>Kadri</em>! <em>Ironhausis</em> on sinust puudus! Tule tagasi tasuta nädalaks, ilma kohustusteta. Oleme vahepeal lisanud <em>uued õhtused tunnid</em>.</div></div>
+    <div class="tpl"><span class="k">Pärast verstaposti</span><h3>Arvustuse palve</h3><div class="msg">Palju õnne <em>esimese kuu</em> puhul, <em>Kadri</em>! Kas jagaksid lühikest Google'i arvustust? See aitab väikest klubi nagu meie väga: <em>[link]</em></div></div>
+  </div>
+  <div class="note" style="margin-top:7mm"><b>Teadsid?</b> 77% Eesti spordiklubide ja stuudiote asukohtadest on Google'is alla 20 arvustuse.<sup class="s">2</sup> Paar arvustust kuus eristab sind kiiresti. <b>Nipp:</b> kõla nagu inimene, mitte nagu firma. Kasuta tema nime, oma nime ja lühikesi lauseid.</div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>15</span></div>
+</section>
+
+
+<!-- KONTROLL-LEHT -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Sinu kontroll-leht</span></div>
+  <div class="eyebrow" style="margin-top:10mm">Enne jaanuari: testi oma klubi 15 minutiga</div>
+  <h2 style="margin:3mm 0 3mm">Leia oma <em>lekked</em></h2>
+  <p style="font-size:11.5pt;color:var(--soft);margin-bottom:6mm">Proovi neid ise või palu sõbral mängida uut klienti.</p>
+  <div class="score">
+    <div class="row"><div><h3>Loe oma põhireklaam valjult ette</h3><p>Kas see nimetab, kellele see on, tulemuse ja alguskuupäeva?</p></div><div class="t">Kõik 3</div></div>
+    <div class="row"><div><h3>Ava oma koduleht telefonis</h3><p>Kas hind, tunniplaan ja proovitrenn on 10 sekundiga leitavad?</p></div><div class="t">Kõik 3</div></div>
+    <div class="row"><div><h3>Vaata oma viimast 5 postitust ja reklaami</h3><p>Kas igaühel on selge järgmine samm?</p></div><div class="t">5/5</div></div>
+    <div class="row"><div><h3>Täida oma vorm rahvarohkel ajal</h3><p>Pane taimer käima. Millal keegi vastab?</p></div><div class="t">Alla 5 min</div></div>
+    <div class="row"><div><h3>Loe kokku eelmise kuu tutvumiskülastused</h3><p>Mitu neist inimestest liitus?</p></div><div class="t">70%+<small>stuudiod 50%+</small></div></div>
+    <div class="row"><div><h3>Leia oma vanade päringute nimekiri</h3><p>Millal sa neile viimati kirjutasid?</p></div><div class="t">Sel kuul</div></div>
+  </div>
+  <div class="foot"><span>Eesmärgid, mille poole kiiresti kasvavad klubid püüdlevad (allikad 3, 10)</span><span>16</span></div>
+</section>
+
+<!-- JÄRGMINE SAMM -->
+<section class="page cta-page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Järgmine samm</span></div>
+  <div class="eyebrow" style="margin-top:11mm">Asutajaklubide pilootprojekt · 5 kohta</div>
+  <h1 style="margin:4mm 0 6mm">Pane see tööle, <em>koos meiega</em></h1>
+  <p class="lede">Gym Lead Lab ehitab kõik selles juhendis kirjeldatu sinu jaoks valmis. Esimesed 5 klubi ei maksa midagi ette: maksad ainult iga uue liikme esimese kuu tasu. Uusi liikmeid pole, arvet pole.</p>
+  <div class="cta" style="margin-top:8mm">
+    <h3>Mida me sinu jaoks ehitame</h3>
+    <ul>
+      <li>Päringuleht ja proovipakkumine sinu kodulehel</li>
+      <li>Automaatsed järelsõnumid e-posti ja WhatsAppi kaudu</li>
+      <li>10–15 valmis Meta reklaamipõhja ja käivituskõne</li>
+      <li>Telefoniskript ja igakuine ülevaade numbritest</li>
+    </ul>
+    <p style="font-size:11pt;margin:0 0 5mm">Reklaame jooksutad oma kontolt, vähemalt 300 € kuus. Lepingut pole: kõik ehitatu jääb sulle.</p>
+    <span class="btn">gymleadlab.eu/et</span>
+  </div>
+  <div class="mission"><small>Miks me seda teeme</small>Et rohkem inimesi valiks diivani asemel trenni.</div>
+  <div class="foot"><span>gymleadlab.eu/et</span><span>17</span></div>
+</section>
+
+<!-- ALLIKAD -->
+<section class="page">
+  <div class="runhead"><span class="lockup" style="font-size:10pt">Gym Lead<span class="tag"><span>Lab</span></span></span><span>Allikad</span></div>
+  <h2 style="font-size:22pt;margin:8mm 0 5mm">Kust see pärineb</h2>
+  <div class="srccols">
+    <div>
+    <div class="sec">Andmed ja uuringud</div>
+    <ol class="srcs">
+      <li><span class="n">1</span><div><b>Google: „The need for mobile speed“</b><span>2016. Analüütikaandmed 3700 mobiilisaidilt.</span><br><a href="https://blog.google/products/admanager/the-need-for-mobile-speed/">blog.google/…/the-need-for-mobile-speed</a></div></li>
+      <li><span class="n">2</span><div><b>Gym Lead Labi Eesti spordiklubide kaardistus</b><span>Detsember 2026. 437 spordiklubi, treeningstuudiot ja personaaltreeningu ettevõtet (623 asukohta) äriregistri ja Google Mapsi avalike andmete põhjal. 248-l on koduleht; 226 kodulehte lugesime läbi ja kontrollisime hindu, tunniplaani, proovipakkumist ja broneerimissüsteemi. Google'i arvustuste arv asukoha kohta. Ühegi klubi nime ega tulemust ei avaldata.</span></div></li>
+    </ol>
+    </div>
+    <div>
+    <div class="sec">Klubide kasvu eksperdid</div>
+    <ol class="srcs" start="3">
+      <li><span class="n">3</span><div><b>Gym Members Now (USA)</b><span>JP Middleton. Päringuleht vs vorm, broneeringud esimese 5 päeva jooksul, vastamisajad, vastamata kõned, ühe küsimusega vormid, järelkontakti rütm.</span><br><a href="https://www.youtube.com/watch?v=CTyvC4mG1yE">youtube.com/watch?v=CTyvC4mG1yE</a></div></li>
+      <li><span class="n">4</span><div><b>The Gym Business Coach (USA)</b><span>Tim Lyons. Liitumismäär 12% → 68% pärast müügi üleandmist koolitatud müüjale.</span><br><a href="https://gymbusinesscoach.com">gymbusinesscoach.com</a></div></li>
+      <li><span class="n">5</span><div><b>Grow Your Fitness Business (UK)</b><span>Justin Devonshire. Tulemuse müümine tundide asemel; küsimustel põhinevad müügikõned.</span><br><a href="https://justindevonshire.substack.com">justindevonshire.substack.com</a></div></li>
+      <li><span class="n">6</span><div><b>Gym Launch (USA)</b><span>Tulemusel põhinevad alustajate programmid.</span><br><a href="https://gymlaunch.com">gymlaunch.com</a></div></li>
+      <li><span class="n">7</span><div><b>Fitnessunternehmer Podcast (Saksamaa)</b><span>Philipp John, Grow Member Consulting. Tagasi tulevad päringud.</span></div></li>
+      <li><span class="n">8</span><div><b>Loud Rumor / GSD Show (USA)</b><span>Mike Arce. Kui kaua inimesed pärast päringut ostuni jõuavad.</span><br><a href="https://gsdgyms.com">gsdgyms.com</a></div></li>
+      <li><span class="n">9</span><div><b>Ministry of Fitness, Bristol (UK)</b><span>Tom Blackman. Endistele liikmetele saadetud e-kiri, mis tõi 10–12 inimest tagasi.</span></div></li>
+      <li><span class="n">10</span><div><b>Marketing para Gimnasios (Hispaania)</b><span>Nacho Perelló. Külastusest liikmeks saamise eesmärgid.</span><br><a href="https://marketingparagimnasios.com">marketingparagimnasios.com</a></div></li>
+    </ol>
+    </div>
+  </div>
+  <p class="disc">Klubide kasvu ettevõtete numbrid on see, mida nad oma klubide ja klientide kohta avalikult räägivad; Gym Lead Lab kogus need avalikest videotest ja veebilehtedest novembris 2026. Gym Lead Lab ei ole ühegi nimetatud ettevõttega seotud.</p>
+  <div class="foot"><span>© 2026 Gym Lead Lab · Võid vabalt jagada, viidates allikale</span><span>18</span></div>
+</section>
+</body>
+</html>

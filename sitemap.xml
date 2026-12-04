@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://gymleadlab.eu/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/"/>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/et/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/"/>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/en/</loc>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/"/>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/kit/et/</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/mission/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>
