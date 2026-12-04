@@ -11,6 +11,8 @@
 <meta property="og:url" content="https://gymleadlab.eu/mission/">
 <link rel="canonical" href="https://gymleadlab.eu/mission/">
 <link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/mission/">
+<link rel="alternate" hreflang="et" href="https://gymleadlab.eu/mission/?lang=et">
+<link rel="alternate" hreflang="en" href="https://gymleadlab.eu/mission/?lang=en">
 <meta name="theme-color" content="#0B0F1A">
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
@@ -107,7 +109,7 @@ h1 span { color: var(--blue); }
 .foot nav { display: flex; gap: 16px; }
 
 [data-lang] { display: none; }
-html[lang="hu"] [data-lang="hu"], html[lang="en"] [data-lang="en"] { display: revert; }
+html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="en"] [data-lang="en"] { display: revert; }
 </style>
 
 
@@ -119,8 +121,9 @@ html[lang="hu"] [data-lang="hu"], html[lang="en"] [data-lang="en"] { display: re
 <div class="shell">
   <header class="top">
     <a class="lockup" href="/" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
-    <nav class="lang" aria-label="Nyelv / Language">
+    <nav class="lang" aria-label="Nyelv / Keel / Language">
       <a href="?lang=hu" data-set="hu" lang="hu">HU</a>
+      <a href="?lang=et" data-set="et" lang="et">ET</a>
       <a href="?lang=en" data-set="en" lang="en">EN</a>
     </nav>
   </header>
@@ -218,25 +221,73 @@ html[lang="hu"] [data-lang="hu"], html[lang="en"] [data-lang="en"] { display: re
 
       <div class="cta">
         <p>Want more members in your gym? Leave your details and we'll give you a call.</p>
-        <a class="btn" href="/#top">Apply</a>
+        <a class="btn" href="/en/#top">Apply</a>
+      </div>
+    </article>
+    <!-- Estonian -->
+    <article data-lang="et" lang="et">
+      <span class="kicker"><i aria-hidden="true"></i>Meie missioon</span>
+      <h1>Et rohkem inimesi vahetaks diivani <span>trennisaali vastu.</span></h1>
+
+      <div class="author">
+        <img src="hain-sarg.png" alt="Hain Särg" width="64" height="64">
+        <div><b>Hain Särg</b><span>Gym Lead Labi asutaja</span></div>
+      </div>
+
+      <div class="letter">
+        <p class="lead">Tere! Mina olen Hain Särg. Sport on mulle väga tähtis ja käin trennis iga päev. Gym Lead Labi panin püsti ühel põhjusel: et aidata võimalikult paljudel inimestel üle saada hirmust, mis neid trennisaalist eemal hoiab.</p>
+        <p>Olen 8 aastat müügiga tegelenud ja õppinud müüma nii, et inimesel tekiks tahtmine jätkata, mitte ainult alustada.</p>
+        <p>Parim näide on Oliver. Ta kirjutas mulle Facebookis ega olnud elu sees jõusaalis käinud. Algus polnud kerge. Ta ei teadnud, millist masinat ja kuidas kasutada, ja tal olid kõik need tavalised hirmud: kas kõik vaatavad mind? Kas ma teen üldse õigesti? Hakkasime koos trenni tegema ja saime selle käigus sõpradeks. Sellest on nüüd aasta möödas ja ta käib siiani korralikult trennis. Kui ma olin kolm kuud Ameerikas, käis ta edasi ka üksi. Just seda tahan ma palju rohkematele inimestele. Ja just seda see ettevõte teebki.</p>
+        <p>Mõte on lihtne: et rohkem inimesi käiks trennis ja teeks seda koos treeneriga. Selleks ongi see <strong>labor</strong>: uurime, mis päriselt töötab, ja aitame klubiomanikel oma eesmärkideni jõuda. Saame aru, et klubi peab ka raha teenima. Aitame ehitada kasumliku klubi, kuhu mahub üha rohkem inimesi ja kus nad saavad oma elu parimasse vormi.</p>
+
+        <h2>Euroopa jääb maha</h2>
+        <p>Ameerikas on spordiklubi liige umbes iga neljas inimene, Euroopas umbes iga üheteistkümnes. Tahan seda vahet vähendada, et ka Euroopas elaks palju rohkem inimesi tervelt ja aktiivselt. Selleks kasutame uusimat tehnoloogiat ja parimaid müügivõtteid.</p>
+        <figure class="gap" aria-labelledby="gap-et-title">
+          <h3 id="gap-et-title">Spordiklubi liikmete osakaal rahvastikust, 2025</h3>
+          <p class="sub">Ameerikas käib spordiklubis peaaegu kolm korda suurem osa inimestest kui Euroopas.</p>
+          <div class="bars">
+            <div class="bar us" title="USA: 26,1% · 81 miljonit liiget (2025)">
+              <div class="lbl"><span>USA</span><b>26,1%</b></div>
+              <div class="track"><div class="fill" style="width:87%"></div></div>
+              <div class="meta">81 miljonit liiget</div>
+            </div>
+            <div class="bar eu" title="Euroopa: 9,3% · 75,5 miljonit liiget (2025)">
+              <div class="lbl"><span>Euroopa</span><b>9,3%</b></div>
+              <div class="track"><div class="fill" style="width:31%"></div></div>
+              <div class="meta">75,5 miljonit liiget</div>
+            </div>
+          </div>
+          <p class="src">Allikad: <a href="https://sgbonline.com/hfa-gym-membership-climbs-5-6-percent-in-2025/" rel="noopener">HFA, U.S. Health &amp; Fitness Consumer Report 2026</a> (6-aastased ja vanemad); <a href="https://www.europeactive.eu/blog/press-corner-4/strong-growth-in-members-and-revenues-for-european-health-fitness-market-in-2025-140" rel="noopener">EuropeActive / Deloitte, European Health &amp; Fitness Market Report 2025</a> (kogu rahvastik). Uuringud arvutavad veidi erinevalt, aga vahe on suur igal juhul.</p>
+        </figure>
+
+        <div class="sign">
+          <div class="name">Hain Särg</div>
+          <div class="role">Gym Lead Labi asutaja</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <p>Tahad oma klubisse rohkem liikmeid? Jäta oma kontaktid ja me helistame.</p>
+        <a class="btn" href="/et/#top">Soovin pakkumist</a>
       </div>
     </article>
   </main>
 
   <footer class="foot">
-    <span>© 2026 Gym Lead Lab · OÜ Eulers, <span data-lang="hu">Észtország</span><span data-lang="en">Estonia</span></span>
+    <span>© 2026 Gym Lead Lab · OÜ Eulers, <span data-lang="hu">Észtország</span><span data-lang="et">Eesti</span><span data-lang="en">Estonia</span></span>
     <nav>
-      <a href="/"><span data-lang="hu">Főoldal</span><span data-lang="en">Home</span></a>
-      <a href="/#privacy"><span data-lang="hu">Adatvédelem</span><span data-lang="en">Privacy</span></a>
+      <a href="/" data-lang="hu">Főoldal</a><a href="/et/" data-lang="et">Avaleht</a><a href="/en/" data-lang="en">Home</a>
+      <a href="/#privacy" data-lang="hu">Adatvédelem</a><a href="/et/#privacy" data-lang="et">Privaatsus</a><a href="/en/#privacy" data-lang="en">Privacy</a>
     </nav>
   </footer>
 </div>
 
 <script>
-/* Language: Hungarian by default; ?lang=en (or the switch) shows English and is remembered on this device. */
+/* Language: Hungarian by default; ?lang=et / ?lang=en (or the switch) shows Estonian or English and is remembered on this device. */
 (function () {
   const meta = {
     hu: { title: 'Küldetésünk | Gym Lead Lab' },
+    et: { title: 'Meie missioon | Gym Lead Lab' },
     en: { title: 'Our mission | Gym Lead Lab' }
   };
   function apply(l) {
@@ -245,8 +296,8 @@ html[lang="hu"] [data-lang="hu"], html[lang="en"] [data-lang="en"] { display: re
     document.querySelectorAll('.lang a').forEach((a) => a.setAttribute('aria-current', String(a.dataset.set === l)));
   }
   let lang = new URLSearchParams(location.search).get('lang');
-  if (lang !== 'hu' && lang !== 'en') { try { lang = localStorage.getItem('gll-lang'); } catch (e) {} }
-  apply(lang === 'en' ? 'en' : 'hu');
+  if (!meta[lang]) { try { lang = localStorage.getItem('gll-lang'); } catch (e) {} }
+  apply(meta[lang] ? lang : 'hu');
   document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     const l = a.dataset.set;
