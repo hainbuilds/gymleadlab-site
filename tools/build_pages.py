@@ -196,7 +196,7 @@ P = {
        ("Kas pean lepingu sõlmima?", "Pikka lepingut ei ole. Tingimused lepime kokku lühikese kõne ajal ja paneme enne alustamist kirja. Võid igal ajal lõpetada ja kõik tehtu jääb sulle."),
        ("Mis saab pärast seda, kui olen kontaktid jätnud?", "Helistame ja räägime umbes 15 minutit, kas saame sinu klubi aidata. Kui saame, räägime tingimustest. Kui ei, ütleme seda ka otse.")],
   last_h2="Tahad oma klubisse rohkem liikmeid?", last_lead="Jäta e-post ja telefoninumber, me helistame.", last_cta="Soovin pakkumist",
-  mission_line="Et rohkem inimesi vahetaks diivani trennisaali vastu.",
+  mission_line="Vähem diivanit, rohkem trenni.",
   privacy_h="Privaatsustingimused",
   privacy="""<p>Gym Lead Labi taga on OÜ Eulers (registrikood 14942836, Mäe tn 2a, Elva). Kontakt: hain.sarg@gmail.com</p>
       <h3>Milliseid andmeid kogume?</h3>
