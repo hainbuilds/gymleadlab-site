@@ -258,6 +258,17 @@ header a.lang:hover { border-color: var(--signal); color: var(--signal); }
 
 .creds b { white-space: nowrap; }
 </style>
+<!-- EMBED:START -->
+<script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<style>
+html.embed, html.embed body { background: #fff; }
+html.embed .bg, html.embed header, html.embed footer, html.embed #privacy, html.embed .big-mission, html.embed .cookie,
+html.embed main > section:not(.hero), html.embed main > :not(section), html.embed .hero .wrap > :not(#get) { display: none !important; }
+html.embed .hero { padding: 0 !important; min-height: 0 !important; }
+html.embed .hero .wrap { display: block !important; max-width: none !important; padding: 0 !important; }
+html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 100vh; padding-top: 22px; }
+</style>
+<!-- EMBED:END -->
 <style id="gll-lang-css">
 .gll-lang { position: relative; }
 .gll-lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid rgba(148,163,184,.28); border-radius: 999px; background: rgba(18,26,43,.75); color: #E6ECF5; line-height: 1; }
@@ -712,5 +723,17 @@ function calc() {
 ['r_enq', 'r_show', 'r_join', 'r_price', 'r_stay'].forEach(id => $(id).addEventListener('input', calc));
 calc();
 </script>
+<!-- EMBEDJS:START -->
+<script>
+if (document.documentElement.classList.contains('embed')) {
+  var src = document.querySelector('#kit input[name=source]'); if (src) src.value += ' · homepage popup';
+  document.querySelectorAll('#get a[href^="#"]').forEach(function (a) {
+    var h = a.getAttribute('href');
+    a.href = h === '#privacy' ? location.pathname + '#privacy' : '/en/#offer';
+    a.target = '_top';
+  });
+}
+</script>
+<!-- EMBEDJS:END -->
 </body>
 </html>
