@@ -498,7 +498,7 @@ TERMS = {
        "Alkalmas bérlet vagy csomag (jóga, pilates, csoportos órák): az első teljes árú csomag a próbaajánlat után, legfeljebb a havi korlátlan bérleted ára.",
        "Személyi edzés: az ügyfél csomagjából egy hónapnyi edzés ára.",
        "Éves vagy szezonális bérlet: az ár egy hónapra eső része."]),
-  contract=("Szerződés és kilépés", "Nincs hosszú távú szerződés. A feltételeket indulás előtt írásba foglaljuk. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések és az érdeklődők listája nálad marad. A forintösszegek tájékoztató jellegűek.")),
+  contract=("Szerződés és kilépés", "Nincs hosszú távú szerződés. A feltételeket indulás előtt írásba foglaljuk. Bármikor kiszállhatsz: a hirdetési fiókod, a hirdetések és az érdeklődők listája nálad marad. A 45. napon együtt megnézzük a számokat: ha addig nem jöttek érdeklődők, bármelyikünk idő előtt lezárhatja a pilotot. A forintösszegek tájékoztató jellegűek.")),
  "et": dict(path="et/tingimused", home="/et/", offer="/et/#pakkumine", title="Viis esimest klubi: tingimused | Gym Lead Lab",
   desc="Kõik tingimused: mis me ära teeme, mis see maksab, kes on uus liige ja mis saab pärast 90 päeva.",
   h1="Viis esimest klubi: tingimused", nav="Avaleht", back="← Tagasi pakkumise juurde", foot="© 2026 Gym Lead Lab · OÜ Eulers",
@@ -509,7 +509,7 @@ TERMS = {
        "Kordade kaart või pakett (jooga, pilates, rühmatrennid): esimene täishinnaga pakett pärast proovipakkumist, kuid mitte rohkem kui sinu ühe kuu piiramatu kaardi hind.",
        "Personaaltreening: ühe kuu jagu trenne paketist, mille klient ostab.",
        "Aasta- või hooajakaart: selle hinnast ühe kuu osa."]),
-  contract=("Leping ja lõpetamine", "Pikka lepingut pole. Tingimused paneme enne algust kirja. Lõpetada võid igal ajal ning reklaamikonto, reklaamid ja huviliste nimekiri jäävad sulle. Hinnad on ilma käibemaksuta.")),
+  contract=("Leping ja lõpetamine", "Pikka lepingut pole. Tingimused paneme enne algust kirja. Lõpetada võid igal ajal ning reklaamikonto, reklaamid ja huviliste nimekiri jäävad sulle. 45. päeval vaatame numbrid koos üle: kui selleks ajaks pole huvilisi tulnud, võib kumbki pool koostöö varem lõpetada. Hinnad on ilma käibemaksuta.")),
  "en": dict(path="en/terms", home="/en/", offer="/en/#offer", title="Founding Gym Pilot: terms | Gym Lead Lab",
   desc="The full terms of the Founding Gym Pilot: what we build, what you pay, who counts as a new member and what happens after 90 days.",
   h1="Founding Gym Pilot: terms", nav="Home", back="← Back to the offer", foot="© 2026 Gym Lead Lab · OÜ Eulers, Estonia",
@@ -520,7 +520,7 @@ TERMS = {
        "Class packs or drop-ins (yoga, Pilates, group classes): the first full-price pack they buy after the intro offer, capped at your monthly unlimited price.",
        "Personal training: one month's worth of sessions from the package the client buys.",
        "Annual or term plans: one month's share of the price."]),
-  contract=("Contract and stopping", "No long-term contract. We put the terms in writing before we start. You can stop any time: your ad account, the ads and your lead list stay yours. Prices exclude VAT.")),
+  contract=("Contract and stopping", "No long-term contract. We put the terms in writing before we start. You can stop any time: your ad account, the ads and your lead list stay yours. On day 45 we look at the numbers together: if no leads have come in by then, either of us can end the pilot early. Prices exclude VAT.")),
 }
 
 def terms_page(l):
