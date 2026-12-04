@@ -70,7 +70,7 @@ OFFER = {
  "et": dict(
   eyebrow="Viis esimest klubi Eestis",
   h2="Ette ei maksa midagi. Arve tuleb alles uute liikmete pealt.",
-  lead="Otsime Eestist viit klubi, kellega koos alustada. Kui uusi liikmeid ei tule, ei maksa sa meile sentigi. Sinu enda kulu on reklaamieelarve, mis läheb otse Metale.",
+  lead="Otsime Eestist viit klubi, kellega koos alustada. Kui uusi liikmeid ei tule, ei maksa sa meile sentigi. Sinu enda kulu on reklaamieelarve, mis läheb otse Facebookile.",
   build_h="Mis me ära teeme",
   build=["Päringuleht ja proovitrenni pakkumine sinu kodulehele või, kui seda pole, meie omale",
          "Automaatsed e-kirjad ja WhatsAppi sõnumid igale huvilisele",
@@ -509,7 +509,7 @@ TERMS = {
   desc="Kõik tingimused: mis me ära teeme, mis see maksab, kes on uus liige ja mis saab pärast 90 päeva.",
   h1="Viis esimest klubi: tingimused", nav="Avaleht", back="← Tagasi pakkumise juurde", foot="© 2026 Gym Lead Lab · OÜ Eulers",
   who=("Kellele?", "Iseseisvatele spordiklubidele, stuudiotele ja personaaltreeneritele. Eestis on viis kohta. Ei sobi frantsiisidele, kelle turundust tehakse keskselt, ega klubidele, mis on juba täis. Kettidele teeme eraldi pakkumise."),
-  pay=("Mis see maksab?", "Esimesed 90 päeva pole liitumis- ega kuutasu. Iga uue liikme eest maksad meile tema esimese kuu tasu. Pole uusi liikmeid, pole ka arvet. Sinu enda kulu on reklaamieelarve, vähemalt 300 € kuus, mis läheb otse Metale."),
+  pay=("Mis see maksab?", "Esimesed 90 päeva pole liitumis- ega kuutasu. Iga uue liikme eest maksad meile tema esimese kuu tasu. Pole uusi liikmeid, pole ka arvet. Sinu enda kulu on reklaamieelarve, vähemalt 300 € kuus, mis läheb otse Facebookile."),
   member=("Kes on uus liige?", "Inimene, kes tuli meie vormi või koos käima pandud reklaami kaudu ja ostis 60 päeva jooksul tasulise kuukaardi või paketi. Tasuta või soodushinnaga proovitrenn ei loe kunagi. Liitunud märgid süsteemis ise ja kord kuus vaatame need koos üle."),
   fee=("Mis on esimese kuu tasu?", ["Kuukaart: selle kuukaardi hind, millega liige liitub.",
        "Kordade kaart või pakett (jooga, pilates, rühmatrennid): esimene täishinnaga pakett pärast proovipakkumist, kuid mitte rohkem kui sinu ühe kuu piiramatu kaardi hind.",
