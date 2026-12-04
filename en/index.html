@@ -307,6 +307,29 @@ body:has(#privacy:target) .more { display: none; }
 .gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
 .gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
 .gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
+.guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 22px; padding: 30px 32px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.guide:hover { border-color: rgba(198,244,50,.55); transform: translateY(-2px); }
+.guide .pages { position: relative; height: 236px; }
+.guide .pages img { position: absolute; top: 14px; width: 150px; height: auto; aspect-ratio: 579 / 819; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 16px 34px rgba(0,0,0,.5); transition: transform .3s ease; }
+.guide .pages img:nth-child(1) { left: 0; transform: rotate(-9deg); }
+.guide .pages img:nth-child(2) { left: 84px; transform: rotate(8deg); }
+.guide .pages img:nth-child(3) { left: 40px; top: 0; transform: rotate(-1deg); }
+.guide:hover .pages img:nth-child(1) { transform: rotate(-13deg) translateX(-8px); }
+.guide:hover .pages img:nth-child(2) { transform: rotate(12deg) translateX(8px); }
+.guide .g-eyebrow { display: block; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-weight: 600; margin-bottom: 8px; }
+.guide h3 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.2; color: var(--paper); text-wrap: balance; }
+.guide ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.guide li { position: relative; padding-left: 26px; color: var(--text); font-size: .98rem; line-height: 1.45; }
+.guide li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--signal); font-weight: 700; }
+.guide .g-note { margin: -8px 0 16px; font-size: .85rem; color: var(--slate); }
+.guide .g-btn { display: inline-block; background: var(--signal); color: #0B1220; font-weight: 600; padding: 11px 20px; border-radius: 999px; }
+@media (max-width: 640px) {
+  .guide { grid-template-columns: 1fr; gap: 22px; padding: 24px 20px; }
+  .guide .pages { width: 240px; height: 220px; margin: 0 auto; }
+  .guide h3 { font-size: 1.25rem; }
+  .guide .g-btn { display: block; text-align: center; }
+}
+
 </style>
 
 <div class="bg" aria-hidden="true">
@@ -319,7 +342,7 @@ body:has(#privacy:target) .more { display: none; }
   <header class="top">
     <a class="lockup" href="#top" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
     <nav class="nav" aria-label="Menu">
-      
+      <a class="navcta" href="/kit/en/"><span class="long">Free 2027 guide</span><span class="short">Guide</span></a>
       <details class="gll-lang"><summary aria-label="Keel / Nyelv / Language: English"><span class="gll-cur"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-cur"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-cur)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/" hreflang="hu" lang="hu"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a><a href="/et/" hreflang="et" lang="et"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/en/" hreflang="en" lang="en" aria-current="page"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script>
     </nav>
   </header>
@@ -362,16 +385,13 @@ body:has(#privacy:target) .more { display: none; }
     <section class="sec" id="guide" aria-labelledby="guide-title">
       <p class="eyebrow">Free guide for 2027</p>
       <h2 id="guide-title">What the fastest-growing gyms do differently</h2>
-      <div class="card big">
-        <span class="num">249</span>
-        <p>expert videos on gym growth analysed, from 14 companies in the US and Europe, plus 5 published studies. We turned them into one short guide: where gyms lose interested people, and what to fix for 2027.</p>
-      </div>
-      <div class="stats">
-        <div class="card"><b>6</b><span>places gyms lose people between “maybe” and “member”, each with a fix</span></div>
-        <div class="card"><b>7</b><span>countries the gym owners and companies come from: the US, the UK, Ireland, Germany, the Netherlands, Spain and Italy</span></div>
-      </div>
-      <p class="method"><a href="/kit/hu/research.html">How we put it together, with every source →</a></p>
-      <a class="kitlink" href="/kit/hu/6-reasons-people-skip-your-gym.pdf">Download the free guide (PDF): 6 reasons people skip your gym, and how to fix them →</a>
+      
+      <!-- GUIDE:START (generated by tools/build_pages.py) -->
+      <a class="card guide" href="/kit/en/">
+        <div class="pages" role="img" aria-label="Pages from the guide"><img src="/kit/en/assets/g-landing.png" width="150" height="212" alt="" loading="lazy"><img src="/kit/en/assets/g-messages.png" width="150" height="212" alt="" loading="lazy"><img src="/kit/en/assets/g-cover.png" width="150" height="212" alt="" loading="lazy"></div>
+        <div><span class="g-eyebrow">Free guide · 2027</span><h3>6 reasons people skip your gym, and how to fix them</h3><ul><li>The 6 places gyms lose interested people, each with a fix</li><li>10 ready-to-send messages and a 5-day follow-up plan</li><li>Built on 249 expert videos from the US and Europe</li></ul><span class="g-btn">Get the free guide →</span></div>
+      </a>
+      <!-- GUIDE:END -->
     </section>
 
     <section class="sec" id="how" aria-labelledby="how-title">
@@ -379,7 +399,7 @@ body:has(#privacy:target) .more { display: none; }
       <h2 id="how-title">You pay us only when a new member joins</h2>
       <ol class="steps">
         <li class="card"><h3>A 15-minute call</h3><p>We look at your gym and your numbers together and show you where you lose the most interested people. No obligation.</p></li>
-        <li class="card"><h3>We build the system</h3><p>A lead page and trial offer, automatic follow-ups, and Instagram and Facebook ads. You run the ads in your own account.</p></li>
+        <li class="card"><h3>We build the system</h3><p>A lead page and trial offer, reminders so people show up, and Instagram and Facebook ads. You run the ads in your own account.</p></li>
         <li class="card"><h3>You pay only for new members</h3><p>For each new member, you pay their first month's fee. No new members, no invoice.</p></li>
       </ol>
     </section>
@@ -390,7 +410,7 @@ body:has(#privacy:target) .more { display: none; }
       <h2 id="offer-title">The first 5 gyms in each country: €0 upfront, you pay us only for new members</h2>
       <p class="lead">We're starting in Estonia and Hungary, with 5 gyms in each. Elsewhere in Europe? Apply anyway, and we'll tell you honestly whether we can help. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Facebook.</p>
       <div class="offer-grid">
-        <div class="card"><h3>What we build for you</h3><ul class="ticks"><li>A lead page and trial offer on your website, or on ours if you don&#x27;t have one</li><li>Automatic email and WhatsApp follow-ups for new leads</li><li>An alert to you for every new lead</li><li>Ready Instagram and Facebook ad templates: you pick the ones you like, and we launch them together</li></ul></div>
+        <div class="card"><h3>What we build for you</h3><ul class="ticks"><li>A lead page and trial offer on your website, or on ours if you don&#x27;t have one</li><li>Reminders so interested people actually show up</li><li>An alert to you for every new lead</li><li>Ready Instagram and Facebook ad templates: you pick the ones you like, and we launch them together</li></ul></div>
         <div class="card pay"><h3>What you pay</h3><b class="zero">€0</b><span>setup and monthly fee for 90 days</span><p class="note">For each new member, their first month&#x27;s fee. No new members, no invoice.</p><p class="note">No long-term contract. You can stop any time: your ad account, the ads and your lead list stay yours.</p><p class="note">After 90 days: €290 or €490 a month, or stop.</p></div>
         <div class="card"><h3>What we ask from you</h3><ul class="ticks"><li>An ad budget of at least €300 a month for 90 days, in your own ad account</li><li>You call new leads within 15 minutes</li><li>You mark in the system who joined</li><li>Permission to share the results as a case study</li></ul></div>
       </div>

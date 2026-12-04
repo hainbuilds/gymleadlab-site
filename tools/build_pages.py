@@ -56,7 +56,7 @@ OFFER = {
   lead="5 magyarországi edzőtermet keresünk, akikkel együtt indítjuk el a rendszert. Ha nincs új tag, nekünk nem fizetsz semmit. A saját költséged a hirdetési keret, amelyet közvetlenül a Facebooknak fizetsz.",
   build_h="Amit felépítünk neked",
   build=["Érdeklődő oldal és próbaajánlat a weboldaladon, vagy ha nincs, a miénken",
-         "Automatikus követés: e-mailek és WhatsApp-üzenetek az érdeklődőknek",
+         "Emlékeztetők, hogy az érdeklődők el is jöjjenek",
          "Értesítés neked minden új érdeklődőről",
          "Kész Instagram- és Facebook-hirdetéssablonok: kiválasztod a neked tetszőket, és együtt indítjuk el őket"],
   pay_h="Amit fizetsz", zero="0 €", zero_sub="beállítás és havidíj 90 napig",
@@ -80,7 +80,7 @@ OFFER = {
   lead="Otsime Eestist viit klubi, kellega koos alustada. Kui uusi liikmeid ei tule, ei maksa sa meile sentigi. Sinu enda kulu on reklaamieelarve, mis läheb otse Facebookile.",
   build_h="Mis me ära teeme",
   build=["Päringuleht ja proovitrenni pakkumine sinu kodulehele või, kui seda pole, meie omale",
-         "Automaatsed e-kirjad ja WhatsAppi sõnumid igale huvilisele",
+         "Meeldetuletused, et huvilised ka kohale jõuaksid",
          "Teavitus sulle iga uue päringu kohta",
          "Valmis reklaamipõhjad Instagrami ja Facebooki jaoks: valid sobivad välja ja paneme need koos käima"],
   pay_h="Mis see maksab", zero="0 €", zero_sub="esimesed 90 päeva ei liitumis- ega kuutasu",
@@ -104,7 +104,7 @@ OFFER = {
   lead="We're starting in Estonia and Hungary, with 5 gyms in each. Elsewhere in Europe? Apply anyway, and we'll tell you honestly whether we can help. If no new members join, you pay us nothing. Your own cost is the ad budget, which you pay straight to Facebook.",
   build_h="What we build for you",
   build=["A lead page and trial offer on your website, or on ours if you don't have one",
-         "Automatic email and WhatsApp follow-ups for new leads",
+         "Reminders so interested people actually show up",
          "An alert to you for every new lead",
          "Ready Instagram and Facebook ad templates: you pick the ones you like, and we launch them together"],
   pay_h="What you pay", zero="€0", zero_sub="setup and monthly fee for 90 days",
@@ -186,7 +186,62 @@ ALTS = """<link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/">
 
 style = src[src.index("<style>"):src.index("</style>")]
 style = re.sub(r"\n/\* language switch and pilot offer.*", "", style, flags=re.S)  # idempotent
-STYLE = style + EXTRA_CSS + SWITCH_CSS + "\n</style>"
+
+# ---------- guide card: shows the free guide's pages instead of a bare link ----------
+GUIDE = {
+ "hu": dict(href="/kit/hu/", imgs=["/kit/hu/assets/r2-landing.png", "/kit/hu/assets/r2-messages.png", "/kit/hu/assets/r1-cover.png"],
+   eyebrow="Ingyenes · 2027", title="2027-es Taglétszám-növelő Csomag: két rövid riport",
+   bullets=["Mit kérdeznek a budapestiek, mielőtt edzőtermet választanak", "A 6 pont, ahol az érdeklődők elvesznek, és a javításuk", "10 azonnal küldhető üzenet és 5 napos utánkövetési terv"],
+   note="A riportok angol nyelvűek.", btn="Kérem a csomagot", alt="A riport oldalai"),
+ "et": dict(href="/kit/et/", imgs=["/kit/et/assets/lk-6.png", "/kit/et/assets/lk-14.png", "/kit/et/assets/lk-1.png"],
+   eyebrow="Tasuta juhend · 2027", title="6 põhjust, miks huvilised sinu klubisse ei jõua, ja kuidas seda parandada",
+   bullets=["6 kohta, kus huviline kaob juba enne esimest trenni", "10 valmis sõnumit ja viie päeva plaan", "Eesti numbrid: 437 klubi ja stuudio kodulehed"],
+   note="", btn="Saan juhendi tasuta", alt="Juhendi leheküljed"),
+ "en": dict(href="/kit/en/", imgs=["/kit/en/assets/g-landing.png", "/kit/en/assets/g-messages.png", "/kit/en/assets/g-cover.png"],
+   eyebrow="Free guide · 2027", title="6 reasons people skip your gym, and how to fix them",
+   bullets=["The 6 places gyms lose interested people, each with a fix", "10 ready-to-send messages and a 5-day follow-up plan", "Built on 249 expert videos from the US and Europe"],
+   note="", btn="Get the free guide", alt="Pages from the guide"),
+}
+
+GUIDE_CSS = """
+.guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 22px; padding: 30px 32px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.guide:hover { border-color: rgba(198,244,50,.55); transform: translateY(-2px); }
+.guide .pages { position: relative; height: 236px; }
+.guide .pages img { position: absolute; top: 14px; width: 150px; height: auto; aspect-ratio: 579 / 819; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 16px 34px rgba(0,0,0,.5); transition: transform .3s ease; }
+.guide .pages img:nth-child(1) { left: 0; transform: rotate(-9deg); }
+.guide .pages img:nth-child(2) { left: 84px; transform: rotate(8deg); }
+.guide .pages img:nth-child(3) { left: 40px; top: 0; transform: rotate(-1deg); }
+.guide:hover .pages img:nth-child(1) { transform: rotate(-13deg) translateX(-8px); }
+.guide:hover .pages img:nth-child(2) { transform: rotate(12deg) translateX(8px); }
+.guide .g-eyebrow { display: block; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-weight: 600; margin-bottom: 8px; }
+.guide h3 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.2; color: var(--paper); text-wrap: balance; }
+.guide ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.guide li { position: relative; padding-left: 26px; color: var(--text); font-size: .98rem; line-height: 1.45; }
+.guide li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--signal); font-weight: 700; }
+.guide .g-note { margin: -8px 0 16px; font-size: .85rem; color: var(--slate); }
+.guide .g-btn { display: inline-block; background: var(--signal); color: #0B1220; font-weight: 600; padding: 11px 20px; border-radius: 999px; }
+@media (max-width: 640px) {
+  .guide { grid-template-columns: 1fr; gap: 22px; padding: 24px 20px; }
+  .guide .pages { width: 240px; height: 220px; margin: 0 auto; }
+  .guide h3 { font-size: 1.25rem; }
+  .guide .g-btn { display: block; text-align: center; }
+}
+"""
+
+
+def guide_card(l):
+    g = GUIDE[l]
+    imgs = "".join(f'<img src="{u}" width="150" height="212" alt="" loading="lazy">' for u in g["imgs"])
+    lis = "".join(f"<li>{b}</li>" for b in g["bullets"])
+    note = f'<p class="g-note">{g["note"]}</p>' if g["note"] else ""
+    return (f'<!-- GUIDE:START (generated by tools/build_pages.py) -->\n'
+            f'      <a class="card guide" href="{g["href"]}">\n'
+            f'        <div class="pages" role="img" aria-label="{g["alt"]}">{imgs}</div>\n'
+            f'        <div><span class="g-eyebrow">{g["eyebrow"]}</span><h3>{g["title"]}</h3><ul>{lis}</ul>{note}<span class="g-btn">{g["btn"]} →</span></div>\n'
+            f'      </a>\n'
+            f'      <!-- GUIDE:END -->')
+
+STYLE = style + EXTRA_CSS + SWITCH_CSS + GUIDE_CSS + "\n</style>"
 
 # ---------- Hungarian page: in-place updates ----------
 hu = src.replace(src[src.index("<style>"):src.index("</style>") + 8], STYLE)
@@ -199,6 +254,12 @@ if "<!-- OFFER:START" in hu:
     hu = re.sub(r"<!-- OFFER:START.*?<!-- OFFER:END -->", block, hu, flags=re.S)
 else:
     hu = hu.replace('    <section class="sec" aria-labelledby="alapito-title">', "    " + block + '\n\n    <section class="sec" aria-labelledby="alapito-title">', 1)
+if "<!-- GUIDE:START" in hu:
+    hu = re.sub(r"<!-- GUIDE:START.*?<!-- GUIDE:END -->", guide_card("hu"), hu, flags=re.S)
+else:
+    i = hu.index('<section class="sec" id="kutatas"')
+    j = hu.index("</section>", i)
+    hu = hu[:j] + "  " + guide_card("hu") + "\n    " + hu[j:]
 HU.write_text(hu, encoding="utf-8")
 
 # ---------- Estonian and English pages ----------
@@ -222,7 +283,7 @@ P = {
   kit=("/kit/et/", "Tasuta juhend: 6 põhjust, miks huvilised sinu klubisse ei jõua, ja kuidas seda parandada →"),
   h_eyebrow="Kuidas käib", h_id="kuidas", h_h2="Meile maksad alles siis, kui uus liige on liitunud.",
   steps=[("Lühike kõne", "Viisteist minutit. Vaatame koos su klubi ja numbrid üle ning näitame, kus huvilisi kõige rohkem kaotsi läheb. Kohustusi ei teki."),
-         ("Paneme süsteemi püsti", "Päringuleht, proovitrenni pakkumine, automaatsed sõnumid ning reklaamid Instagrami ja Facebooki jaoks. Reklaame näidatakse sinu enda kontolt."),
+         ("Paneme süsteemi püsti", "Päringuleht, proovitrenni pakkumine, meeldetuletused huvilistele ning reklaamid Instagrami ja Facebooki jaoks. Reklaame näidatakse sinu enda kontolt."),
          ("Arve tuleb tulemuse pealt", "Iga uue liikme eest maksad tema esimese kuu tasu. Pole uusi liikmeid, pole ka arvet.")],
   f_eyebrow="Kes me oleme", f_alt="Hain Särg, Gym Lead Labi asutaja",
   f_quote="„Kaheksa aastat olen müünud ja müügimeeskondi juhtinud. Nüüd õpetan sama spordiklubidele.”",
@@ -255,7 +316,7 @@ P = {
  "en": dict(
   path="en", title="More members for your gym | Gym Lead Lab",
   desc="For independent gyms and studios: we set up how you answer and follow up every enquiry, so more of them become members. The first 5 gyms in each country pay nothing upfront, only each new member's first month's fee.",
-  locale="en_GB", nav_cta=None,
+  locale="en_GB", nav_cta=("/kit/en/", "Free 2027 guide", "Guide"),
   mission=("/mission/?lang=en", "Our mission"), offer_id="offer",
   status="Looking for our first 5 gyms and studios", h1='Want more members <span>in your gym?</span>',
   pitch="For gyms, fitness clubs and studios: we help turn enquiries into members. Nothing upfront, you pay only when a new member joins.",
@@ -265,13 +326,10 @@ P = {
   done_b="Thanks, we've got it!", done_s="We'll call you soon to talk about how we can help.",
   fine='Two quick steps: email, then phone. We call you and talk, with no obligation, about whether we can help. <a href="#privacy">Privacy</a>',
   r_id="guide", r_eyebrow="Free guide for 2027", r_h2="What the fastest-growing gyms do differently",
-  r_num="249", r_big="expert videos on gym growth analysed, from 14 companies in the US and Europe, plus 5 published studies. We turned them into one short guide: where gyms lose interested people, and what to fix for 2027.",
-  r_stats=[("6", "places gyms lose people between “maybe” and “member”, each with a fix"), ("7", "countries the gym owners and companies come from: the US, the UK, Ireland, Germany, the Netherlands, Spain and Italy")],
-  r_more=("/kit/hu/research.html", "How we put it together, with every source →"),
-  kit=("/kit/hu/6-reasons-people-skip-your-gym.pdf", "Download the free guide (PDF): 6 reasons people skip your gym, and how to fix them →"),
+  kit=("/kit/en/", ""),
   h_eyebrow="How it works", h_id="how", h_h2="You pay us only when a new member joins",
   steps=[("A 15-minute call", "We look at your gym and your numbers together and show you where you lose the most interested people. No obligation."),
-         ("We build the system", "A lead page and trial offer, automatic follow-ups, and Instagram and Facebook ads. You run the ads in your own account."),
+         ("We build the system", "A lead page and trial offer, reminders so people show up, and Instagram and Facebook ads. You run the ads in your own account."),
          ("You pay only for new members", "For each new member, you pay their first month's fee. No new members, no invoice.")],
   f_eyebrow="Who's behind it", f_alt="Hain Särg, founder of Gym Lead Lab",
   f_quote="“I've spent 8 years selling face to face and leading sales teams. Now I help gyms do the same.”",
@@ -315,10 +373,11 @@ def page(l):
         {"@type": "Service", "name": p["service"], "provider": {"@id": "https://gymleadlab.eu/#org"}, "areaServed": p["area"], "description": p["desc"]},
         {"@type": "FAQPage", "inLanguage": l, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}]}
     nav = f'<a class="navcta" href="{p["nav_cta"][0]}"><span class="long">{p["nav_cta"][1]}</span><span class="short">{p["nav_cta"][2]}</span></a>' if p.get("nav_cta") else ""
-    stats = "\n        ".join(f'<div class="card"><b>{n}</b><span>{t}</span></div>' for n, t in p["r_stats"])
+    stats = "\n        ".join(f'<div class="card"><b>{n}</b><span>{t}</span></div>' for n, t in p.get("r_stats", []))
     steps = "\n        ".join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in p["steps"])
     faq = "\n        ".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
-    big_num, big_rest = p.get("r_num", "14%"), p["r_big"]
+    big_num, big_rest = p.get("r_num", "14%"), p.get("r_big")
+    proof = (f'<div class="card big">\n        <span class="num">{big_num}</span>\n        <p>{big_rest}</p>\n      </div>\n      <div class="stats">\n        {stats}\n      </div>\n      ') if big_rest else ""
     if p.get("r_method"):
         how = f'<details class="how"><summary>{p["how"]}</summary><p class="method">{p["r_method"]}</p></details>\n      '
     elif p.get("r_more"):
@@ -410,14 +469,8 @@ def page(l):
     <section class="sec" id="{p['r_id']}" aria-labelledby="{p['r_id']}-title">
       <p class="eyebrow">{p['r_eyebrow']}</p>
       <h2 id="{p['r_id']}-title">{p['r_h2']}</h2>
-      <div class="card big">
-        <span class="num">{big_num}</span>
-        <p>{big_rest}</p>
-      </div>
-      <div class="stats">
-        {stats}
-      </div>
-      {how}<a class="kitlink" href="{p['kit'][0]}">{p['kit'][1]}</a>
+      {proof}
+      {how}{guide_card(l)}
     </section>
 
     <section class="sec" id="{p['h_id']}" aria-labelledby="{p['h_id']}-title">
@@ -640,9 +693,10 @@ def put_switch(path, cur, hrefs, data_set=False, where=None):
     t = where(t, switcher(cur, hrefs, data_set))
     f.write_text(t, encoding="utf-8")
 
-KIT = {"hu": "/kit/hu/", "et": "/kit/et/", "en": "/en/"}
+KIT = {"hu": "/kit/hu/", "et": "/kit/et/", "en": "/kit/en/"}
 put_switch("kit/hu/index.html", "hu", KIT, where=lambda t, sw: t.replace('<span class="hdr-r">', '<span class="hdr-r">' + sw, 1))
 put_switch("kit/et/index.html", "et", KIT, where=lambda t, sw: t.replace('<span class="hdr-r">', '<span class="hdr-r">' + sw, 1))
+put_switch("kit/en/index.html", "en", KIT, where=lambda t, sw: t.replace('<span class="hdr-r">', '<span class="hdr-r">' + sw, 1))
 def mission_where(t, sw):
     t = re.sub(r'<nav class="lang" aria-label="[^"]*">.*?</nav>', '<nav class="lang-wrap" aria-label="Nyelv / Keel / Language"></nav>', t, flags=re.S)
     return t.replace('<nav class="lang-wrap" aria-label="Nyelv / Keel / Language"></nav>', '<nav class="lang-wrap" aria-label="Nyelv / Keel / Language">' + sw + '</nav>', 1)
