@@ -366,6 +366,35 @@ body:has(#privacy:target) .more { display: none; }
 @media (max-width: 560px) { .gnudge { right: 12px; bottom: 12px; } }
 @media (prefers-reduced-motion: reduce) { .gnudge { transition: none; } }
 
+/* floating book-a-call button (tools/build_pages.py) */
+.bk { position: fixed; right: 18px; bottom: 18px; z-index: 72; display: grid; justify-items: end; gap: 12px; }
+.bk-fab { display: inline-flex; align-items: center; gap: 10px; padding: 6px 20px 6px 6px; border-radius: 999px; background: var(--signal); color: #0B1220; font-weight: 600; font-size: 1rem; box-shadow: 0 10px 30px rgba(198,244,50,.25), 0 6px 18px rgba(0,0,0,.4); }
+.bk-fab img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #1E293B; }
+.bk-card { position: relative; width: min(360px, calc(100vw - 24px)); padding: 22px; border-radius: 22px; background: #121A2B; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.55); color: var(--paper); text-align: left; transform-origin: bottom right; animation: bk-in .18s ease-out; }
+@keyframes bk-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.bk-x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: none; color: var(--slate); font-size: 22px; line-height: 1; }
+.bk-x:hover { color: var(--paper); filter: none; }
+.bk-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.bk-top img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #1E293B; }
+.bk-top b { display: block; font-size: 1.1rem; font-weight: 600; }
+.bk-top small { color: var(--slate); font-size: .9rem; }
+.bk-card h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; }
+.bk-card > p { margin: 0 0 14px; color: var(--slate); font-size: .95rem; line-height: 1.45; }
+.bk-check { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; padding: 12px 14px; margin-bottom: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); font-size: .92rem; line-height: 1.4; color: var(--slate); }
+.bk-check svg { margin-top: 2px; color: var(--signal); }
+.bk-check b { color: var(--paper); font-weight: 600; }
+.bk-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.bk-days a { display: grid; justify-items: center; padding: 8px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--paper); text-decoration: none; font-size: .8rem; }
+.bk-days a b { font-size: 1.05rem; font-weight: 600; }
+.bk-days a:hover { border-color: rgba(198,244,50,.6); }
+.bk-go { display: block; text-align: center; padding: 13px; border-radius: 14px; background: var(--signal); color: #0B1220; font-weight: 600; text-decoration: none; }
+.bk-go:hover { filter: brightness(1.05); }
+.bk-fine { margin: 10px 0 0; text-align: center; color: var(--slate); font-size: .8rem; }
+.gnudge { bottom: 84px; }
+@media (max-width: 560px) { .bk { right: 12px; bottom: 12px; } .gnudge { bottom: 76px; } .bk-fab { font-size: .95rem; } }
+body:has(#privacy:target) .bk { display: none; }
+@media (prefers-reduced-motion: reduce) { .bk-card { animation: none; } }
+
 </style>
 
 <div class="bg" aria-hidden="true">
@@ -599,6 +628,38 @@ document.querySelectorAll('[data-to-form]').forEach((a) => a.addEventListener('c
     io.observe(target);
   }
   nudge.querySelector('.gn-x').addEventListener('click', hideNudge);
+})();
+</script>
+<div class="bk" id="bk">
+  <div class="bk-card" id="bk-card" role="dialog" aria-labelledby="bk-h" hidden>
+    <button type="button" class="bk-x" id="bk-x" aria-label="Close">×</button>
+    <div class="bk-top"><img src="/kit/en/assets/hain-sarg-avatar.png" alt="" width="56" height="56"><div><b>Hain Särg</b><small>Founder, Gym Lead Lab</small></div></div>
+    <h3 id="bk-h">Book a 15-minute call</h3>
+    <p>We look at your gym together, and I'll tell you honestly whether we can help.</p>
+    <div class="bk-check"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Nothing upfront.</b> You pay only when a new member joins.</span></div>
+    <div class="bk-days" id="bk-days" role="group" aria-label="Pick a day"></div>
+    <a class="bk-go" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2iPp1fPHte90Xb-Nz9QLS_embHkGckCNi7suOZLlF20Fsg_YhO8lh2vAaoGCkLjhE0U7kTKeIC?hl=en" target="_blank" rel="noopener">Pick a time →</a>
+    <p class="bk-fine">No obligation</p>
+  </div>
+  <button type="button" class="bk-fab" id="bk-fab" aria-expanded="false" aria-controls="bk-card"><img src="/kit/en/assets/hain-sarg-avatar.png" alt="" width="40" height="40"><span>Book a call</span></button>
+</div>
+<script>
+(function () {
+  var card = document.getElementById('bk-card'), fab = document.getElementById('bk-fab');
+  function set(open) { card.hidden = !open; fab.setAttribute('aria-expanded', open); }
+  fab.addEventListener('click', function () { set(card.hidden); });
+  document.getElementById('bk-x').addEventListener('click', function () { set(false); fab.focus(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !card.hidden) set(false); });
+  /* the next five working days, as shortcuts into the booking page */
+  var box = document.getElementById('bk-days'), d = new Date(), n = 0, html = '';
+  var wd = new Intl.DateTimeFormat('en', { weekday: 'short' });
+  while (n < 5) {
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
+    html += '<a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ2iPp1fPHte90Xb-Nz9QLS_embHkGckCNi7suOZLlF20Fsg_YhO8lh2vAaoGCkLjhE0U7kTKeIC?hl=en" target="_blank" rel="noopener"><span>' + wd.format(d).replace('.', '') + '</span><b>' + d.getDate() + '</b></a>';
+    n++;
+  }
+  box.innerHTML = html;
 })();
 </script>
 <!-- GMODAL:END -->

@@ -323,6 +323,97 @@ GMODAL_CSS = """
 """
 
 
+# ---------- floating "book a call" button on the homepages ----------
+# Opens a small card (founder, what the call is, the no-upfront line, the next
+# five weekdays); "pick a time" and the day chips open the Google booking page
+# in a new tab, so nothing from Google loads until the visitor clicks.
+CAL_PAGE = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2iPp1fPHte90Xb-Nz9QLS_embHkGckCNi7suOZLlF20Fsg_YhO8lh2vAaoGCkLjhE0U7kTKeIC"
+
+BOOK = {
+    "hu": dict(fab="Hívás foglalása", role="A Gym Lead Lab alapítója", h="Foglalj egy 15 perces hívást",
+               p="Együtt átnézzük az edzőtermedet, és őszintén megmondom, tudunk-e segíteni.",
+               check="<b>Előre semmit nem fizetsz.</b> Csak az új tagokért fizetsz.",
+               go="Válassz időpontot", fine="Nem jár kötelezettséggel", close="Bezárás", days="Válassz napot"),
+    "et": dict(fab="Broneeri kõne", role="Gym Lead Labi asutaja", h="Broneeri 15-minutiline kõne",
+               p="Vaatame koos su klubi üle ja ütlen ausalt, kas saame aidata.",
+               check="<b>Ette ei maksa midagi.</b> Arve tuleb alles uute liikmete pealt.",
+               go="Vali aeg", fine="Kohustusi see ei tekita", close="Sulge", days="Vali päev"),
+    "en": dict(fab="Book a call", role="Founder, Gym Lead Lab", h="Book a 15-minute call",
+               p="We look at your gym together, and I'll tell you honestly whether we can help.",
+               check="<b>Nothing upfront.</b> You pay only when a new member joins.",
+               go="Pick a time", fine="No obligation", close="Close", days="Pick a day"),
+}
+
+BOOK_CSS = """
+/* floating book-a-call button (tools/build_pages.py) */
+.bk { position: fixed; right: 18px; bottom: 18px; z-index: 72; display: grid; justify-items: end; gap: 12px; }
+.bk-fab { display: inline-flex; align-items: center; gap: 10px; padding: 6px 20px 6px 6px; border-radius: 999px; background: var(--signal); color: #0B1220; font-weight: 600; font-size: 1rem; box-shadow: 0 10px 30px rgba(198,244,50,.25), 0 6px 18px rgba(0,0,0,.4); }
+.bk-fab img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #1E293B; }
+.bk-card { position: relative; width: min(360px, calc(100vw - 24px)); padding: 22px; border-radius: 22px; background: #121A2B; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.55); color: var(--paper); text-align: left; transform-origin: bottom right; animation: bk-in .18s ease-out; }
+@keyframes bk-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+.bk-x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: none; color: var(--slate); font-size: 22px; line-height: 1; }
+.bk-x:hover { color: var(--paper); filter: none; }
+.bk-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.bk-top img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #1E293B; }
+.bk-top b { display: block; font-size: 1.1rem; font-weight: 600; }
+.bk-top small { color: var(--slate); font-size: .9rem; }
+.bk-card h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; }
+.bk-card > p { margin: 0 0 14px; color: var(--slate); font-size: .95rem; line-height: 1.45; }
+.bk-check { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; padding: 12px 14px; margin-bottom: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); font-size: .92rem; line-height: 1.4; color: var(--slate); }
+.bk-check svg { margin-top: 2px; color: var(--signal); }
+.bk-check b { color: var(--paper); font-weight: 600; }
+.bk-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.bk-days a { display: grid; justify-items: center; padding: 8px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--paper); text-decoration: none; font-size: .8rem; }
+.bk-days a b { font-size: 1.05rem; font-weight: 600; }
+.bk-days a:hover { border-color: rgba(198,244,50,.6); }
+.bk-go { display: block; text-align: center; padding: 13px; border-radius: 14px; background: var(--signal); color: #0B1220; font-weight: 600; text-decoration: none; }
+.bk-go:hover { filter: brightness(1.05); }
+.bk-fine { margin: 10px 0 0; text-align: center; color: var(--slate); font-size: .8rem; }
+.gnudge { bottom: 84px; }
+@media (max-width: 560px) { .bk { right: 12px; bottom: 12px; } .gnudge { bottom: 76px; } .bk-fab { font-size: .95rem; } }
+body:has(#privacy:target) .bk { display: none; }
+@media (prefers-reduced-motion: reduce) { .bk-card { animation: none; } }
+"""
+
+
+def book_widget(l):
+    b = BOOK[l]
+    cal = f"{CAL_PAGE}?hl={l}"
+    av = f"/kit/{l}/assets/hain-sarg-avatar.png"
+    return f"""<div class="bk" id="bk">
+  <div class="bk-card" id="bk-card" role="dialog" aria-labelledby="bk-h" hidden>
+    <button type="button" class="bk-x" id="bk-x" aria-label="{b['close']}">×</button>
+    <div class="bk-top"><img src="{av}" alt="" width="56" height="56"><div><b>Hain Särg</b><small>{b['role']}</small></div></div>
+    <h3 id="bk-h">{b['h']}</h3>
+    <p>{b['p']}</p>
+    <div class="bk-check"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{b['check']}</span></div>
+    <div class="bk-days" id="bk-days" role="group" aria-label="{b['days']}"></div>
+    <a class="bk-go" href="{cal}" target="_blank" rel="noopener">{b['go']} →</a>
+    <p class="bk-fine">{b['fine']}</p>
+  </div>
+  <button type="button" class="bk-fab" id="bk-fab" aria-expanded="false" aria-controls="bk-card"><img src="{av}" alt="" width="40" height="40"><span>{b['fab']}</span></button>
+</div>
+<script>
+(function () {{
+  var card = document.getElementById('bk-card'), fab = document.getElementById('bk-fab');
+  function set(open) {{ card.hidden = !open; fab.setAttribute('aria-expanded', open); }}
+  fab.addEventListener('click', function () {{ set(card.hidden); }});
+  document.getElementById('bk-x').addEventListener('click', function () {{ set(false); fab.focus(); }});
+  document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape' && !card.hidden) set(false); }});
+  /* the next five working days, as shortcuts into the booking page */
+  var box = document.getElementById('bk-days'), d = new Date(), n = 0, html = '';
+  var wd = new Intl.DateTimeFormat('{l}', {{ weekday: 'short' }});
+  while (n < 5) {{
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 0 || d.getDay() === 6) continue;
+    html += '<a href="{cal}" target="_blank" rel="noopener"><span>' + wd.format(d).replace('.', '') + '</span><b>' + d.getDate() + '</b></a>';
+    n++;
+  }}
+  box.innerHTML = html;
+}})();
+</script>"""
+
+
 def guide_modal(l):
     g, m = GUIDE[l], GMODAL[l]
     return f"""<!-- GMODAL:START (generated by tools/build_pages.py) -->
@@ -361,6 +452,7 @@ def guide_modal(l):
   nudge.querySelector('.gn-x').addEventListener('click', hideNudge);
 }})();
 </script>
+{book_widget(l)}
 <!-- GMODAL:END -->"""
 
 
@@ -399,7 +491,7 @@ if (document.documentElement.classList.contains('embed')) {
     (ROOT / path).write_text(t, encoding="utf-8")
 
 
-STYLE = style + EXTRA_CSS + SWITCH_CSS + GUIDE_CSS + GMODAL_CSS + "\n</style>"
+STYLE = style + EXTRA_CSS + SWITCH_CSS + GUIDE_CSS + GMODAL_CSS + BOOK_CSS + "\n</style>"
 
 # ---------- Hungarian page: in-place updates ----------
 hu = src.replace(src[src.index("<style>"):src.index("</style>") + 8], STYLE)
