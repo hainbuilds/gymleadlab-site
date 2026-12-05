@@ -313,6 +313,12 @@ body:has(#privacy:target) .more { display: none; }
 .zero + span { display: block; color: var(--slate); font-size: .9rem; margin-bottom: 12px; }
 .card p.note { margin: 10px 0 0; color: var(--text); font-size: .96rem; }
 .card p.note + p.note { margin-top: 6px; color: var(--slate); }
+.price small { display: block; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); margin-bottom: 6px; }
+.price + .price { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,.18); }
+.price .zero { margin: 0; }
+.fee { display: block; font-family: var(--f-logo); font-weight: 800; font-size: 2rem; line-height: 1.05; letter-spacing: -.03em; color: var(--paper); }
+.ask-big { margin: 0 0 6px; font-size: 1.55rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--paper); }
+.ask-sub { margin: 0; color: var(--slate); font-size: .96rem; }
 .tiers { display: grid; gap: 10px; }
 .tiers > div + div { border-top: 1px solid rgba(148,163,184,.2); padding-top: 10px; }
 .tiers b { color: var(--paper); font-weight: 600; }
@@ -484,13 +490,13 @@ body:has(#privacy:target) .more { display: none; }
     <section class="sec" id="ajanlat" aria-labelledby="ajanlat-title">
       <p class="eyebrow">Alapító edzőtermi pilot · 5 hely Magyarországon</p>
       <h2 id="ajanlat-title">Az első 5 magyarországi edzőterem: 0 € előre, nekünk csak az új tagokért fizetsz</h2>
-      <p class="lead">5 magyarországi edzőtermet keresünk, akikkel együtt indítjuk el a rendszert. A hirdetéseket, a hívásokat és a foglalásokat mi intézzük, a hirdetési keretet is mi fizetjük. Ha nincs új tag, nekünk nem fizetsz semmit.</p>
+      <p class="lead">A hirdetéseket, a hirdetési keretet, a hívásokat és a foglalásokat mi intézzük. Ha nincs új tag, nem fizetsz semmit.</p>
       <div class="offer-grid">
-        <div class="card"><h3>Amit mi csinálunk</h3><ul class="ticks"><li>Érdeklődő oldal és próbaajánlat</li><li>Instagram- és Facebook-hirdetések, a hirdetési keretet mi fizetjük</li><li>Minden érdeklődőt felhívunk, és időpontot foglalunk neki nálad</li><li>Emlékeztetők, hogy az érdeklődők el is jöjjenek</li></ul></div>
-        <div class="card pay"><h3>Amit fizetsz</h3><b class="zero">0 €</b><span>beállítás és havidíj, a hirdetéseket is mi fizetjük</span><p class="note">Minden új tagért két havi tagdíjat. Nincs új tag, nincs számla.</p><p class="note">Nincs hosszú távú szerződés, bármikor kiszállhatsz.</p></div>
-        <div class="card"><h3>A te részed</h3><ul class="ticks"><li>Fogadod a hozzád foglalt érdeklődőket. Minden mást mi intézünk.</li></ul></div>
+        <div class="card"><h3>Amit mi csinálunk</h3><ul class="ticks"><li>Érdeklődő oldal és próbaajánlat</li><li>Hirdetések a mi költségünkön</li><li>Hívások és időpontfoglalás</li><li>Emlékeztetők az edzés előtt</li></ul></div>
+        <div class="card pay"><h3>Amit fizetsz</h3><div class="price"><small>Előre</small><b class="zero">0 €</b></div><div class="price"><small>Minden új tagért</small><b class="fee">2 havi tagdíj</b></div></div>
+        <div class="card ask"><h3>A te részed</h3><p class="ask-big">Fogadd az érdeklődőket.</p><p class="ask-sub">Minden mást mi intézünk.</p></div>
       </div>
-      <div class="offer-foot"><p class="method">Új tag: aki a mi hirdetéseinken keresztül érkezik, és 60 napon belül fizetős bérletet vesz. <a href="/feltetelek/">Minden feltétel →</a></p><a class="cta" href="#top" data-to-form>Kérek egy helyet az 5-ből</a></div>
+      <div class="offer-foot"><p class="method">Nincs hosszú távú szerződés. Nincs új tag, nincs számla. <a href="/feltetelek/">Minden feltétel →</a></p><a class="cta" href="#top" data-to-form>Kérek egy helyet az 5-ből</a></div>
     </section>
     <!-- OFFER:END -->
 
@@ -573,6 +579,8 @@ body:has(#privacy:target) .more { display: none; }
       </a>
     </section>
     <!-- GUIDE:END -->
+
+
 
 
 

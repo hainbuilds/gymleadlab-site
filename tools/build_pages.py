@@ -39,6 +39,12 @@ EXTRA_CSS = """
 .zero + span { display: block; color: var(--slate); font-size: .9rem; margin-bottom: 12px; }
 .card p.note { margin: 10px 0 0; color: var(--text); font-size: .96rem; }
 .card p.note + p.note { margin-top: 6px; color: var(--slate); }
+.price small { display: block; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); margin-bottom: 6px; }
+.price + .price { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,.18); }
+.price .zero { margin: 0; }
+.fee { display: block; font-family: var(--f-logo); font-weight: 800; font-size: 2rem; line-height: 1.05; letter-spacing: -.03em; color: var(--paper); }
+.ask-big { margin: 0 0 6px; font-size: 1.55rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--paper); }
+.ask-sub { margin: 0; color: var(--slate); font-size: .96rem; }
 .tiers { display: grid; gap: 10px; }
 .tiers > div + div { border-top: 1px solid rgba(148,163,184,.2); padding-top: 10px; }
 .tiers b { color: var(--paper); font-weight: 600; }
@@ -53,9 +59,15 @@ OFFER = {
  "hu": dict(
   eyebrow="Alapító edzőtermi pilot · 5 hely Magyarországon",
   h2="Az első 5 magyarországi edzőterem: 0 € előre, nekünk csak az új tagokért fizetsz",
-  lead='5 magyarországi edzőtermet keresünk, akikkel együtt indítjuk el a rendszert. A hirdetéseket, a hívásokat és a foglalásokat mi intézzük, a hirdetési keretet is mi fizetjük. Ha nincs új tag, nekünk nem fizetsz semmit.',
+  lead='A hirdetéseket, a hirdetési keretet, a hívásokat és a foglalásokat mi intézzük. Ha nincs új tag, nem fizetsz semmit.',
   build_h='Amit mi csinálunk',
   build=['Érdeklődő oldal és próbaajánlat', 'Instagram- és Facebook-hirdetések, a hirdetési keretet mi fizetjük', 'Minden érdeklődőt felhívunk, és időpontot foglalunk neki nálad', 'Emlékeztetők, hogy az érdeklődők el is jöjjenek'],
+  build_short=['Érdeklődő oldal és próbaajánlat', 'Hirdetések a mi költségünkön', 'Hívások és időpontfoglalás', 'Emlékeztetők az edzés előtt'],
+  zero_label='Előre',
+  fee_label='Minden új tagért',
+  fee='2 havi tagdíj',
+  ask_big='Fogadd az érdeklődőket.',
+  ask_sub='Minden mást mi intézünk.',
   pay_h='Amit fizetsz',
   zero='0 €',
   zero_sub='beállítás és havidíj, a hirdetéseket is mi fizetjük',
@@ -65,15 +77,21 @@ OFFER = {
   terms_ask=['Fogadod a hozzád foglalt érdeklődőket', 'A rendszerben jelölöd, ki csatlakozott', 'Engedély, hogy az eredményeket esettanulmányként bemutassuk'],
   after_h='90 nap után',
   after_p='Ha a pilot beválik, a 90. nap végén ajánlatot adunk a folytatásra. Te döntöd el, hogy folytatod-e.',
-  fine='Új tag: aki a mi hirdetéseinken keresztül érkezik, és 60 napon belül fizetős bérletet vesz. <a href="/feltetelek/">Minden feltétel →</a>',
+  fine='Nincs hosszú távú szerződés. Nincs új tag, nincs számla. <a href="/feltetelek/">Minden feltétel →</a>',
   catch=('Hol a csapda?', 'Az eladásban a bizalom kiépítése a legnehezebb. Hiszek abban, hogy ha segítek elérni a céljaidat, utána is szívesen dolgozol majd velem. Ha a projekt 90 nap alatt beválik, felajánlom, hogy fizetős ügyfélként folytassuk. Ha az ár megfelel, és megtérül a vállalkozásodnak, abból mi is profitálunk.', 'alapító'),
   cta="Kérek egy helyet az 5-ből"),
  "et": dict(
   eyebrow="Viis esimest klubi Eestis",
   h2="Ette ei maksa midagi. Arve tuleb alles uute liikmete pealt.",
-  lead='Otsime Eestist viit klubi, kellega koos alustada. Reklaamid, kõned ja broneeringud teeme meie ning reklaamiraha maksame ka ise. Kui uusi liikmeid ei tule, ei maksa sa meile sentigi.',
+  lead='Reklaamid, reklaamiraha, kõned ja broneeringud on meie teha. Kui uusi liikmeid ei tule, ei maksa sa midagi.',
   build_h='Mis me ära teeme',
   build=['Päringuleht ja proovitrenni pakkumine', 'Reklaamid Instagramis ja Facebookis, reklaamiraha maksame meie', 'Helistame igale huvilisele ja broneerime talle aja sinu klubisse', 'Meeldetuletused, et huvilised ka kohale jõuaksid'],
+  build_short=['Päringuleht ja proovitrenn', 'Reklaamid meie kulul', 'Kõned ja broneeringud', 'Meeldetuletused enne trenni'],
+  zero_label='Ette',
+  fee_label='Iga uue liikme eest',
+  fee='2 kuu liikmetasu',
+  ask_big='Võta huvilised vastu.',
+  ask_sub='Kõik muu teeme meie.',
   pay_h='Mis see maksab',
   zero='0 €',
   zero_sub='liitumis- ega kuutasu, reklaamiraha maksame meie',
@@ -83,15 +101,21 @@ OFFER = {
   terms_ask=['Võtad broneeritud huvilised klubis vastu', 'Märgid süsteemis, kes liitus', 'Tulemusi võime teistele klubidele näidata'],
   after_h='90 päeva pärast',
   after_p='Kui pilootprojekt õnnestub, teen 90 päeva lõpus pakkumise, kuidas edasi minna. Sina otsustad, kas jätkad.',
-  fine='Uus liige on see, kes tuli meie vormi või reklaami kaudu ja ostis 60 päeva jooksul tasulise kuukaardi või paketi. <a href="/et/tingimused/">Kõik tingimused →</a>',
+  fine='Pikka lepingut pole. Pole uusi liikmeid, pole ka arvet. <a href="/et/tingimused/">Kõik tingimused →</a>',
   catch=('Milles konks on?', 'Usalduse loomine on müügis kõige keerulisem osa. Usun, et kui aitan sul su eesmärgid saavutada, jätkad minuga koostööd ka hiljem. Kui projekt 90 päeva lõpuks õnnestub, pakun sulle võimalust minu teenuse eest edasi maksta. Kui hind sobib ja tasub sinu ettevõttele ära, teenib sellest ka meie ettevõte.', 'asutaja'),
   cta="Võtan ühe koha"),
  "en": dict(
   eyebrow="Founding Gym Pilot · 5 spots per country",
   h2="The first 5 gyms in each country: €0 upfront, you pay us only for new members",
-  lead="We're starting in Estonia and Hungary, with 5 gyms in each. Elsewhere in Europe? Apply anyway, and we'll tell you honestly whether we can help. We run the ads, pay the ad budget, call every lead and book their visit. If no new members join, you pay us nothing.",
+  lead='We run the ads, pay for them, call every lead and book their visit. If no new members join, you pay nothing.',
   build_h='What we do for you',
   build=['A lead page and trial offer', 'Instagram and Facebook ads, with the ad budget paid by us', 'We call every lead and book their visit to your gym', 'Reminders so interested people actually show up'],
+  build_short=['A lead page and trial offer', 'Ads, paid by us', 'Calls and bookings', 'Reminders before their visit'],
+  zero_label='Upfront',
+  fee_label='Per new member',
+  fee="2 months' fee",
+  ask_big='Welcome the people we book in.',
+  ask_sub='We do everything else.',
   pay_h='What you pay',
   zero='€0',
   zero_sub='setup and monthly fee, and we pay the ads',
@@ -101,7 +125,7 @@ OFFER = {
   terms_ask=['Welcome the people we book in', 'Mark in the system who joined', 'Permission to share the results as a case study'],
   after_h='After 90 days',
   after_p="If the pilot works, at the end of the 90 days we'll offer you a price to continue. You decide whether to continue.",
-  fine='A new member is someone who came through our form or ads and bought a paid membership within 60 days. <a href="/en/terms/">Full terms →</a>',
+  fine='No long-term contract. No new members, no invoice. <a href="/en/terms/">Full terms →</a>',
   catch=("What's the catch?", "Building trust is the hardest part of sales. I believe that if I help you reach your goals, you'll want to keep working with me afterwards. If the project works within the 90 days, I'll offer you the chance to continue as a paying client. If the price is right and it pays off for your business, our business benefits too.", 'founder'),
   cta="Claim a spot"),
 }
@@ -109,16 +133,15 @@ OFFER = {
 def offer_section(l, sid):
     o = OFFER[l]
     li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
-    pay = "".join(f'<p class="note">{html.escape(x)}</p>' for x in o["pay"])
     return f"""<!-- OFFER:START (generated by tools/build_pages.py) -->
     <section class="sec" id="{sid}" aria-labelledby="{sid}-title">
       <p class="eyebrow">{o['eyebrow']}</p>
       <h2 id="{sid}-title">{o['h2']}</h2>
       <p class="lead">{o['lead']}</p>
       <div class="offer-grid">
-        <div class="card"><h3>{o['build_h']}</h3><ul class="ticks">{li(o['build'])}</ul></div>
-        <div class="card pay"><h3>{o['pay_h']}</h3><b class="zero">{o['zero']}</b><span>{o['zero_sub']}</span>{pay}</div>
-        <div class="card"><h3>{o['ask_h']}</h3><ul class="ticks">{li(o['ask'])}</ul></div>
+        <div class="card"><h3>{o['build_h']}</h3><ul class="ticks">{li(o['build_short'])}</ul></div>
+        <div class="card pay"><h3>{o['pay_h']}</h3><div class="price"><small>{o['zero_label']}</small><b class="zero">{o['zero']}</b></div><div class="price"><small>{o['fee_label']}</small><b class="fee">{html.escape(o['fee'])}</b></div></div>
+        <div class="card ask"><h3>{o['ask_h']}</h3><p class="ask-big">{o['ask_big']}</p><p class="ask-sub">{o['ask_sub']}</p></div>
       </div>
       <div class="offer-foot"><p class="method">{o['fine']}</p><a class="cta" href="#top" data-to-form>{o['cta']}</a></div>
     </section>

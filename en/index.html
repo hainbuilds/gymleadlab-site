@@ -288,6 +288,12 @@ body:has(#privacy:target) .more { display: none; }
 .zero + span { display: block; color: var(--slate); font-size: .9rem; margin-bottom: 12px; }
 .card p.note { margin: 10px 0 0; color: var(--text); font-size: .96rem; }
 .card p.note + p.note { margin-top: 6px; color: var(--slate); }
+.price small { display: block; font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--slate); margin-bottom: 6px; }
+.price + .price { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,.18); }
+.price .zero { margin: 0; }
+.fee { display: block; font-family: var(--f-logo); font-weight: 800; font-size: 2rem; line-height: 1.05; letter-spacing: -.03em; color: var(--paper); }
+.ask-big { margin: 0 0 6px; font-size: 1.55rem; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; color: var(--paper); }
+.ask-sub { margin: 0; color: var(--slate); font-size: .96rem; }
 .tiers { display: grid; gap: 10px; }
 .tiers > div + div { border-top: 1px solid rgba(148,163,184,.2); padding-top: 10px; }
 .tiers b { color: var(--paper); font-weight: 600; }
@@ -446,13 +452,13 @@ body:has(#privacy:target) .more { display: none; }
     <section class="sec" id="offer" aria-labelledby="offer-title">
       <p class="eyebrow">Founding Gym Pilot · 5 spots per country</p>
       <h2 id="offer-title">The first 5 gyms in each country: €0 upfront, you pay us only for new members</h2>
-      <p class="lead">We're starting in Estonia and Hungary, with 5 gyms in each. Elsewhere in Europe? Apply anyway, and we'll tell you honestly whether we can help. We run the ads, pay the ad budget, call every lead and book their visit. If no new members join, you pay us nothing.</p>
+      <p class="lead">We run the ads, pay for them, call every lead and book their visit. If no new members join, you pay nothing.</p>
       <div class="offer-grid">
-        <div class="card"><h3>What we do for you</h3><ul class="ticks"><li>A lead page and trial offer</li><li>Instagram and Facebook ads, with the ad budget paid by us</li><li>We call every lead and book their visit to your gym</li><li>Reminders so interested people actually show up</li></ul></div>
-        <div class="card pay"><h3>What you pay</h3><b class="zero">€0</b><span>setup and monthly fee, and we pay the ads</span><p class="note">For each new member, two months of their membership fee. No new members, no invoice.</p><p class="note">No long-term contract. You can stop any time.</p></div>
-        <div class="card"><h3>Your part</h3><ul class="ticks"><li>Welcome the people we book in. We do everything else.</li></ul></div>
+        <div class="card"><h3>What we do for you</h3><ul class="ticks"><li>A lead page and trial offer</li><li>Ads, paid by us</li><li>Calls and bookings</li><li>Reminders before their visit</li></ul></div>
+        <div class="card pay"><h3>What you pay</h3><div class="price"><small>Upfront</small><b class="zero">€0</b></div><div class="price"><small>Per new member</small><b class="fee">2 months&#x27; fee</b></div></div>
+        <div class="card ask"><h3>Your part</h3><p class="ask-big">Welcome the people we book in.</p><p class="ask-sub">We do everything else.</p></div>
       </div>
-      <div class="offer-foot"><p class="method">A new member is someone who came through our form or ads and bought a paid membership within 60 days. <a href="/en/terms/">Full terms →</a></p><a class="cta" href="#top" data-to-form>Claim a spot</a></div>
+      <div class="offer-foot"><p class="method">No long-term contract. No new members, no invoice. <a href="/en/terms/">Full terms →</a></p><a class="cta" href="#top" data-to-form>Claim a spot</a></div>
     </section>
     <!-- OFFER:END -->
 
