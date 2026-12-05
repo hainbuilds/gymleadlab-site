@@ -130,22 +130,116 @@ OFFER = {
   cta="Claim a spot"),
 }
 
+# ---------- homepage offer block: "we do 5 things, you do 1" ----------
+# Visual layout chosen 2026-12-05 (mockup B). The badge stresses that the
+# pilot price is only for the first 5 gyms. OFFER above still feeds the terms
+# pages and the small print / button here.
+ICONS = {
+    "page": '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>',
+    "ads": '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
+    "money": '<circle cx="12" cy="12" r="8"/><path d="M15 9.2a3.5 3.5 0 1 0 0 5.6M8 11h5M8 13.2h5"/>',
+    "phone": '<path d="M6 4h3l1.5 4-2 1.3a10 10 0 0 0 4.2 4.2l1.3-2L18 13v3a2 2 0 0 1-2 2A12 12 0 0 1 4 6a2 2 0 0 1 2-2z"/>',
+    "cal": '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',
+    "door": '<path d="M5 21V4h9v17M14 6h5v15M3 21h18"/><circle cx="11.5" cy="12.5" r=".9" fill="currentColor"/>',
+}
+
+
+def icon(name):
+    return f'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
+
+
+OFFERB = {
+    "hu": dict(badge="Csak az első 5 magyarországi edzőteremnek",
+               h2="Szinte mindent mi csinálunk. <em>Te fogadod az új embereket.</em>",
+               we_h="Mi csináljuk", we_n="5 dolog",
+               tiles=[("page", "Érdeklődő oldal", "és próbaajánlat"), ("ads", "Hirdetések", "Instagram és Facebook"),
+                      ("money", "Hirdetési keret", "mi fizetjük"), ("phone", "Hívások", "minden érdeklődőnek"),
+                      ("cal", "Foglalások", "és emlékeztetők")],
+               you_h="Te csinálod", you_n="1 dolog", you_big="Fogadod a hozzád foglalt érdeklődőket.",
+               strip_h="Ár az első 5 edzőteremnek",
+               strip=[("0 €", "előre és havidíj", 1), ("2 havi tagdíj", "minden új tagért", 0), ("0 €", "ha nincs új tag", 1)],
+               cta="Kérek egy helyet az 5-ből"),
+    "et": dict(badge="Ainult viiele esimesele klubile Eestis",
+               h2="Meie teeme peaaegu kõik. <em>Sina võtad uued inimesed vastu.</em>",
+               we_h="Meie teeme", we_n="5 asja",
+               tiles=[("page", "Päringuleht", "ja proovitrenni pakkumine"), ("ads", "Reklaamid", "Instagram ja Facebook"),
+                      ("money", "Reklaamiraha", "maksame meie"), ("phone", "Kõned", "igale huvilisele"),
+                      ("cal", "Broneeringud", "ja meeldetuletused")],
+               you_h="Sina teed", you_n="1 asi", you_big="Võtad broneeritud huvilised klubis vastu.",
+               strip_h="Hind viiele esimesele klubile",
+               strip=[("0 €", "ette ja kuutasu", 1), ("2 kuu tasu", "iga uue liikme eest", 0), ("0 €", "kui uusi liikmeid ei tule", 1)],
+               cta="Võtan ühe viiest kohast"),
+    "en": dict(badge="Only for the first 5 gyms in each country",
+               h2="We do almost everything. <em>You welcome the new people.</em>",
+               we_h="We do", we_n="5 things",
+               tiles=[("page", "Lead page", "and trial offer"), ("ads", "Ads", "Instagram and Facebook"),
+                      ("money", "Ad budget", "paid by us"), ("phone", "Calls", "to every lead"),
+                      ("cal", "Bookings", "and reminders")],
+               you_h="You do", you_n="1 thing", you_big="Welcome the people we book in.",
+               strip_h="Price for the first 5 gyms",
+               strip=[("€0", "upfront and monthly", 1), ("2 months' fee", "per new member", 0), ("€0", "if no new members join", 1)],
+               cta="Claim one of the 5 spots"),
+}
+
+OFFERB_CSS = """
+/* offer block: we do 5, you do 1 (tools/build_pages.py) */
+.ob-badge { justify-self: start; display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 10px; border-radius: 999px; background: rgba(198,244,50,.12); border: 1px solid rgba(198,244,50,.6); color: var(--signal); font-size: 1.02rem; margin: 0; font-weight: 600; }
+.ob-badge i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--signal); color: #0B1220; font-style: normal; font-family: var(--f-logo); font-weight: 800; font-size: .85rem; }
+.sec h2 em { font-style: normal; color: var(--signal); }
+.ob-split { display: grid; grid-template-columns: 1.65fr 1fr; gap: 12px; }
+.ob-split .card { padding: 26px; }
+.ob-side { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.ob-side h3 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.ob-n { font-family: var(--f-logo); font-weight: 800; font-size: .9rem; color: #8FB3FF; white-space: nowrap; }
+.ob-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ob-tile { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px; border-radius: 14px; background: rgba(62,123,250,.07); border: 1px solid rgba(62,123,250,.22); }
+.ob-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.ob-ico { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(62,123,250,.16); color: #8FB3FF; }
+.ob-tile b { display: block; font-size: .98rem; font-weight: 600; line-height: 1.3; }
+.ob-tile small { color: var(--slate); font-size: .84rem; }
+.ob-you { display: grid; grid-template-rows: auto 1fr auto; gap: 18px; border-color: rgba(198,244,50,.5); background: linear-gradient(180deg, rgba(198,244,50,.07), rgba(18,26,43,.72)); }
+.ob-you .ob-n { color: var(--signal); }
+.ob-you .ob-ico { width: 54px; height: 54px; border-radius: 16px; background: rgba(198,244,50,.14); color: var(--signal); align-self: center; }
+.ob-you .ob-ico svg { width: 28px; height: 28px; }
+.ob-you p { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.85rem); font-weight: 600; line-height: 1.15; letter-spacing: -.025em; color: var(--paper); }
+.ob-price { border: 1px solid rgba(148,163,184,.2); border-radius: 20px; overflow: hidden; }
+.ob-price-h { margin: 0; padding: 10px 22px; font-size: .74rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); background: rgba(198,244,50,.07); border-bottom: 1px solid rgba(148,163,184,.2); }
+.ob-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ob-strip > div { padding: 18px 22px; display: grid; gap: 4px; }
+.ob-strip > div + div { border-left: 1px solid rgba(148,163,184,.2); }
+.ob-strip b { font-family: var(--f-logo); font-weight: 800; font-size: 1.85rem; line-height: 1; letter-spacing: -.03em; color: var(--paper); }
+.ob-strip b.g { color: var(--signal); }
+.ob-strip small { color: var(--slate); font-size: .9rem; }
+@media (max-width: 820px) {
+  .ob-split { grid-template-columns: 1fr; }
+  .ob-tiles { grid-template-columns: 1fr; }
+  .ob-tile:last-child:nth-child(odd) { grid-column: auto; }
+  .ob-you { grid-template-rows: auto; grid-template-columns: 54px 1fr; align-items: center; }
+  .ob-you .ob-side { grid-column: 1 / -1; margin-bottom: 0; }
+  .ob-strip { grid-template-columns: 1fr; }
+  .ob-strip > div + div { border-left: 0; border-top: 1px solid rgba(148,163,184,.2); }
+}
+"""
+
+
 def offer_section(l, sid):
-    o = OFFER[l]
-    li = lambda xs: "".join(f"<li>{html.escape(x)}</li>" for x in xs)
+    o, b = OFFER[l], OFFERB[l]
+    tiles = "".join(f'<div class="ob-tile"><span class="ob-ico">{icon(i)}</span><div><b>{h}</b><small>{s}</small></div></div>' for i, h, s in b["tiles"])
+    cls = {1: ' class="g"', 0: ""}
+    strip = "".join(f'<div><b{cls[g]}>{html.escape(v)}</b><small>{d}</small></div>' for v, d, g in b["strip"])
     return f"""<!-- OFFER:START (generated by tools/build_pages.py) -->
     <section class="sec" id="{sid}" aria-labelledby="{sid}-title">
-      <p class="eyebrow">{o['eyebrow']}</p>
-      <h2 id="{sid}-title">{o['h2']}</h2>
-      <p class="lead">{o['lead']}</p>
-      <div class="offer-grid">
-        <div class="card"><h3>{o['build_h']}</h3><ul class="ticks">{li(o['build_short'])}</ul></div>
-        <div class="card pay"><h3>{o['pay_h']}</h3><div class="price"><small>{o['zero_label']}</small><b class="zero">{o['zero']}</b></div><div class="price"><small>{o['fee_label']}</small><b class="fee">{html.escape(o['fee'])}</b></div></div>
-        <div class="card ask"><h3>{o['ask_h']}</h3><p class="ask-big">{o['ask_big']}</p><p class="ask-sub">{o['ask_sub']}</p></div>
+      <p class="ob-badge"><i>5</i>{b['badge']}</p>
+      <h2 id="{sid}-title">{b['h2']}</h2>
+      <div class="ob-split">
+        <div class="card"><div class="ob-side"><h3>{b['we_h']}</h3><span class="ob-n">{b['we_n']}</span></div><div class="ob-tiles">{tiles}</div></div>
+        <div class="card ob-you"><div class="ob-side"><h3>{b['you_h']}</h3><span class="ob-n">{b['you_n']}</span></div><span class="ob-ico">{icon("door")}</span><p>{b['you_big']}</p></div>
       </div>
-      <div class="offer-foot"><p class="method">{o['fine']}</p><a class="cta" href="#top" data-to-form>{o['cta']}</a></div>
+      <div class="ob-price"><p class="ob-price-h">{b['strip_h']}</p><div class="ob-strip">{strip}</div></div>
+      <div class="offer-foot"><p class="method">{o['fine']}</p><a class="cta" href="#top" data-to-form>{b['cta']}</a></div>
     </section>
     <!-- OFFER:END -->"""
+
 
 def flag(l, uid=""):
     if l == "hu":
@@ -517,7 +611,7 @@ if (document.documentElement.classList.contains('embed')) {
     (ROOT / path).write_text(t, encoding="utf-8")
 
 
-STYLE = style + EXTRA_CSS + SWITCH_CSS + GUIDE_CSS + GMODAL_CSS + BFORM_CSS + "\n</style>"
+STYLE = style + EXTRA_CSS + SWITCH_CSS + GUIDE_CSS + GMODAL_CSS + BFORM_CSS + OFFERB_CSS + "\n</style>"
 
 # ---------- Hungarian page: in-place updates ----------
 hu = src.replace(src[src.index("<style>"):src.index("</style>") + 8], STYLE)
