@@ -111,7 +111,9 @@ rep('''    <div><b class="k">213</b><h3>Budapest websites tested</h3><p>We speed
 rep("<h2>The first 5 gyms in each country: <em>€0 upfront</em>, you pay us only for new members</h2>",
     "<h2>Starting in Estonia and Hungary: <em>€0 upfront</em>, you pay us only for new members</h2>")
 rep("<p class=\"sub\">We run the ads, pay the ad budget, call every lead and book their visit.",
-    "<p class=\"sub\">We're starting with 5 gyms in Estonia and 5 in Hungary. Elsewhere in Europe? Get in touch anyway. We run the ads, pay the ad budget, call every lead and book their visit.")
+    "<p class=\"sub\">We're piloting with 5 gyms in Estonia and 5 in Hungary. Other countries: <a href=\"/en/\">join the waitlist</a>, and we'll email you when we open there. We run the ads, pay the ad budget, call every lead and book their visit.")
+rep('<div class="eyebrow">Founding Gym Pilot · 5 spots per country</div>', '<div class="eyebrow">Founding Gym Pilot · Estonia and Hungary</div>')
+rep('<a class="btn" href="#get">Claim a spot →</a>', '<a class="btn" href="/en/">Join the waitlist →</a>')
 
 # FAQ
 rep("<details><summary>Is the kit really free?</summary><p>Yes. You get both reports straight away,",

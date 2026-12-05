@@ -35,12 +35,13 @@ L = {
     ),
     "en": dict(
         lang_name="English",
-        call_h="Want one of the next 5 spots?",
-        call_p="We run and pay for the ads and call every lead. You only pay for new members: two months' fee each. We're starting in Estonia and Hungary. Elsewhere in Europe? We'll tell you honestly whether we can help.",
+        call_h="Want Gym Lead Lab in your country?",
+        call_p="We run and pay for the ads, call every lead, and you only pay for new members. We're piloting in Estonia and Hungary first. Leave your number and we'll tell you when we open in your country.",
         phone_label="Your phone number",
-        call_btn="Call me",
-        call_fine="We'll use your number only for this call.",
-        call_done="Thanks! We'll call you soon.",
+        call_btn="Add me to the waitlist",
+        call_fine="We'll use your number only for this.",
+        call_done="Thanks! You're on the waitlist.",
+        tag="waitlist",
         sending="Sending…",
     ),
 }
@@ -160,10 +161,10 @@ callBtn.addEventListener('click', () => {{
   document.getElementById('err2').textContent = '';
   const fd = new FormData(form);
   fd.set('phone', v);
-  fd.set('source', form.source.value + ' · call request');
+  fd.set('source', form.source.value + ' · {s.get("tag", "call request")}');
   fd.set('consent_phone', 'yes');
   fd.set('consent_time', new Date().toISOString());
-  fd.set('consent_text', 'Asked for a call about the pilot: entered a phone number and clicked "' + callBtn.textContent + '"');
+  fd.set('consent_text', 'Asked to be contacted about the pilot: entered a phone number and clicked "' + callBtn.textContent + '"');
   const label = callBtn.textContent;
   callBtn.disabled = true; callBtn.textContent = {json.dumps(s['sending'], ensure_ascii=False)};
   fetch(CONFIG.endpoint, {{ method: 'POST', body: fd, headers: {{ Accept: 'application/json' }} }})
