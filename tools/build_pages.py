@@ -382,7 +382,7 @@ GUIDE_SEC = {
 
 def place_guide(html, l):
     """Remove any guide block and put it right after the final call-to-action section."""
-    html = re.sub(r"[ \t]*<!-- GUIDE:START.*?<!-- GUIDE:END -->\n?", "", html, flags=re.S)
+    html = re.sub(r"\s*<!-- GUIDE:START.*?<!-- GUIDE:END -->", "", html, flags=re.S)
     i = html.index('<section class="sec last"')
     j = html.index("</section>", i) + len("</section>")
     return html[:j] + "\n\n    " + guide_card(l) + html[j:]
@@ -949,7 +949,7 @@ TERMS = {
   desc="Az alapító edzőtermi pilot teljes feltételei: mit építünk, mit fizetsz, ki számít új tagnak, és mi történik 90 nap után.",
   h1="Alapító edzőtermi pilot: feltételek", nav="Főoldal", back="← Vissza az ajánlathoz", foot="© 2026 Gym Lead Lab · OÜ Eulers, Észtország",
   who=("Kinek szól?", "Független edzőtermeknek, stúdióknak és személyi edzőknek. Magyarországon 5 hely van. Nem neked szól, ha franchise vagy, és a marketinget a központ intézi, vagy ha a termed már most is tele van. Láncoknak külön ajánlatot adunk."),
-  pay=("Mit fizetsz?", "90 napig nincs beállítási és havidíj, a hirdetési keretet pedig mi fizetjük. Minden új tagért két havi tagdíjat fizetsz. Nincs új tag, nincs számla."),
+  pay=("Mit fizetsz?", "90 napig nincs beállítási és havidíj, a hirdetési keretet pedig mi fizetjük. Minden új tagért két havi tagdíjat fizetsz. Havonta egyszer számlázunk: minden hónap végén az abban a hónapban csatlakozott új tagokért. Nincs új tag, nincs számla."),
   member=("Ki számít új tagnak?", "Aki a mi hirdetéseinken keresztül érkezett, és 60 napon belül fizetős bérletet vagy csomagot vásárolt. Az ingyenes vagy kedvezményes próba sosem számít. Az új tagokat te jelölöd a rendszerben."),
   fee=("Mit jelent a két havi díj?", ["Havi bérlet: annak a bérletnek két havi ára, amellyel a tag csatlakozik.",
        "Alkalmas bérlet vagy csomag (jóga, pilates, csoportos órák): az első teljes árú csomag árának kétszerese, legfeljebb a havi korlátlan bérleted kéthavi ára.",
@@ -960,7 +960,7 @@ TERMS = {
   desc="Kõik tingimused: mis me ära teeme, mis see maksab, kes on uus liige ja mis saab pärast 90 päeva.",
   h1="Viis esimest klubi: tingimused", nav="Avaleht", back="← Tagasi pakkumise juurde", foot="© 2026 Gym Lead Lab · OÜ Eulers",
   who=("Kellele?", "Iseseisvatele spordiklubidele, stuudiotele ja personaaltreeneritele. Eestis on viis kohta. Ei sobi frantsiisidele, kelle turundust tehakse keskselt, ega klubidele, mis on juba täis. Kettidele teeme eraldi pakkumise."),
-  pay=("Mis see maksab?", "Esimesed 90 päeva pole liitumis- ega kuutasu ning reklaamiraha maksame meie. Iga uue liikme eest maksad meile kahe kuu liikmetasu. Pole uusi liikmeid, pole ka arvet."),
+  pay=("Mis see maksab?", "Esimesed 90 päeva pole liitumis- ega kuutasu ning reklaamiraha maksame meie. Iga uue liikme eest maksad meile kahe kuu liikmetasu. Arve tuleb kord kuus: kuu lõpus nende uute liikmete eest, kes sel kuul liitusid. Pole uusi liikmeid, pole ka arvet."),
   member=("Kes on uus liige?", "Inimene, kes tuli meie reklaamide kaudu ja ostis 60 päeva jooksul tasulise kuukaardi või paketi. Tasuta või soodushinnaga proovitrenn ei loe kunagi. Liitunud märgid süsteemis ise."),
   fee=("Mis on kahe kuu tasu?", ["Kuukaart: selle kuukaardi kahe kuu hind, millega liige liitub.",
        "Kordade kaart või pakett (jooga, pilates, rühmatrennid): esimese täishinnaga paketi hind kahekordselt, kuid mitte rohkem kui sinu piiramatu kuukaardi kahe kuu hind.",
@@ -971,7 +971,7 @@ TERMS = {
   desc="The full terms of the Founding Gym Pilot: what we build, what you pay, who counts as a new member and what happens after 90 days.",
   h1="Founding Gym Pilot: terms", nav="Home", back="← Back to the offer", foot="© 2026 Gym Lead Lab · OÜ Eulers, Estonia",
   who=("Who it's for", "Independent gyms, studios and personal trainers. There are 5 spots in Estonia and 5 in Hungary. It's not a fit for franchises whose marketing is run centrally, or for gyms that are already full. Chains get a separate proposal."),
-  pay=("What you pay", "No setup or monthly fee for 90 days, and we pay the ad budget. For each new member, you pay us two months of their membership fee. No new members, no invoice."),
+  pay=("What you pay", "No setup or monthly fee for 90 days, and we pay the ad budget. For each new member, you pay us two months of their membership fee. We invoice once a month: at the end of each month, for the new members who joined that month. No new members, no invoice."),
   member=("Who counts as a new member", "Someone who came through our ads and bought a paid membership or package within 60 days. Free or discounted trials never count. You mark who joined in the system."),
   fee=("What two months' fee means", ["Monthly membership: two months of the plan they join on.",
        "Class packs or drop-ins (yoga, Pilates, group classes): twice the first full-price pack they buy after the intro offer, capped at two months of your unlimited price.",
