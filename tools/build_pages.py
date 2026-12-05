@@ -649,12 +649,10 @@ def page(l):
          "logo": "https://gymleadlab.eu/icon.png", "legalName": "OÜ Eulers", "founder": {"@id": "https://gymleadlab.eu/#founder"},
          "address": {"@type": "PostalAddress", "streetAddress": "Mäe tn 2a", "addressLocality": "Elva", "addressCountry": "EE"}},
         {"@type": "WebPage", "@id": url, "url": url, "name": p["title"], "inLanguage": l, "isPartOf": {"@id": "https://gymleadlab.eu/#website"}},
-        {"@type": "Service", "name": p["service"], "provider": {"@id": "https://gymleadlab.eu/#org"}, "areaServed": p["area"], "description": p["desc"]},
-        {"@type": "FAQPage", "inLanguage": l, "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in p["faq"]]}]}
+        {"@type": "Service", "name": p["service"], "provider": {"@id": "https://gymleadlab.eu/#org"}, "areaServed": p["area"], "description": p["desc"]}]}
     nav = f'<a class="navcta" href="{p["nav_cta"][0]}"><span class="long">{p["nav_cta"][1]}</span><span class="short">{p["nav_cta"][2]}</span></a>' if p.get("nav_cta") else ""
     stats = "\n        ".join(f'<div class="card"><b>{n}</b><span>{t}</span></div>' for n, t in p.get("r_stats", []))
     steps = "\n        ".join(f'<li class="card"><h3>{a}</h3><p>{b}</p></li>' for a, b in p["steps"])
-    faq = "\n        ".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in p["faq"])
     big_num, big_rest = p.get("r_num", "14%"), p.get("r_big")
     proof = (f'<div class="card big">\n        <span class="num">{big_num}</span>\n        <p>{big_rest}</p>\n      </div>\n      <div class="stats">\n        {stats}\n      </div>\n      ') if big_rest else ""
     if p.get("r_method"):
@@ -768,14 +766,6 @@ def page(l):
     {offer_section(l, p['offer_id'])}
 
     {founder_section(l)}
-
-    <section class="sec" id="{p['q_id']}" aria-labelledby="{p['q_id']}-title">
-      <p class="eyebrow">{p['q_eyebrow']}</p>
-      <h2 id="{p['q_id']}-title">{p['q_h2']}</h2>
-      <div class="faq">
-        {faq}
-      </div>
-    </section>
 
     <section class="sec last" aria-labelledby="last-title">
       <h2 id="last-title">{p['last_h2']}</h2>
