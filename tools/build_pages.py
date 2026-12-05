@@ -65,7 +65,7 @@ OFFER = {
   terms_ask=['Fogadod a hozzád foglalt érdeklődőket', 'A rendszerben jelölöd, ki csatlakozott', 'Engedély, hogy az eredményeket esettanulmányként bemutassuk'],
   after_h='90 nap után',
   after_p='Ha a pilot beválik, a 90. nap végén ajánlatot adunk a folytatásra. Te döntöd el, hogy folytatod-e.',
-  fine='Új tag: aki a mi űrlapunkon vagy közös hirdetésünkön keresztül érkezik, és 60 napon belül fizetős bérletet vesz. <a href="/feltetelek/">Minden feltétel →</a>',
+  fine='Új tag: aki a mi hirdetéseinken keresztül érkezik, és 60 napon belül fizetős bérletet vesz. <a href="/feltetelek/">Minden feltétel →</a>',
   catch=('Hol a csapda?', 'Az eladásban a bizalom kiépítése a legnehezebb. Hiszek abban, hogy ha segítek elérni a céljaidat, utána is szívesen dolgozol majd velem. Ha a projekt 90 nap alatt beválik, felajánlom, hogy fizetős ügyfélként folytassuk. Ha az ár megfelel, és megtérül a vállalkozásodnak, abból mi is profitálunk.', 'alapító'),
   cta="Kérek egy helyet az 5-ből"),
  "et": dict(
@@ -329,89 +329,93 @@ GMODAL_CSS = """
 # in a new tab, so nothing from Google loads until the visitor clicks.
 CAL_PAGE = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2iPp1fPHte90Xb-Nz9QLS_embHkGckCNi7suOZLlF20Fsg_YhO8lh2vAaoGCkLjhE0U7kTKeIC"
 
-BOOK = {
-    "hu": dict(fab="Hívás foglalása", role="A Gym Lead Lab alapítója", h="Foglalj egy 15 perces hívást",
-               p="Együtt átnézzük az edzőtermedet, és őszintén megmondom, tudunk-e segíteni.",
-               check="<b>Előre semmit nem fizetsz.</b> Csak az új tagokért fizetsz.",
-               go="Válassz időpontot", fine="Nem jár kötelezettséggel", close="Bezárás", days="Válassz napot"),
-    "et": dict(fab="Broneeri kõne", role="Gym Lead Labi asutaja", h="Broneeri 15-minutiline kõne",
-               p="Vaatame koos su klubi üle ja ütlen ausalt, kas saame aidata.",
-               check="<b>Ette ei maksa midagi.</b> Arve tuleb alles uute liikmete pealt.",
-               go="Vali aeg", fine="Kohustusi see ei tekita", close="Sulge", days="Vali päev"),
-    "en": dict(fab="Book a call", role="Founder, Gym Lead Lab", h="Book a 15-minute call",
-               p="We look at your gym together, and I'll tell you honestly whether we can help.",
-               check="<b>Nothing upfront.</b> You pay only when a new member joins.",
-               go="Pick a time", fine="No obligation", close="Close", days="Pick a day"),
+
+# ---------- second application form in the final call-to-action ----------
+# Same fields as the hero form (email, phone, optional gym name, consent), all
+# on one screen, so people who read the whole page can apply where they are.
+# A small link under it opens the Google booking page for people who prefer
+# to pick a time themselves.
+BFORM = {
+    "hu": dict(source="gymleadlab.eu/ homepage bottom form", email="Az e-mail-címed", phone="A telefonszámod",
+               club="Edzőterem vagy stúdió neve (nem kötelező)", btn="Jelentkezem", sending="Küldés…",
+               bad_email="Ez az e-mail-cím nem tűnik helyesnek.",
+               bad_phone="Adj meg egy telefonszámot, lehetőleg országkóddal (pl. +36 30 123 4567).",
+               need_consent="Pipáld ki a négyzetet, hogy felhívhassunk.",
+               done_b="Köszönjük, megkaptuk!", done_s="Hamarosan hívunk.",
+               err="Valami hiba történt. Próbáld újra, vagy írj a hain.sarg@gmail.com címre.",
+               book="Inkább te választanál időpontot? Foglalj 15 perces hívást →"),
+    "et": dict(source="gymleadlab.eu/et/ homepage bottom form", email="E-posti aadress", phone="Telefoninumber",
+               club="Klubi või stuudio nimi (kui soovid)", btn="Soovin pakkumist", sending="Saadan…",
+               bad_email="Selline e-posti aadress ei tundu õige.",
+               bad_phone="Lisa number koos suunakoodiga, näiteks +372 5123 4567.",
+               need_consent="Märgi linnuke, et võime sulle helistada.",
+               done_b="Aitäh, jõudis kohale!", done_s="Helistame lähiajal.",
+               err="Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.",
+               book="Tahad ise aja valida? Broneeri 15-minutiline kõne →"),
+    "en": dict(source="gymleadlab.eu/en/ homepage bottom form", email="Your email address", phone="Your phone number",
+               club="Gym or studio name (optional)", btn="Apply", sending="Sending…",
+               bad_email="Please check your email address.",
+               bad_phone="Please enter a phone number we can reach you on, ideally with the country code.",
+               need_consent="Please tick the box so we can call you.",
+               done_b="Thanks, got it!", done_s="We'll call you soon.",
+               err="Something went wrong. Please try again, or email hain.sarg@gmail.com.",
+               book="Rather pick a time yourself? Book a 15-minute call →"),
 }
 
-BOOK_CSS = """
-/* floating book-a-call button (tools/build_pages.py) */
-.bk { position: fixed; right: 18px; bottom: 18px; z-index: 72; display: grid; justify-items: end; gap: 12px; }
-.bk-fab { display: inline-flex; align-items: center; gap: 10px; padding: 6px 20px 6px 6px; border-radius: 999px; background: var(--signal); color: #0B1220; font-weight: 600; font-size: 1rem; box-shadow: 0 10px 30px rgba(198,244,50,.25), 0 6px 18px rgba(0,0,0,.4); }
-.bk-fab img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #1E293B; }
-.bk-card { position: relative; width: min(360px, calc(100vw - 24px)); padding: 22px; border-radius: 22px; background: #121A2B; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 60px rgba(0,0,0,.55); color: var(--paper); text-align: left; transform-origin: bottom right; animation: bk-in .18s ease-out; }
-@keyframes bk-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
-.bk-x { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; padding: 0; border-radius: 50%; background: none; color: var(--slate); font-size: 22px; line-height: 1; }
-.bk-x:hover { color: var(--paper); filter: none; }
-.bk-top { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
-.bk-top img { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; background: #1E293B; }
-.bk-top b { display: block; font-size: 1.1rem; font-weight: 600; }
-.bk-top small { color: var(--slate); font-size: .9rem; }
-.bk-card h3 { margin: 0 0 6px; font-size: 1.2rem; font-weight: 600; letter-spacing: -.01em; }
-.bk-card > p { margin: 0 0 14px; color: var(--slate); font-size: .95rem; line-height: 1.45; }
-.bk-check { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; padding: 12px 14px; margin-bottom: 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); font-size: .92rem; line-height: 1.4; color: var(--slate); }
-.bk-check svg { margin-top: 2px; color: var(--signal); }
-.bk-check b { color: var(--paper); font-weight: 600; }
-.bk-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
-.bk-days a { display: grid; justify-items: center; padding: 8px 0; border-radius: 12px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.03); color: var(--paper); text-decoration: none; font-size: .8rem; }
-.bk-days a b { font-size: 1.05rem; font-weight: 600; }
-.bk-days a:hover { border-color: rgba(198,244,50,.6); }
-.bk-go { display: block; text-align: center; padding: 13px; border-radius: 14px; background: var(--signal); color: #0B1220; font-weight: 600; text-decoration: none; }
-.bk-go:hover { filter: brightness(1.05); }
-.bk-fine { margin: 10px 0 0; text-align: center; color: var(--slate); font-size: .8rem; }
-.gnudge { bottom: 84px; }
-@media (max-width: 560px) { .bk { right: 12px; bottom: 12px; } .gnudge { bottom: 76px; } .bk-fab { font-size: .95rem; } }
-body:has(#privacy:target) .bk { display: none; }
-@media (prefers-reduced-motion: reduce) { .bk-card { animation: none; } }
+BFORM_CSS = """
+/* second application form in the final call-to-action (tools/build_pages.py) */
+.bform { width: 100%; max-width: 520px; display: grid; gap: 10px; margin-top: 6px; text-align: left; }
+.bform .row { width: 100%; }
+.bform .row input { width: 100%; }
+.bform .bf-btn { width: 100%; padding: 14px 20px; font-size: 1rem; }
+.bform .msg { text-align: center; }
+.bf-book { margin: 4px 0 0; text-align: center; font-size: .88rem; color: var(--slate); }
+.bf-book a { color: var(--text); }
 """
 
 
-def book_widget(l):
-    b = BOOK[l]
-    cal = f"{CAL_PAGE}?hl={l}"
-    av = f"/kit/{l}/assets/hain-sarg-avatar.png"
-    return f"""<div class="bk" id="bk">
-  <div class="bk-card" id="bk-card" role="dialog" aria-labelledby="bk-h" hidden>
-    <button type="button" class="bk-x" id="bk-x" aria-label="{b['close']}">×</button>
-    <div class="bk-top"><img src="{av}" alt="" width="56" height="56"><div><b>Hain Särg</b><small>{b['role']}</small></div></div>
-    <h3 id="bk-h">{b['h']}</h3>
-    <p>{b['p']}</p>
-    <div class="bk-check"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{b['check']}</span></div>
-    <div class="bk-days" id="bk-days" role="group" aria-label="{b['days']}"></div>
-    <a class="bk-go" href="{cal}" target="_blank" rel="noopener">{b['go']} →</a>
-    <p class="bk-fine">{b['fine']}</p>
-  </div>
-  <button type="button" class="bk-fab" id="bk-fab" aria-expanded="false" aria-controls="bk-card"><img src="{av}" alt="" width="40" height="40"><span>{b['fab']}</span></button>
-</div>
-<script>
-(function () {{
-  var card = document.getElementById('bk-card'), fab = document.getElementById('bk-fab');
-  function set(open) {{ card.hidden = !open; fab.setAttribute('aria-expanded', open); }}
-  fab.addEventListener('click', function () {{ set(card.hidden); }});
-  document.getElementById('bk-x').addEventListener('click', function () {{ set(false); fab.focus(); }});
-  document.addEventListener('keydown', function (e) {{ if (e.key === 'Escape' && !card.hidden) set(false); }});
-  /* the next five working days, as shortcuts into the booking page */
-  var box = document.getElementById('bk-days'), d = new Date(), n = 0, html = '';
-  var wd = new Intl.DateTimeFormat('{l}', {{ weekday: 'short' }});
-  while (n < 5) {{
-    d.setDate(d.getDate() + 1);
-    if (d.getDay() === 0 || d.getDay() === 6) continue;
-    html += '<a href="{cal}" target="_blank" rel="noopener"><span>' + wd.format(d).replace('.', '') + '</span><b>' + d.getDate() + '</b></a>';
-    n++;
-  }}
-  box.innerHTML = html;
-}})();
-</script>"""
+def bottom_form(l):
+    b = BFORM[l]
+    T = json.dumps({k: b[k] for k in ("btn", "sending", "bad_email", "bad_phone", "need_consent", "err")}, ensure_ascii=False)
+    return f"""<!-- BFORM:START (generated by tools/build_pages.py) -->
+      <form class="bform" id="bform" novalidate>
+        <div class="row"><label class="sr" for="b_email">{b['email']}</label><input id="b_email" name="email" type="email" placeholder="{b['email']}" autocomplete="email" required></div>
+        <div class="row"><label class="sr" for="b_phone">{b['phone']}</label><input id="b_phone" name="phone" type="tel" placeholder="{b['phone']}" autocomplete="tel" inputmode="tel" required></div>
+        <div class="row"><label class="sr" for="b_club">{b['club']}</label><input id="b_club" name="club" type="text" placeholder="{b['club']}" autocomplete="organization" maxlength="100"></div>
+        <label class="consent" for="b_consent"><input id="b_consent" name="consent" type="checkbox" value="yes" required><span id="b_consent_text"></span></label>
+        <input type="hidden" name="lang" value="{l}">
+        <input type="hidden" name="source" value="{b['source']}">
+        <input type="hidden" name="consent_wording">
+        <input type="hidden" name="consent_time">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <button type="submit" class="bf-btn">{b['btn']}</button>
+        <p class="msg" id="b_msg" role="status" aria-live="polite"></p>
+        <p class="bf-book"><a href="{CAL_PAGE}?hl={l}" target="_blank" rel="noopener">{b['book']}</a></p>
+      </form>
+      <div class="done" id="b_done" hidden><b>{b['done_b']}</b><span>{b['done_s']}</span></div>
+      <script>
+      (function () {{
+        var T = {T};
+        var f = document.getElementById('bform'), msg = document.getElementById('b_msg');
+        var top = document.getElementById('consent-text');
+        document.getElementById('b_consent_text').innerHTML = top ? top.innerHTML : '';
+        f.addEventListener('submit', function (e) {{
+          e.preventDefault();
+          var email = f.email.value.trim(), phone = f.phone.value.trim();
+          if (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{{2,}}$/.test(email)) {{ msg.textContent = T.bad_email; f.email.focus(); return; }}
+          if (phone.replace(/\\D/g, '').length < 7) {{ msg.textContent = T.bad_phone; f.phone.focus(); return; }}
+          if (!f.consent.checked) {{ msg.textContent = T.need_consent; return; }}
+          msg.textContent = '';
+          f.consent_wording.value = document.getElementById('b_consent_text').textContent.trim();
+          f.consent_time.value = new Date().toISOString();
+          var btn = f.querySelector('.bf-btn'); btn.disabled = true; btn.textContent = T.sending;
+          fetch(CONFIG.endpoint, {{ method: 'POST', body: new FormData(f), headers: {{ Accept: 'application/json' }} }})
+            .then(function (r) {{ if (!r.ok) throw new Error(r.status); f.hidden = true; document.getElementById('b_done').hidden = false; }})
+            .catch(function () {{ btn.disabled = false; btn.textContent = T.btn; msg.textContent = T.err; }});
+        }});
+      }})();
+      </script>
+      <!-- BFORM:END -->"""
 
 
 def guide_modal(l):
@@ -452,7 +456,6 @@ def guide_modal(l):
   nudge.querySelector('.gn-x').addEventListener('click', hideNudge);
 }})();
 </script>
-{book_widget(l)}
 <!-- GMODAL:END -->"""
 
 
@@ -491,7 +494,7 @@ if (document.documentElement.classList.contains('embed')) {
     (ROOT / path).write_text(t, encoding="utf-8")
 
 
-STYLE = style + EXTRA_CSS + SWITCH_CSS + GUIDE_CSS + GMODAL_CSS + BOOK_CSS + "\n</style>"
+STYLE = style + EXTRA_CSS + SWITCH_CSS + GUIDE_CSS + GMODAL_CSS + BFORM_CSS + "\n</style>"
 
 # ---------- Hungarian page: in-place updates ----------
 hu = src.replace(src[src.index("<style>"):src.index("</style>") + 8], STYLE)
@@ -504,6 +507,8 @@ if "<!-- OFFER:START" in hu:
     hu = re.sub(r"<!-- OFFER:START.*?<!-- OFFER:END -->", block, hu, flags=re.S)
 else:
     hu = hu.replace('    <section class="sec" aria-labelledby="alapito-title">', "    " + block + '\n\n    <section class="sec" aria-labelledby="alapito-title">', 1)
+hu = re.sub(r'<!-- BFORM:START.*?<!-- BFORM:END -->', lambda m: bottom_form("hu"), hu, flags=re.S)
+hu = hu.replace('<a class="cta" href="#top" id="to-form">Jelentkezem</a>', bottom_form("hu"), 1)
 hu = place_guide(hu, "hu")
 if "<!-- FOUNDER:START" in hu:
     hu = re.sub(r"<!-- FOUNDER:START.*?<!-- FOUNDER:END -->", founder_section("hu"), hu, flags=re.S)
@@ -752,7 +757,7 @@ def page(l):
     <section class="sec last" aria-labelledby="last-title">
       <h2 id="last-title">{p['last_h2']}</h2>
       <p class="lead">{p['last_lead']}</p>
-      <a class="cta" href="#top" data-to-form>{p['last_cta']}</a>
+      {bottom_form(l)}
     </section>
 
     {guide_card(l)}
