@@ -56,8 +56,8 @@ rep('value="2027 Membership Growth Kit landing page"', 'value="2027 guide page (
 rep("<h3>Where should we send your kit?</h3>", "<h3>Where should we send your guide?</h3>")
 rep("Two reports, about 15 minutes of reading in total.", "One short guide, about 10 minutes of reading.")
 rep('placeholder="you@yourgym.hu"', 'placeholder="you@yourgym.com"')
-rep('<p class="help">The first 5 gyms in each country pay nothing upfront: we build the system, and you only pay each new member\'s first month\'s fee. Leave your number and we\'ll call you to talk it through. Optional.</p>',
-    '<p class="help">We\'re starting with 5 gyms in Estonia and 5 in Hungary. They pay nothing upfront, only each new member\'s first month\'s fee. Elsewhere in Europe? Leave your number anyway and we\'ll tell you honestly whether we can help. Optional.</p>')
+rep('<p class="help">The first 5 gyms in each country pay nothing upfront: we run the ads, pay the ad budget and call every lead. You only pay two months\' fee for each new member. Leave your number and we\'ll call you to talk it through. Optional.</p>',
+    '<p class="help">We\'re starting with 5 gyms in Estonia and 5 in Hungary. They pay nothing upfront: we pay the ads and call every lead, and they pay two months\' fee per new member. Elsewhere in Europe? Leave your number anyway and we\'ll tell you honestly whether we can help. Optional.</p>')
 rep('value="+36 " placeholder="+36 30 123 4567"', 'value="" placeholder="With country code, e.g. +44 7700 900123"')
 rep("Skip, just send the kit", "Skip, just send the guide")
 rep('<button type="submit" class="btn" id="submit">Get our 2027 Membership Growth Kit</button>',
@@ -110,8 +110,8 @@ rep('''    <div><b class="k">213</b><h3>Budapest websites tested</h3><p>We speed
 # pilot
 rep("<h2>The first 5 gyms in each country: <em>€0 upfront</em>, you pay us only for new members</h2>",
     "<h2>Starting in Estonia and Hungary: <em>€0 upfront</em>, you pay us only for new members</h2>")
-rep("<p class=\"sub\">We set up the core of the kit for you, with no setup or monthly fee.",
-    "<p class=\"sub\">The first 5 gyms in Estonia and 5 in Hungary get the system with no setup or monthly fee. Elsewhere in Europe? Get in touch anyway.")
+rep("<p class=\"sub\">We run the ads, pay the ad budget, call every lead and book their visit.",
+    "<p class=\"sub\">We're starting with 5 gyms in Estonia and 5 in Hungary. Elsewhere in Europe? Get in touch anyway. We run the ads, pay the ad budget, call every lead and book their visit.")
 
 # FAQ
 rep("<details><summary>Is the kit really free?</summary><p>Yes. You get both reports straight away,",
