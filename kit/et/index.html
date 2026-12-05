@@ -257,6 +257,15 @@ header a.lang:hover { border-color: var(--signal); color: var(--signal); }
 .cookie .no { background: transparent; color: var(--navy); }
 
 .creds b { white-space: nowrap; }
+
+/* one-step guide form + optional call box (tools/kit_form.py) */
+#get .step[data-step="1"] .check { margin-top: 14px; }
+#get .step[data-step="1"] .fine { margin: 6px 0 14px; }
+.callbox { margin-top: 20px; padding: 18px; border-radius: 14px; background: #f4f6fb; border: 1px solid #e2e8f0; }
+.callbox > b { display: block; font-size: 17px; margin-bottom: 6px; }
+.callbox .help { margin: 0 0 12px; }
+.callbox .btn { margin-top: 10px; }
+.callbox .fine { margin: 10px 0 0; }
 </style>
 <style id="gll-lang-css">
 .gll-lang { position: relative; }
@@ -312,14 +321,11 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
   </div>
 
   <div class="card" id="get">
-    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     <form id="kit" novalidate>
       <input type="hidden" name="source" value="Estonian kit: 6 pohjust (gymleadlab.eu/kit/et)">
       <input type="hidden" name="lang" value="et">
       <input type="hidden" name="consent_time" id="consent_time">
       <input type="hidden" name="consent_text" id="consent_text">
-      <input type="hidden" name="role" id="role">
-      <input type="hidden" name="members" id="members">
       <input type="hidden" name="variant" id="variant" value="general">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 
@@ -330,56 +336,10 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
         <input type="text" id="first_name" name="first_name" autocomplete="given-name" placeholder="nt Kadri" maxlength="60" style="margin-bottom:14px">
         <label class="f" for="email">E-post</label>
         <input type="email" id="email" name="email" autocomplete="email" placeholder="nimi@klubi.ee" required>
-        <div class="err" id="err1"></div>
-        <button type="button" class="btn" data-next="2">Edasi →</button>
-      </div>
-
-      <div class="step" data-step="role">
-        <h3>Kes sa oled?</h3>
-        <p class="help">Siis teame, mis sulle kasulik on.</p>
-        <div class="choices">
-          <button type="button" class="choice" data-role="Studio owner" data-owner="1"><b>Stuudio omanik</b><small>personaaltreening, väikegrupid, pilates, jooga, CrossFit, võitlusspordid</small></button>
-          <button type="button" class="choice" data-role="Gym or club owner" data-owner="1"><b>Spordiklubi või jõusaali omanik</b></button>
-          <button type="button" class="choice" data-role="Manager" data-owner="1"><b>Klubi või stuudio juht</b><small>aga mitte omanik</small></button>
-          <button type="button" class="choice" data-role="Personal trainer or coach" data-owner="0"><b>Personaaltreener või treener</b><small>saalis või veebis</small></button>
-          <button type="button" class="choice" data-role="Planning to open" data-owner="0"><b>Plaanin klubi või stuudiot avada</b></button>
-          <button type="button" class="choice" data-role="Other" data-owner="0"><b>Muu</b></button>
-        </div>
-        <button type="button" class="btn ghost" data-back="1">← Tagasi</button>
-      </div>
-
-      <div class="step" data-step="size">
-        <h3>Mitu aktiivset liiget või klienti sul on?</h3>
-        <p class="help">Umbkaudu on ka hea.</p>
-        <div class="choices two">
-          <button type="button" class="choice" data-members="Under 50"><b>Alla 50</b></button>
-          <button type="button" class="choice" data-members="50-200"><b>50–200</b></button>
-          <button type="button" class="choice" data-members="200-1,000"><b>200–1000</b></button>
-          <button type="button" class="choice" data-members="Over 1,000"><b>Üle 1000</b></button>
-        </div>
-        <button type="button" class="btn ghost" data-skip-size="1">Jäta vahele</button>
-        <button type="button" class="btn ghost" data-back="role">← Tagasi</button>
-      </div>
-
-      <div class="step" data-step="2">
-        <h3>Tahad ühte viiest kohast?</h3>
-        <p class="help">Viis esimest klubi ei maksa meile ette midagi. Reklaamid, reklaamiraha ja kõned huvilistele on meie teha, arve tuleb alles uute liikmete pealt: iga uue liikme eest kahe kuu liikmetasu. Jäta number, siis helistame. Kui ei taha, jäta vahele.</p>
-        <label class="f" for="phone">Telefoninumber (kui soovid)</label>
-        <input type="tel" id="phone" name="phone" autocomplete="tel" value="+372 " placeholder="+372 5123 4567">
-        <div class="err" id="err2"></div>
-        <button type="button" class="btn" data-next="3">Edasi →</button>
-        <button type="button" class="btn ghost" data-skip="3">Ei, aitab juhendist</button>
-      </div>
-
-      <div class="step" data-step="3">
-        <h3>Peaaegu valmis</h3>
-        <p class="help">Märgi ära, mis sobib. Ette pole midagi märgitud.</p>
         <label class="check"><input type="checkbox" name="consent_email" value="yes" id="c_email"><span>Saatke mulle vahel nõuandeid klubi kasvatamise kohta. Loobuda saan igal ajal.</span></label>
-        <label class="check" id="c_phone_wrap"><input type="checkbox" name="consent_phone" value="yes" id="c_phone"><span>Gym Lead Labi pakkumise asjus võib mulle helistada või kirjutada.</span></label>
-        <p class="fine" style="margin-top:0">Muuks su andmeid ei kasuta. Loe <a href="#privacy">privaatsustingimusi</a>.</p>
-        <div class="err" id="err3"></div>
+        <p class="fine">Muuks su andmeid ei kasuta. Loe <a href="#privacy">privaatsustingimusi</a>.</p>
+        <div class="err" id="err1"></div>
         <button type="submit" class="btn" id="submit">Saada juhend</button>
-        <button type="button" class="btn ghost" id="back3" data-back="role">← Tagasi</button>
       </div>
 
       <div class="step done" data-step="4">
@@ -390,7 +350,15 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
           <a href="6-pohjust-miks-inimesed-sinu-klubi-vahele-jatavad.html" target="_blank" rel="noopener">Ava brauseris <span>↗</span></a>
         </div>
         <p class="fine">Alusta teisest lehest, see võtab paar minutit. Lehel 16 on kontrollnimekiri: veerand tundi ja näed, kus sinu klubis huvilised kaovad.</p>
-        <div class="founding-mini"><b>Esimesed 5 klubi</b><span>Ette ei maksa midagi. Arve tuleb alles uute liikmete pealt.</span><a href="#pilot">Loe edasi →</a></div>
+        <div class="callbox" id="callbox">
+          <b>Tahad ühte viiest kohast?</b>
+          <p class="help">Reklaamid teeme ja reklaamiraha maksame meie, helistame ka igale huvilisele. Sina maksad ainult uute liikmete eest: kahe kuu liikmetasu. <a href="#pilot">Loe edasi →</a></p>
+          <label class="f" for="phone">Telefoninumber</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" value="+372 " placeholder="+372 5123 4567">
+          <div class="err" id="err2"></div>
+          <button type="button" class="btn" id="callme">Helistage mulle</button>
+          <p class="fine">Numbrit kasutame ainult selle kõne jaoks.</p>
+        </div>
       </div>
     </form>
   </div>
@@ -577,90 +545,50 @@ const VARIANTS = {
 })();
 
 const form = document.getElementById('kit');
-const bars = document.querySelectorAll('.card .steps i');
-let phoneGiven = false;
-let isOwner = false;
-const STAGE = { '1': 1, role: 2, size: 2, '2': 3, '3': 4, '4': 4 };
-
+const PREFIX = '372';
 function show(n) {
   form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.step == n));
-  bars.forEach((b, i) => b.classList.toggle('on', i < STAGE[n]));
-  const input = form.querySelector(`.step[data-step="${n}"] input[type=text]:not([name=_gotcha]), .step[data-step="${n}"] input[type=email], .step[data-step="${n}"] input[type=tel]`);
-  if (n == 2 && !form.phone.value) form.phone.value = '+372 ';
-  if (input) { input.focus(); if (input.type === 'tel') input.setSelectionRange(input.value.length, input.value.length); }
 }
-
 function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
 function validPhone(v) { return v.replace(/\D/g, '').length >= 7; }
-/* väli algab +372-ga: üksinda tähendab see, et numbrit pole */
-function phoneValue() { const v = form.phone.value.trim(); return /^\+?372$/.test(v.replace(/\s/g, '')) ? '' : v; }
-
-form.addEventListener('click', e => {
-  const next = e.target.dataset.next, skip = e.target.dataset.skip;
-  if (next === '2') {
-    const v = form.email.value.trim();
-    if (!validEmail(v)) { document.getElementById('err1').textContent = 'Selline e-posti aadress ei tundu õige.'; return; }
-    document.getElementById('err1').textContent = ''; show('role');
-  }
-  if (next === '3') {
-    const v = phoneValue();
-    if (v && !validPhone(v)) { document.getElementById('err2').textContent = 'Number jääb liiga lühikeseks.'; return; }
-    phoneGiven = !!v; if (!v) form.phone.value = ''; prepStep3(); show(3);
-  }
-  if (skip === '3') { form.phone.value = ''; phoneGiven = false; prepStep3(); show(3); }
-  const back = e.target.closest('[data-back]');
-  if (back) show(back.dataset.back);
-  const role = e.target.closest('[data-role]');
-  if (role) {
-    form.querySelectorAll('[data-role]').forEach(b => b.classList.toggle('sel', b === role));
-    document.getElementById('role').value = role.dataset.role;
-    isOwner = role.dataset.owner === '1';
-    if (isOwner) { show('size'); }
-    else { document.getElementById('members').value = ''; form.phone.value = ''; phoneGiven = false; prepStep3(); show(3); }
-  }
-  const size = e.target.closest('[data-members]');
-  if (size || e.target.closest('[data-skip-size]')) {
-    form.querySelectorAll('[data-members]').forEach(b => b.classList.toggle('sel', b === size));
-    document.getElementById('members').value = size ? size.dataset.members : '';
-    show(2);
-  }
-});
-
-form.addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  const step = form.querySelector('.step.on');
-  const btn = step && step.querySelector('[data-next]');
-  if (btn) { e.preventDefault(); btn.click(); }
-});
-
-function prepStep3() {
-  const b3 = document.getElementById('back3'); if (b3) b3.dataset.back = isOwner ? '2' : 'role';
-  document.getElementById('c_phone_wrap').style.display = phoneGiven ? '' : 'none';
-  if (!phoneGiven) document.getElementById('c_phone').checked = false;
-}
+/* the phone field may start with the country code: on its own that counts as no number */
+function phoneValue() { const v = form.phone.value.trim(); return PREFIX && v.replace(/\D/g, '') === PREFIX ? '' : v; }
 
 form.addEventListener('submit', e => {
   e.preventDefault();
-  const agreed = [];
-  if (form.consent_email.checked) agreed.push('email tips');
-  if (phoneGiven && form.consent_phone.checked) agreed.push('call or text about the offer for their gym');
-  if (!phoneValue()) form.phone.value = '';
+  if (!validEmail(form.email.value.trim())) { document.getElementById('err1').textContent = 'Selline e-posti aadress ei tundu õige.'; form.email.focus(); return; }
+  document.getElementById('err1').textContent = '';
   form.first_name.value = form.first_name.value.trim();
   document.getElementById('consent_time').value = new Date().toISOString();
-  document.getElementById('consent_text').value = (agreed.length ? 'Agreed to: ' + agreed.join(', ') : 'Kit only, no marketing consent') + ' | Shown in Estonian: ' + [...form.querySelectorAll('.check')].filter(l => l.querySelector('input').checked).map(l => l.textContent.trim()).join(' / ');
+  document.getElementById('consent_text').value = (form.consent_email.checked ? 'Agreed to: email tips | Shown in Estonian: ' + form.consent_email.parentNode.textContent.trim() : 'Guide only, no marketing consent');
+  const fd = new FormData(form); fd.delete('phone');
   const btn = document.getElementById('submit');
-  btn.disabled = true; btn.textContent = 'Saadan…';
-  const finish = () => {
-    document.getElementById('done-msg').textContent = (phoneGiven && form.consent_phone.checked)
-      ? 'Juhend on allpool. Helistame lähiajal.'
-      : 'Juhend on allpool.';
-    const fm = document.querySelector('.founding-mini'); if (fm) fm.style.display = isOwner ? '' : 'none';
-    show(4);
-    trackLead();
-  };
-  fetch(CONFIG.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-    .then(r => { if (!r.ok) throw new Error(r.status); finish(); })
-    .catch(() => { btn.disabled = false; btn.textContent = 'Saada juhend'; document.getElementById('err3').textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
+  btn.disabled = true; btn.textContent = "Saadan…";
+  fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    .then(r => { if (!r.ok) throw new Error(r.status); show(4); trackLead(); })
+    .catch(() => { btn.disabled = false; btn.textContent = "Saada juhend"; document.getElementById('err1').textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
+});
+
+/* optional call request from the thank-you screen, sent as its own submission */
+const callBtn = document.getElementById('callme');
+callBtn.addEventListener('click', () => {
+  const v = phoneValue();
+  if (!v || !validPhone(v)) { document.getElementById('err2').textContent = 'Number jääb liiga lühikeseks.'; form.phone.focus(); return; }
+  document.getElementById('err2').textContent = '';
+  const fd = new FormData(form);
+  fd.set('phone', v);
+  fd.set('source', form.source.value + ' · call request');
+  fd.set('consent_phone', 'yes');
+  fd.set('consent_time', new Date().toISOString());
+  fd.set('consent_text', 'Asked for a call about the pilot: entered a phone number and clicked "' + callBtn.textContent + '"');
+  const label = callBtn.textContent;
+  callBtn.disabled = true; callBtn.textContent = "Saadan…";
+  fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    .then(r => { if (!r.ok) throw new Error(r.status); document.getElementById('callbox').innerHTML = "<b>Aitäh! Helistame lähiajal.</b>"; })
+    .catch(() => { callBtn.disabled = false; callBtn.textContent = label; document.getElementById('err2').textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
+});
+form.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'phone') { e.preventDefault(); callBtn.click(); }
 });
 
 /* Broneerimiskalender: laaditakse Google'ist alles siis, kui külastaja seda soovib */

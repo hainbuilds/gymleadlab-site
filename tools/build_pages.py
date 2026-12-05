@@ -414,7 +414,7 @@ P = {
   status="Otsime viit klubi või stuudiot, kellega alustada", h1='Rohkem liikmeid. <span>Tasu ainult tulemuse eest.</span>',
   pitch="Spordiklubidele, jõusaalidele ja treeningstuudiotele: aitame huvilistest liikmeid teha. Ette ei maksa midagi, tasud alles siis, kui uus liige on liitunud.",
   email_label="E-post", email_ph="E-posti aadress", btn1="Soovin pakkumist",
-  phone_label="Telefoninumber", phone_ph="Telefoninumber", btn2="Saada",
+  club_ph="Klubi või stuudio nimi (kui soovid)", phone_label="Telefoninumber", phone_ph="Telefoninumber", btn2="Saada",
   consent='Gym Lead Lab võib minuga ühendust võtta telefoni või e-posti teel. Rohkem infot <a href="#privacy">privaatsustingimustes</a>. Nõusoleku saan alati tagasi võtta.',
   done_b="Aitäh, jõudis kohale!", done_s="Helistame lähiajal.",
   fine='Enne e-post, siis telefon. Helistame ja vaatame koos, kas meist on sulle abi. Mingit kohustust see ei tekita. <a href="#privacy">Privaatsus</a>',
@@ -441,7 +441,7 @@ P = {
   privacy_h="Privaatsustingimused",
   privacy="""<p>Gym Lead Labi taga on OÜ Eulers (registrikood 14942836, Mäe tn 2a, Elva). Kontakt: hain.sarg@gmail.com</p>
       <h3>Mis andmeid kogume?</h3>
-      <p>E-posti aadressi, telefoninumbri ja selle, millega ja millal nõustusid. Muud mitte. Nende abil võtame sinuga ühendust ja räägime, kas saame su klubi aidata. Andmeid töötleme sinu nõusolekul. Kui tahad nõusoleku tagasi võtta, kirjuta hain.sarg@gmail.com. Andmeid ei müü ega anna me kellelegi edasi.</p>
+      <p>E-posti aadressi, telefoninumbri, klubi nime (kui selle annad) ja selle, millega ja millal nõustusid. Muud mitte. Nende abil võtame sinuga ühendust ja räägime, kas saame su klubi aidata. Andmeid töötleme sinu nõusolekul. Kui tahad nõusoleku tagasi võtta, kirjuta hain.sarg@gmail.com. Andmeid ei müü ega anna me kellelegi edasi.</p>
       <h3>Kus andmed asuvad?</h3>
       <p>Andmed salvestab vormiteenus, mille kaudu kontaktid meieni jõuavad. Lehe fondid laaditakse Google Fontsist, seega näeb Google su IP-aadressi. Analüütika- ja reklaamiküpsiseid siin lehel pole.</p>
       <h3>Kui kaua andmeid hoiame ja mis õigused sul on?</h3>
@@ -463,7 +463,7 @@ P = {
   status="Looking for our first 5 gyms and studios", h1='Want more members <span>in your gym?</span>',
   pitch="For gyms, fitness clubs and studios: we help turn enquiries into members. Nothing upfront, you pay only when a new member joins.",
   email_label="Email address", email_ph="Your email address", btn1="Apply",
-  phone_label="Phone number", phone_ph="Your phone number", btn2="Send",
+  club_ph="Gym or studio name (optional)", phone_label="Phone number", phone_ph="Your phone number", btn2="Send",
   consent='I agree that Gym Lead Lab may contact me by phone and email about my application, as described in the <a href="#privacy">privacy notice</a>. I can withdraw my consent at any time.',
   done_b="Thanks, we've got it!", done_s="We'll call you soon to talk about how we can help.",
   fine='Two quick steps: email, then phone. We call you and talk, with no obligation, about whether we can help. <a href="#privacy">Privacy</a>',
@@ -488,7 +488,7 @@ P = {
   privacy_h="Privacy notice",
   privacy="""<p>Gym Lead Lab is run by OÜ Eulers (registry code 14942836, Mäe tn 2a, Elva, Estonia). Contact: hain.sarg@gmail.com</p>
       <h3>What data do we collect?</h3>
-      <p>Only the email address and phone number you give us, and what you agreed to and when. We use them to contact you by phone and email and talk about whether we can help your gym. The legal basis is your consent, which you can withdraw at any time by emailing hain.sarg@gmail.com. We never sell or share your details.</p>
+      <p>Only the email address, phone number and gym name (if you give it) you give us, and what you agreed to and when. We use them to contact you by phone and email and talk about whether we can help your gym. The legal basis is your consent, which you can withdraw at any time by emailing hain.sarg@gmail.com. We never sell or share your details.</p>
       <h3>Who stores it?</h3>
       <p>Your details are stored by the form service we use to receive applications. This page loads fonts from Google Fonts, so your browser sends your IP address to Google. We don't use analytics or advertising cookies.</p>
       <h3>How long do we keep it, and what are your rights?</h3>
@@ -585,6 +585,10 @@ def page(l):
           <button type="submit">{p['btn1']}</button>
         </div>
         <div id="step2" hidden>
+          <div class="row">
+            <label class="sr" for="club">{p['club_ph']}</label>
+            <input id="club" name="club" type="text" placeholder="{p['club_ph']}" autocomplete="organization" maxlength="100">
+          </div>
           <div class="row">
             <label class="sr" for="phone">{p['phone_label']}</label>
             <input id="phone" name="phone" type="tel" placeholder="{p['phone_ph']}" autocomplete="tel" inputmode="tel" required>
@@ -828,6 +832,10 @@ def put_switch(path, cur, hrefs, data_set=False, where=None):
 KIT = {"hu": "/kit/hu/", "et": "/kit/et/", "en": "/kit/en/"}
 put_switch("kit/hu/index.html", "hu", KIT, where=lambda t, sw: t.replace('<span class="hdr-r">', '<span class="hdr-r">' + sw, 1))
 put_switch("kit/et/index.html", "et", KIT, where=lambda t, sw: t.replace('<span class="hdr-r">', '<span class="hdr-r">' + sw, 1))
+from kit_form import simplify as _kit_simplify
+for _p, _l in (("kit/hu/index.html", "hu"), ("kit/et/index.html", "et"), ("kit/en/index.html", "en")):
+    _f = ROOT / _p; _s = _f.read_text(encoding="utf-8"); _o = _kit_simplify(_s, _l)
+    if _o != _s: _f.write_text(_o, encoding="utf-8")
 put_embed("kit/hu/index.html", "/#ajanlat")
 put_embed("kit/et/index.html", "/et/#pakkumine")
 put_embed("kit/en/index.html", "/en/#offer")

@@ -257,6 +257,15 @@ header a.lang:hover { border-color: var(--signal); color: var(--signal); }
 .cookie .no { background: transparent; color: var(--navy); }
 
 .creds b { white-space: nowrap; }
+
+/* one-step guide form + optional call box (tools/kit_form.py) */
+#get .step[data-step="1"] .check { margin-top: 14px; }
+#get .step[data-step="1"] .fine { margin: 6px 0 14px; }
+.callbox { margin-top: 20px; padding: 18px; border-radius: 14px; background: #f4f6fb; border: 1px solid #e2e8f0; }
+.callbox > b { display: block; font-size: 17px; margin-bottom: 6px; }
+.callbox .help { margin: 0 0 12px; }
+.callbox .btn { margin-top: 10px; }
+.callbox .fine { margin: 10px 0 0; }
 </style>
 <!-- EMBED:START -->
 <script>if (/[?&]embed=1/.test(location.search)) document.documentElement.classList.add('embed');</script>
@@ -312,13 +321,10 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
   </div>
 
   <div class="card" id="get">
-    <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
     <form id="kit" novalidate>
       <input type="hidden" name="source" value="2027 guide page (EN, Europe)">
       <input type="hidden" name="consent_time" id="consent_time">
       <input type="hidden" name="consent_text" id="consent_text">
-      <input type="hidden" name="role" id="role">
-      <input type="hidden" name="members" id="members">
       <input type="hidden" name="variant" id="variant" value="general">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
 
@@ -329,56 +335,10 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
         <input type="text" id="first_name" name="first_name" autocomplete="given-name" placeholder="e.g. Anna" maxlength="60" style="margin-bottom:14px">
         <label class="f" for="email">Your email</label>
         <input type="email" id="email" name="email" autocomplete="email" placeholder="you@yourgym.com" required>
-        <div class="err" id="err1"></div>
-        <button type="button" class="btn" data-next="2">Next →</button>
-      </div>
-
-      <div class="step" data-step="role">
-        <h3>Which describes you best?</h3>
-        <p class="help">So we can send you what’s most useful.</p>
-        <div class="choices">
-          <button type="button" class="choice" data-role="Studio owner" data-owner="1"><b>I own a studio</b><small>PT, small group, pilates, yoga, CrossFit, EMS, martial arts</small></button>
-          <button type="button" class="choice" data-role="Gym or club owner" data-owner="1"><b>I own a gym or fitness club</b></button>
-          <button type="button" class="choice" data-role="Manager" data-owner="1"><b>I manage a gym or studio I don’t own</b></button>
-          <button type="button" class="choice" data-role="Personal trainer or coach" data-owner="0"><b>I’m a personal trainer or coach</b><small>In person or online</small></button>
-          <button type="button" class="choice" data-role="Planning to open" data-owner="0"><b>I’m planning to open a gym or studio</b></button>
-          <button type="button" class="choice" data-role="Other" data-owner="0"><b>Something else</b></button>
-        </div>
-        <button type="button" class="btn ghost" data-back="1">← Back</button>
-      </div>
-
-      <div class="step" data-step="size">
-        <h3>About how many active members or clients?</h3>
-        <p class="help">A rough guess is fine.</p>
-        <div class="choices two">
-          <button type="button" class="choice" data-members="Under 50"><b>Under 50</b></button>
-          <button type="button" class="choice" data-members="50-200"><b>50–200</b></button>
-          <button type="button" class="choice" data-members="200-1,000"><b>200–1,000</b></button>
-          <button type="button" class="choice" data-members="Over 1,000"><b>Over 1,000</b></button>
-        </div>
-        <button type="button" class="btn ghost" data-skip-size="1">Skip</button>
-        <button type="button" class="btn ghost" data-back="role">← Back</button>
-      </div>
-
-      <div class="step" data-step="2">
-        <h3>Want one of the next 5 spots?</h3>
-        <p class="help">We're starting with 5 gyms in Estonia and 5 in Hungary. They pay nothing upfront: we pay the ads and call every lead, and they pay two months' fee per new member. Elsewhere in Europe? Leave your number anyway and we'll tell you honestly whether we can help. Optional.</p>
-        <label class="f" for="phone">Your phone number (optional)</label>
-        <input type="tel" id="phone" name="phone" autocomplete="tel" value="" placeholder="With country code, e.g. +44 7700 900123">
-        <div class="err" id="err2"></div>
-        <button type="button" class="btn" data-next="3">Next →</button>
-        <button type="button" class="btn ghost" data-skip="3">Skip, just send the guide</button>
-      </div>
-
-      <div class="step" data-step="3">
-        <h3>Almost done</h3>
-        <p class="help">Tick what you're happy with. Nothing is ticked for you.</p>
         <label class="check"><input type="checkbox" name="consent_email" value="yes" id="c_email"><span>Email me occasional gym growth tips. I can unsubscribe at any time.</span></label>
-        <label class="check" id="c_phone_wrap"><input type="checkbox" name="consent_phone" value="yes" id="c_phone"><span>You can call or text me about Gym Lead Lab's offer for my gym.</span></label>
-        <p class="fine" style="margin-top:0">We'll use your details only for this. Read our <a href="#privacy">privacy notice</a>.</p>
-        <div class="err" id="err3"></div>
+        <p class="fine">We'll use your details only for this. Read our <a href="#privacy">privacy notice</a>.</p>
+        <div class="err" id="err1"></div>
         <button type="submit" class="btn" id="submit">Send me the guide</button>
-        <button type="button" class="btn ghost" id="back3" data-back="role">← Back</button>
       </div>
 
       <div class="step done" data-step="4">
@@ -388,7 +348,15 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
           <a href="6-reasons-people-skip-your-gym.pdf" download>6 reasons people skip your gym <span>PDF ↓</span></a>
         </div>
         <p class="fine">Start with “The short version” on page 2. It takes 2 minutes.</p>
-        <div class="founding-mini"><b>Pilot open in Estonia and Hungary</b><span>€0 upfront. We pay the ads. You pay two months' fee per new member.</span><a href="#founding">How it works →</a></div>
+        <div class="callbox" id="callbox">
+          <b>Want one of the next 5 spots?</b>
+          <p class="help">We run and pay for the ads and call every lead. You only pay for new members: two months' fee each. We're starting in Estonia and Hungary. Elsewhere in Europe? We'll tell you honestly whether we can help. <a href="#founding">How it works →</a></p>
+          <label class="f" for="phone">Your phone number</label>
+          <input type="tel" id="phone" name="phone" autocomplete="tel" value="" placeholder="With country code, e.g. +44 7700 900123">
+          <div class="err" id="err2"></div>
+          <button type="button" class="btn" id="callme">Call me</button>
+          <p class="fine">We'll use your number only for this call.</p>
+        </div>
       </div>
     </form>
   </div>
@@ -580,88 +548,50 @@ const VARIANTS = {
 })();
 
 const form = document.getElementById('kit');
-const bars = document.querySelectorAll('.card .steps i');
-let phoneGiven = false;
-let isOwner = false;
-const STAGE = { '1': 1, role: 2, size: 2, '2': 3, '3': 4, '4': 4 };
-
+const PREFIX = '';
 function show(n) {
   form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.step == n));
-  bars.forEach((b, i) => b.classList.toggle('on', i < STAGE[n]));
-  const input = form.querySelector(`.step[data-step="${n}"] input[type=text]:not([name=_gotcha]), .step[data-step="${n}"] input[type=email], .step[data-step="${n}"] input[type=tel]`);
-  if (input) { input.focus(); if (input.type === 'tel') input.setSelectionRange(input.value.length, input.value.length); }
 }
-
 function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-function validPhone(v) { return v.replace(/\D/g, '').length >= 8; }
-function phoneValue() { return form.phone.value.trim(); }
-
-form.addEventListener('click', e => {
-  const next = e.target.dataset.next, skip = e.target.dataset.skip;
-  if (next === '2') {
-    const v = form.email.value.trim();
-    if (!validEmail(v)) { document.getElementById('err1').textContent = 'Please enter a valid email address.'; return; }
-    document.getElementById('err1').textContent = ''; show('role');
-  }
-  if (next === '3') {
-    const v = phoneValue();
-    if (v && !validPhone(v)) { document.getElementById('err2').textContent = 'That number looks too short.'; return; }
-    phoneGiven = !!v; if (!v) form.phone.value = ''; prepStep3(); show(3);
-  }
-  if (skip === '3') { form.phone.value = ''; phoneGiven = false; prepStep3(); show(3); }
-  const back = e.target.closest('[data-back]');
-  if (back) show(back.dataset.back);
-  const role = e.target.closest('[data-role]');
-  if (role) {
-    form.querySelectorAll('[data-role]').forEach(b => b.classList.toggle('sel', b === role));
-    document.getElementById('role').value = role.dataset.role;
-    isOwner = role.dataset.owner === '1';
-    if (isOwner) { show('size'); }
-    else { document.getElementById('members').value = ''; form.phone.value = ''; phoneGiven = false; prepStep3(); show(3); }
-  }
-  const size = e.target.closest('[data-members]');
-  if (size || e.target.closest('[data-skip-size]')) {
-    form.querySelectorAll('[data-members]').forEach(b => b.classList.toggle('sel', b === size));
-    document.getElementById('members').value = size ? size.dataset.members : '';
-    show(2);
-  }
-});
-
-form.addEventListener('keydown', e => {
-  if (e.key !== 'Enter') return;
-  const step = form.querySelector('.step.on');
-  const btn = step && step.querySelector('[data-next]');
-  if (btn) { e.preventDefault(); btn.click(); }
-});
-
-function prepStep3() {
-  const b3 = document.getElementById('back3'); if (b3) b3.dataset.back = isOwner ? '2' : 'role';
-  document.getElementById('c_phone_wrap').style.display = phoneGiven ? '' : 'none';
-  if (!phoneGiven) document.getElementById('c_phone').checked = false;
-}
+function validPhone(v) { return v.replace(/\D/g, '').length >= 7; }
+/* the phone field may start with the country code: on its own that counts as no number */
+function phoneValue() { const v = form.phone.value.trim(); return PREFIX && v.replace(/\D/g, '') === PREFIX ? '' : v; }
 
 form.addEventListener('submit', e => {
   e.preventDefault();
-  const agreed = [];
-  if (form.consent_email.checked) agreed.push('email tips');
-  if (phoneGiven && form.consent_phone.checked) agreed.push('call or text about the offer for their gym');
-  if (!phoneValue()) form.phone.value = '';
+  if (!validEmail(form.email.value.trim())) { document.getElementById('err1').textContent = 'Please enter a valid email address.'; form.email.focus(); return; }
+  document.getElementById('err1').textContent = '';
   form.first_name.value = form.first_name.value.trim();
   document.getElementById('consent_time').value = new Date().toISOString();
-  document.getElementById('consent_text').value = agreed.length ? 'Agreed to: ' + agreed.join(', ') : 'Kit only, no marketing consent';
+  document.getElementById('consent_text').value = (form.consent_email.checked ? 'Agreed to: email tips | Shown in English: ' + form.consent_email.parentNode.textContent.trim() : 'Guide only, no marketing consent');
+  const fd = new FormData(form); fd.delete('phone');
   const btn = document.getElementById('submit');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  const finish = () => {
-    document.getElementById('done-msg').textContent = (phoneGiven && form.consent_phone.checked)
-      ? "Download your guide below. We'll give you a call soon."
-      : 'Download your guide below.';
-    const fm = document.querySelector('.founding-mini'); if (fm) fm.style.display = isOwner ? '' : 'none';
-    show(4);
-    trackLead();
-  };
-  fetch(CONFIG.endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-    .then(r => { if (!r.ok) throw new Error(r.status); finish(); })
-    .catch(() => { btn.disabled = false; btn.textContent = 'Get our 2027 Membership Growth Kit'; document.getElementById('err3').textContent = 'Something went wrong. Please try again, or email hain.sarg@gmail.com.'; });
+  btn.disabled = true; btn.textContent = "Sending…";
+  fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    .then(r => { if (!r.ok) throw new Error(r.status); show(4); trackLead(); })
+    .catch(() => { btn.disabled = false; btn.textContent = "Send me the guide"; document.getElementById('err1').textContent = 'Something went wrong. Please try again, or email hain.sarg@gmail.com.'; });
+});
+
+/* optional call request from the thank-you screen, sent as its own submission */
+const callBtn = document.getElementById('callme');
+callBtn.addEventListener('click', () => {
+  const v = phoneValue();
+  if (!v || !validPhone(v)) { document.getElementById('err2').textContent = 'That number looks too short.'; form.phone.focus(); return; }
+  document.getElementById('err2').textContent = '';
+  const fd = new FormData(form);
+  fd.set('phone', v);
+  fd.set('source', form.source.value + ' · call request');
+  fd.set('consent_phone', 'yes');
+  fd.set('consent_time', new Date().toISOString());
+  fd.set('consent_text', 'Asked for a call about the pilot: entered a phone number and clicked "' + callBtn.textContent + '"');
+  const label = callBtn.textContent;
+  callBtn.disabled = true; callBtn.textContent = "Sending…";
+  fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    .then(r => { if (!r.ok) throw new Error(r.status); document.getElementById('callbox').innerHTML = "<b>Thanks! We'll call you soon.</b>"; })
+    .catch(() => { callBtn.disabled = false; callBtn.textContent = label; document.getElementById('err2').textContent = 'Something went wrong. Please try again, or email hain.sarg@gmail.com.'; });
+});
+form.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.id === 'phone') { e.preventDefault(); callBtn.click(); }
 });
 
 /* Booking calendar: loads from Google only when the visitor asks for it */
