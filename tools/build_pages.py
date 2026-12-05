@@ -620,7 +620,7 @@ P = {
   r_stats=[("437", "klubi ja stuudiot üle Eesti, 623 asukohta"), ("42%", "kodulehtedest hinda ei leia")], how="Kuidas me seda mõõtsime?",
   r_method="Detsembris 2026 koostasime äriregistri ja Google Mapsi avalike andmete põhjal nimekirja Eesti spordiklubidest, treeningstuudiotest ja personaaltreeneritest. Kodulehe leidsime 248 ettevõttel 437-st. Neist 226 käisime läbi ja panime kirja, kas seal on hinnad, tunniplaan, proovitrenn ja online-broneerimine. Klubide nimesid ega tulemusi me ei avalda.",
   kit=("/kit/et/", "Tasuta juhend: 6 põhjust, miks huvilised sinu klubisse ei jõua, ja kuidas seda parandada →"),
-  h_eyebrow="Kuidas käib", h_id="kuidas", h_h2="Meile maksad alles siis, kui uus liige on liitunud.",
+  h_eyebrow="Kuidas see töötab", h_id="kuidas", h_h2="Meile maksad alles siis, kui uus liige on liitunud.",
   steps=[("Lühike kõne", "Viisteist minutit. Vaatame koos su klubi ja numbrid üle ning näitame, kus huvilisi kõige rohkem kaotsi läheb. Kohustusi ei teki."),
          ("Teeme töö ära", "Päringuleht, proovitrenni pakkumine ja reklaamid meie reklaamirahaga. Helistame huvilistele ja broneerime neile aja sinu klubisse. Sina võtad nad vastu."),
          ("Arve tuleb tulemuse pealt", "Iga uue liikme eest maksad kahe kuu liikmetasu. Pole uusi liikmeid, pole ka arvet.")],
