@@ -6,7 +6,7 @@ S = {
  title="Miks inimesed trennis käimise lõpetavad", h1="Miks inimesed <span>trennis käimise lõpetavad</span>",
  desc="Ligi pooled liikmed lähevad esimese aasta jooksul ära. Kuus põhjust ja mida klubi saab teha. Põhineb Euroopa klubikettide aruannetel ja uuringutel.",
  eye="Gym Lead Labi uuring · Euroopa", card="Kuus põhjust, miks liige ära läheb, ja mida klubi saab teha. 20 Euroopa suure klubiketi aruanded ja 12,4 miljoni liikmesuse andmed.", go="Vaata uuringut →",
- lead="Lugesime läbi 20 Euroopa suure klubiketi aruanded ja värsked uuringud. Suurim neist põhineb 12,4 miljoni liikmesuse andmetel. Noppisime välja kuus põhjust, miks minnakse. Enamiku vastu saab klubi midagi teha.",
+ lead="Lugesime läbi 20 Euroopa suure klubiketi aruanded ja värsked uuringud. Suurim neist põhineb 12,4 miljoni liikmesuse andmetel. Siin on kuus põhjust, miks inimesed trennist loobuvad, ja mida klubi saab ära teha, et seda vältida.",
  cap=("46 liiget sajast", "läheb esimese aasta jooksul ära.", "38 riigi andmed, kõige rohkem Euroopast, 2024–2026"), nav="Kuus põhjust", do="Mida teha",
  r=[("Esimene kord lükkub edasi", "Iga kümnes, kes ostab liikmesuse internetist, ei jõua klubisse mitte kordagi. Kes jõuab kohale alles kahe nädala pärast, loobub palju tõenäolisemalt.", "Lepi esimene trenn kokku kohe liitumisel, kõige parem sama nädala sisse."),
     ("Tuju ja aeg saavad otsa", "Alguses kannab hoog. Siis tuleb kiire nädal ja järgmisel korral on juba raskem tulla. Kes käib iga nädal samal päeval ja kellaajal, jääb liikmeks keskmiselt kuus kuud kauemaks.", "Aita uuel liikmel valida kindel päev ja kellaaeg. Kui ta kaks nädalat ei käi, kirjuta talle."),
