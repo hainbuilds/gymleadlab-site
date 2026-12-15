@@ -1,6 +1,4 @@
 """Second study: why people stop going to the gym. Europe study, so it exists in all three languages."""
-import json
-
 PATHS = {"et": "/uuringud/miks-trennis-kaimine-lopetatakse/", "en": "/en/studies/why-people-stop-going-to-the-gym/", "hu": "/hu/kutatasok/miert-hagyjak-abba-az-edzest/"}
 
 S = {
@@ -23,20 +21,16 @@ S = {
  v5=('Mille pärast võidakse lahkuda', [('Kehv teenindus', '32%', 100, 'hi'), ('Tervis', '20%', 62, 'lo'), ('Treeneri vähene tugi', '15%', 47, 'hi')], 'Küsitleti ühe Portugali klubiketi 540 liiget. Ratola jt, 2025.'),
  v6=('Miks liikmesus lõpetati', [('Hind', '43%', 100, 'hi'), ('Ajapuudus', '25%', 58, 'lo'), ('Muutused elus', '25%', 58, 'lo')], 'Küsitlus Suurbritannias, üle 2000 inimese. PureGym, 2026.'),
  nums='Kui kaua liikmena püsitakse?', curve='Mitu liiget sajast on alles', cx=['algus', '3', '6 kuud', '1 aasta', '2 aastat'],
- scp='Panime Euroopa klubiketid ühele skaalale. Allpool saad arvutada, kui kaua püsitakse sinu klubis.',
+ scp='Panime Euroopa klubiketid ühele skaalale.',
  loy=('Kes püsib üle 18 kuu, jääb aastateks', 'David Lloydi liikmed, kes on käinud üle 18 kuu, püsivad keskmiselt lausa 84 kuud ehk umbes 7 aastat.', 'Kõik liikmed', 'Üle 18 kuu käinud liikmed', 'David Lloydi 2025. aasta aruanne. Kõigi liikmete kuud arvutasime lahkujate osakaalu põhjal.'),
  sch='Mitu kuud püsib keskmine liige',
  scl='Aastas lahkub 100 liikme kohta',
  mon='kuud',
- you='Sinu klubi',
  scn={'lf': ('LifeFit', 'Saksamaa'), 'dl': ('David Lloyd', 'Suurbritannia ja Euroopa'), 'bf': ('Basic-Fit', 'Euroopa suurim kett'), 'pg': ('PureGym', 'Suurbritannia'), 'tg': ('The Gym Group', 'Suurbritannia'), 'eu': ('Euroopa klubide keskmine', 'Churnedi andmestik')},
  scs='Basic-Fiti, PureGymi ja The Gym Groupi kuud on nende enda aruannetest. David Lloydi, LifeFiti ja Euroopa keskmise kuud arvutasime lahkujate osakaalu põhjal. Võrdlus on ligikaudne. Andmed aastatest 2025–2026.',
- sci=('Liikmeid kokku', 'Lahkub keskmiselt kuus'),
- sco=('Sinu klubis püsib liige keskmiselt', 'Aastas lahkub 100 liikme kohta', 'Kui püsitaks sama kaua kui David Lloydis, lahkuks aastas vähem', 'Sinu klubis püsitakse kauem kui David Lloydis'),
- scnote='Keskmine püsimise aeg = liikmete arv ÷ kuus lahkujate arv.',
- calc='Mida annab paar lisakuud?', calcp='Uut liiget on raske leida. Arvuta, kui palju teenib klubi juurde, kui liikmed püsivad veidi kauem.',
- sl=('Uusi liikmeid kuus', 'Kuumaks', 'Mitu kuud kauem püsitakse'), price=(62, 20, 200, 1), money="€", loc="et-EE",
- res=('Lisatulu aastas umbes', 'Uusi liikmeid aastas', 'Lisatulu ühe liikme kohta'), rnote='Ligikaudne arvutus, mitte lubadus. Uued liikmed aastas × kuumaks × lisakuud.',
+ calc='Mida annab, kui vähem liikmeid lahkub?', calcp='Lahkuvad nii uued kui ka vanad liikmed. Arvuta, kui palju teenib klubi juurde, kui osa neist jääb.',
+ sl=('Lahkub liikmeid kuus, uued ja vanad kokku', 'Kuumaks', 'Mitu neist jääks edasi'), price=(62, 20, 200, 1), money="€", loc="et-EE",
+ res=('Lisatulu esimesel aastal umbes', 'Liikmeid aasta lõpuks rohkem', 'Lisatulu kuus aasta lõpuks'), rnote='Ligikaudne arvutus, mitte lubadus. Eeldame, et igal kuul jääb edasi sama palju inimesi ja nad maksavad järgmisest kuust kuni aasta lõpuni.',
  m1="Kuidas me seda uurisime?", m1p=['Vaatasime läbi 20 Euroopa suure klubiketi aastaaruanded, investoriesitlused ja kodulehed. Lisasime avaldatud uuringud selle kohta, miks liikmed lahkuvad. Ise me liikmeid ei küsitlenud.', 'Liikmena püsimise andmed pärinevad Health & Fitness Associationi 2026. aasta raportist: 12,4\xa0miljonit liikmesust 38 riigist, jaanuar 2024 kuni aprill 2026. Kõige rohkem andmeid on Euroopast, kuid need ei kirjelda iga riiki ega klubi.', 'Kõik numbrid on aastatest 2024–2026. Allikad on uurinud erinevaid klubisid, seepärast erinevad ka tulemused. Näiteks Churnedi andmetel lahkub Euroopas esimese aasta jooksul 68 uut liiget sajast. Meie kasutame suurema andmestiku tagasihoidlikumat numbrit.', 'Uuringud näitavad, mis lahkumisega kaasas käib, kuid ei tõesta, et just see lahkumise põhjustas. Osa lahkujaid võis minna lihtsalt teise klubisse.', 'Ketid mõõdavad püsimist erinevalt: ühed kuudes, teised aastas lahkujate osakaaluna. Viisime kõik samale kujule: kui kuus lahkub 5% liikmetest, püsib liige keskmiselt 100 ÷ 5 = 20 kuud. Basic-Fit on avaldanud mõlemad numbrid (umbes 4% kuus ja umbes 24 kuud) ja need lähevad kokku. PureGym ja The Gym Group ei selgita, kuidas nad keskmise arvutavad.'],
  m2="Kust numbrid pärit on?", nohtml="Ühegi nimetatud ettevõttega pole Gym Lead Lab seotud."),
 "en": dict(
@@ -58,20 +52,16 @@ S = {
  v5=('What would make members quit', [('Poor service', '32%', 100, 'hi'), ('Health', '20%', 62, 'lo'), ('Too little help from trainers', '15%', 47, 'hi')], '540 members of a Portuguese gym chain. Ratola et al., 2025.'),
  v6=('Why people cancelled', [('Cost', '43%', 100, 'hi'), ('Not enough time', '25%', 58, 'lo'), ('Life changed', '25%', 58, 'lo')], 'UK survey of more than 2,000 people. PureGym, 2026.'),
  nums="How long members stay", curve="Members still there out of 100", cx=["start", "3 mo", "6 mo", "1 year", "2 years"],
- scp="We put Europe's gym chains on one scale. Below, you can work out how long members stay at your gym.",
+ scp="We put Europe's gym chains on one scale.",
  loy=('Past 18 months, they stay for years', "David Lloyd members who make it past 18 months stay 84 months on average. That's about 7 years.", 'All members', 'Members past 18 months', 'David Lloyd annual report 2025. We worked out the months for all members from the share who leave.'),
  sch='Months the average member stays',
  scl='Leavers a year per 100 members',
  mon='months',
- you='Your gym',
  scn={'lf': ('LifeFit', 'Germany'), 'dl': ('David Lloyd', 'UK and Europe'), 'bf': ('Basic-Fit', "Europe's largest chain"), 'pg': ('PureGym', 'UK'), 'tg': ('The Gym Group', 'UK'), 'eu': ('Average European gym', 'Churned dataset')},
  scs='The months for Basic-Fit, PureGym and The Gym Group come from their own reports. For David Lloyd, LifeFit and the European average we worked them out from the share who leave. The comparison is approximate. Data from 2025–2026.',
- sci=('Total members', 'Members who leave in an average month'),
- sco=('Your average member stays', 'Leavers a year per 100 members', "If they stayed as long as at David Lloyd, you'd lose this many fewer a year", "Your members stay longer than David Lloyd's"),
- scnote='Average stay = total members ÷ members who leave each month.',
- calc="What are a few more months worth?", calcp="New members are hard to find. See what it brings in when the ones you have stay a little longer.",
- sl=("New members a month", "Monthly price", "Extra months they stay"), price=(50, 15, 200, 1), money="€", loc="en-IE",
- res=("That adds about, per year", "People joining in a year", "Each member pays an extra"), rnote="A rough estimate, not a promise. New members a year × monthly price × extra months.",
+ calc='What is it worth if fewer members leave?', calcp='New and long-time members both leave. See what your gym would earn if some of them stayed.',
+ sl=('Members who leave a month, new and old', 'Monthly price', 'How many of them would stay'), price=(50, 15, 200, 1), money="€", loc="en-IE",
+ res=('Extra income in the first year, about', 'More members by the end of the year', 'Extra income a month by then'), rnote='A rough estimate, not a promise. We assume the same number stay every month, and that they pay from the next month until the end of the year.',
  m1="How did we study this?", m1p=["We went through the annual reports, investor presentations and websites of 20 big European gym chains, and added published studies on why members leave. We didn't survey members ourselves.", "How long members stay comes from the Health & Fitness Association's 2026 report: 12.4 million memberships in 38 countries, January 2024 to April 2026. Europe has the largest share of the data, but the numbers don't describe every gym or country.", "All the numbers are from 2024–2026. Different sources measure different gyms. Churned's European data shows as many as 68 in 100 new members leaving within a year. We use the more cautious number from the larger dataset.", "The studies show what goes together with leaving. They don't prove that one causes the other. Someone who left a gym may also have joined another one.", "Chains measure this differently: some in months, others as the share of members who leave in a year. We turned them all into the same thing: if 5% leave each month, the average member stays 100 ÷ 5 = 20 months. Basic-Fit has published both numbers (about 4% a month and about 24 months), and they match. PureGym and The Gym Group don't explain how they work out their average."],
  m2="Where are the numbers from?", nohtml="Gym Lead Lab isn't affiliated with any of the companies named."),
 "hu": dict(
@@ -93,20 +83,16 @@ S = {
  v5=('Mi miatt mennének el a tagok', [('Rossz kiszolgálás', '32%', 100, 'hi'), ('Egészségi ok', '20%', 62, 'lo'), ('Kevés segítség az edzőtől', '15%', 47, 'hi')], 'Egy portugál edzőteremlánc 540 tagja. Ratola és társai, 2025.'),
  v6=('Miért mondták le', [('Ár', '43%', 100, 'hi'), ('Nem volt idő', '25%', 58, 'lo'), ('Megváltozott az élete', '25%', 58, 'lo')], 'Több mint 2000 fős brit felmérés. PureGym, 2026.'),
  nums="Meddig maradnak a tagok", curve="Száz tagból ennyien vannak még ott", cx=["kezdés", "3 hó", "6 hó", "1 év", "2 év"],
- scp='Egy skálára tettük az európai edzőteremláncokat. Lejjebb kiszámolhatod, nálad mennyi ideig maradnak a tagok.',
+ scp='Egy skálára tettük az európai edzőteremláncokat.',
  loy=('Aki 18 hónapnál tovább marad, évekig marad', 'A David Lloyd tagjai közül azok, akik túljutnak a 18. hónapon, átlagosan 84 hónapig maradnak. Ez nagyjából 7 év.', 'Összes tag', '18 hónapnál régebbi tagok', 'David Lloyd, 2025-ös éves jelentés. Az összes tag hónapjait a távozók arányából számoltuk ki.'),
  sch='Ennyi hónapig marad egy átlagos tag',
  scl='100 tagból évente távozik',
  mon='hónap',
- you='A te termed',
  scn={'lf': ('LifeFit', 'Németország'), 'dl': ('David Lloyd', 'Egyesült Királyság és Európa'), 'bf': ('Basic-Fit', 'Európa legnagyobb lánca'), 'pg': ('PureGym', 'Egyesült Királyság'), 'tg': ('The Gym Group', 'Egyesült Királyság'), 'eu': ('Átlagos európai terem', 'A Churned adatai')},
  scs='A Basic-Fit, a PureGym és a The Gym Group hónapjai a saját jelentéseikből származnak. A David Lloyd, a LifeFit és az európai átlag hónapjait a távozók arányából számoltuk ki. Az összehasonlítás közelítő. 2025–2026-os adatok.',
- sci=('Összes tag', 'Ennyien mennek el egy átlagos hónapban'),
- sco=('Nálad egy átlagos tag ennyi ideig marad', '100 tagból évente távozik', 'Ha addig maradnának, mint a David Lloydnál, évente ennyivel kevesebben mennének el', 'Nálad tovább maradnak, mint a David Lloydnál'),
- scnote='Átlagos idő = összes tag ÷ havonta távozó tagok.',
- calc="Mennyit ér pár plusz hónap?", calcp="Új tagot nehéz találni. Nézd meg, mennyit hoz, ha a meglévők kicsit tovább maradnak.",
- sl=("Új tagok havonta", "Havi bérlet ára", "Ennyi hónappal maradnak tovább"), price=(20000, 5000, 60000, 500), money="Ft", loc="hu-HU",
- res=("Ez évente körülbelül ennyit hoz", "Egy év alatt csatlakozik", "Egy tag ennyivel fizet többet"), rnote="Becslés, nem ígéret. Új tagok évente × havi bérlet × plusz hónapok.",
+ calc='Mennyit ér, ha kevesebb tag megy el?', calcp='Új és régi tagok is elmennek. Számold ki, mennyivel keresne többet a termed, ha egy részük maradna.',
+ sl=('Havonta távozó tagok, újak és régiek együtt', 'Havi bérlet ára', 'Közülük ennyien maradnának'), price=(20000, 5000, 60000, 500), money="Ft", loc="hu-HU",
+ res=('Plusz bevétel az első évben, kb.', 'Ennyivel több tag az év végére', 'Havi plusz bevétel az év végére'), rnote='Közelítő számítás, nem ígéret. Azt feltételezzük, hogy minden hónapban ugyanannyian maradnak, és a következő hónaptól az év végéig fizetnek.',
  m1="Hogyan vizsgáltuk?", m1p=["Átnéztük 20 nagy európai edzőteremlánc éves jelentéseit, befektetői prezentációit és weboldalait, és hozzávettük a tagok távozásáról megjelent kutatásokat. Mi magunk nem kérdeztünk meg tagokat.", "Hogy meddig maradnak a tagok, azt a Health & Fitness Association 2026-os jelentése mutatja: 12,4 millió tagság 38 országból, 2024 januárjától 2026 áprilisáig. A legtöbb adat Európából származik, de a számok nem írnak le minden termet és országot.", "Minden szám 2024 és 2026 közötti. A források más-más termeket mérnek. A Churned európai adatai szerint 100 új tagból akár 68 is elmegy egy éven belül. Mi a nagyobb adatbázis óvatosabb számát használjuk.", "A kutatások azt mutatják, mi jár együtt a távozással. Azt nem bizonyítják, hogy az egyik okozza a másikat. Aki elment egy teremből, akár egy másikba is átmehetett.", 'A láncok másképp mérnek: van, amelyik hónapokban, más az évente távozók arányában. Mindet közös alapra hoztuk: ha havonta a tagok 5%-a távozik, egy átlagos tag 100 ÷ 5 = 20 hónapig marad. A Basic-Fit mindkét számot közölte (havi kb. 4% és kb. 24 hónap), és ezek egyeznek. A PureGym és a The Gym Group nem írja le, hogyan számolja az átlagot.'],
  m2="Honnan vannak a számok?", nohtml="A Gym Lead Lab egyik említett céggel sem áll kapcsolatban."),
 }
@@ -133,7 +119,6 @@ CSS = """
 .s-hero .curve { display: block; width: 100%; max-width: 440px; justify-self: center; }
 .s-hero .dots-cap { max-width: 440px; }
 .scale { display: grid; gap: 14px; }
-.sc-you { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .sc-h { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 8px; } .sc-h b { color: var(--paper); font-weight: 600; } .sc-h span { color: var(--slate); font-size: .88rem; text-align: right; }
 .sc { list-style: none; margin: 0; padding: 0; }
 .sc li { display: grid; grid-template-columns: 250px minmax(0, 1fr) 104px 52px; gap: 18px; align-items: center; padding: 11px 12px; margin: 0 -12px; border-radius: 12px; }
@@ -141,7 +126,7 @@ CSS = """
 .sc .tr i { display: block; height: 16px; border-radius: 0 4px 4px 0; background: var(--blue); transition: width .35s; }
 .sc b { font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; color: var(--paper); text-align: right; white-space: nowrap; } .sc .lv { text-align: right; color: var(--slate); font-variant-numeric: tabular-nums; }
 .loyal { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px 48px; align-items: center; } .loyal h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.03em; margin: 0 0 10px; } .loyal p { margin: 0; }
-@media (max-width: 860px) { .sc-you, .loyal { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .loyal { grid-template-columns: minmax(0, 1fr); }
   .sc li { grid-template-columns: minmax(0, 1fr) auto 34px; gap: 6px 12px; } .sc .tr { grid-row: 2; grid-column: 1 / -1; } .sc b { font-size: 1.08rem; } }
 .result .bigv.money { font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: -.04em; }
 """
@@ -208,18 +193,6 @@ def body(l, founder):
         <div class="viz loyal"><div><h3>{s['loy'][0]}</h3><p>{s['loy'][1]}</p></div>
           <div class="hb"><div class="r"><div class="l"><span>{s['loy'][2]}</span><b>35 {s['mon']}</b></div><div class="t"><i class="lo" style="width:41.9%"></i></div></div>
           <div class="r"><div class="l"><span>{s['loy'][3]}</span><b>84 {s['mon']}</b></div><div class="t"><i class="hi" style="width:100%"></i></div></div><p class="src">{s['loy'][4]}</p></div></div>
-        <div class="sc-you">
-          <div class="viz inputs"><h3>{s['you']}</h3>
-            <div class="inp"><label for="y_all">{s['sci'][0]} <b id="t_all"></b></label><input type="range" id="y_all" min="20" max="3000" step="10" value="400"></div>
-            <div class="inp"><label for="y_out">{s['sci'][1]} <b id="t_out"></b></label><input type="range" id="y_out" min="1" max="200" step="1" value="25"></div>
-          </div>
-          <div class="result" aria-live="polite">
-            <span>{s['sco'][0]}</span><span class="bigv money" id="y_mon"></span>
-            <div class="rw"><span>{s['sco'][1]}</span><b id="y_lv"></b></div>
-            <div class="rw"><span id="y_lab">{s['sco'][2]}</span><b id="y_less"></b></div>
-            <small>{s['scnote']}</small>
-          </div>
-        </div>
       </div>
     </div>
     <div class="nums">
@@ -227,14 +200,14 @@ def body(l, founder):
       <p class="s-lead">{s['calcp']}</p>
       <div class="calc">
         <div class="viz inputs">
-          <div class="inp"><label for="c_new">{s['sl'][0]} <b id="t_new"></b></label><input type="range" id="c_new" min="2" max="150" step="1" value="20"></div>
+          <div class="inp"><label for="c_out">{s['sl'][0]} <b id="t_out"></b></label><input type="range" id="c_out" min="2" max="150" step="1" value="25"></div>
           <div class="inp"><label for="c_price">{s['sl'][1]} <b id="t_price"></b></label><input type="range" id="c_price" min="{lo}" max="{hi}" step="{st}" value="{p0}"></div>
-          <div class="inp"><label for="c_more">{s['sl'][2]} <b id="t_more"></b></label><input type="range" id="c_more" min="1" max="12" step="1" value="3"></div>
+          <div class="inp"><label for="c_keep">{s['sl'][2]} <b id="t_keep"></b></label><input type="range" id="c_keep" min="1" max="25" step="1" value="5"></div>
         </div>
         <div class="result" aria-live="polite">
           <span>{s['res'][0]}</span><span class="bigv money" id="o_sum"></span>
-          <div class="rw"><span>{s['res'][1]}</span><b id="o_year"></b></div>
-          <div class="rw"><span>{s['res'][2]}</span><b id="o_each"></b></div>
+          <div class="rw"><span>{s['res'][1]}</span><b id="o_mem"></b></div>
+          <div class="rw"><span>{s['res'][2]}</span><b id="o_mon"></b></div>
           <small>{s['rnote']}</small>
         </div>
       </div>
@@ -261,20 +234,13 @@ def script(l):
   }
   const $ = (id) => document.getElementById(id), L = '%s', C = '%s';
   const money = (n) => C === 'Ft' || L === 'et-EE' ? n.toLocaleString(L) + '\\u00a0' + C : C + n.toLocaleString(L);
-  const LAB = %s;
-  function mine() {
-    const all = +$('y_all').value, o = $('y_out'); o.max = Math.max(5, Math.round(all * .2)); const out = +o.value, m = all / out, lv = out * 12 / all * 100;
-    const less = Math.round(out * 12 - all * .341), t = (m < 120 ? Math.round(m) : '120+') + ' ' + LAB[0];
-    $('t_all').textContent = all.toLocaleString(L); $('t_out').textContent = out; $('y_mon').textContent = t; $('y_lv').textContent = Math.round(lv);
-    $('y_lab').textContent = less > 0 ? LAB[1] : LAB[2]; $('y_less').textContent = less > 0 ? less.toLocaleString(L) : '✓';
-  }
-  ['y_all', 'y_out'].forEach((id) => $(id).addEventListener('input', mine)); mine();
+  /* keep k leavers every month: each pays from the next month to month 12, so 11 + 10 + ... + 0 = 66 payments per k */
   function calc() {
-    const n = +$('c_new').value, p = +$('c_price').value, m = +$('c_more').value;
-    $('t_new').textContent = n; $('t_price').textContent = money(p); $('t_more').textContent = m;
-    $('o_sum').textContent = money(n * 12 * p * m); $('o_year').textContent = n * 12; $('o_each').textContent = money(p * m);
+    const out = +$('c_out').value, p = +$('c_price').value; $('c_keep').max = out; const k = +$('c_keep').value;
+    $('t_out').textContent = out; $('t_price').textContent = money(p); $('t_keep').textContent = k;
+    $('o_sum').textContent = money(k * 66 * p); $('o_mem').textContent = k * 12; $('o_mon').textContent = money(k * 12 * p);
   }
-  ['c_new', 'c_price', 'c_more'].forEach((id) => $(id).addEventListener('input', calc)); calc();
+  ['c_out', 'c_price', 'c_keep'].forEach((id) => $(id).addEventListener('input', calc)); calc();
 })();
 </script>
-""" % (s["loc"], s["money"], json.dumps([s["mon"], s["sco"][2], s["sco"][3]], ensure_ascii=False))
+""" % (s["loc"], s["money"])

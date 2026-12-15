@@ -293,6 +293,20 @@ body:has(#privacy:target) .center { display: none; }
 .ghost:hover { border-color: var(--paper); }
 .get { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; scroll-margin-top: 40px; background: rgba(18,26,43,.78); border: 1px solid rgba(148,163,184,.2); border-radius: 26px; padding: clamp(22px, 4vw, 48px); }
 .get img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(148,163,184,.25); }
+.rev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; scroll-margin-top: 40px; background: rgba(18,26,43,.78); border: 1px solid rgba(198,244,50,.4); border-radius: 26px; padding: clamp(22px, 4vw, 48px); }
+.rev .why { display: grid; gap: 20px; }
+.rev .why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; color: var(--slate); line-height: 1.5; }
+.rev .why li { padding-left: 30px; position: relative; } .rev .why li b { color: var(--paper); font-weight: 600; }
+.rev .why li::before { content: ""; position: absolute; left: 4px; top: .3em; width: 13px; height: 7px; border: solid var(--signal); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.rev .by { display: flex; gap: 14px; align-items: center; margin: 4px 0 0; color: var(--slate); font-size: .92rem; line-height: 1.45; } .rev .by img { border-radius: 50%; object-fit: cover; } .rev .by b { color: var(--paper); }
+.rev form { display: grid; gap: 16px; } .rev form[hidden] { display: none; }
+.fld { display: grid; gap: 7px; font-size: .92rem; font-weight: 500; color: var(--paper); } .fld i { font-style: normal; font-weight: 400; color: var(--slate); }
+.fld input, .fld textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; font-weight: 400; color: var(--paper); background: var(--night); border: 1px solid rgba(148,163,184,.35); border-radius: 12px; padding: 12px 14px; resize: vertical; }
+.fld input:focus-visible, .fld textarea:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; } .fld [aria-invalid] { border-color: #F59E0B; }
+.fld ::placeholder { color: #8391A6; opacity: 1; }
+.rev .hint { margin: -8px 0 0; font-size: .82rem; color: var(--slate); } .rev .msg:empty { display: none; }
+.rev button.cta { border: 0; font: inherit; font-weight: 600; cursor: pointer; width: 100%; } .rev button.cta:disabled { opacity: .6; cursor: default; }
+@media (max-width: 860px) { .rev { grid-template-columns: minmax(0, 1fr); } }
 .get form, .got { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 480px; }
 .get form[hidden], .got[hidden] { display: none; }
 .got:focus { outline: none; }
@@ -324,12 +338,12 @@ body:has(#privacy:target) .center { display: none; }
   .get .row { flex-direction: column; align-items: stretch; border-radius: 22px; } .get .row button { width: 100%; }
   .xl { font-size: .7rem; } .xl span { padding-inline: 4px; }
 }
+.jump { margin: 24px 0 0; }
 
 .dots-cap small { display: block; margin-top: 6px; font-size: .8rem; color: var(--slate); }
 .s-hero .curve { display: block; width: 100%; max-width: 440px; justify-self: center; }
 .s-hero .dots-cap { max-width: 440px; }
 .scale { display: grid; gap: 14px; }
-.sc-you { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .sc-h { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 8px; } .sc-h b { color: var(--paper); font-weight: 600; } .sc-h span { color: var(--slate); font-size: .88rem; text-align: right; }
 .sc { list-style: none; margin: 0; padding: 0; }
 .sc li { display: grid; grid-template-columns: 250px minmax(0, 1fr) 104px 52px; gap: 18px; align-items: center; padding: 11px 12px; margin: 0 -12px; border-radius: 12px; }
@@ -337,7 +351,7 @@ body:has(#privacy:target) .center { display: none; }
 .sc .tr i { display: block; height: 16px; border-radius: 0 4px 4px 0; background: var(--blue); transition: width .35s; }
 .sc b { font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; color: var(--paper); text-align: right; white-space: nowrap; } .sc .lv { text-align: right; color: var(--slate); font-variant-numeric: tabular-nums; }
 .loyal { display: grid; grid-template-columns: 1fr 1.3fr; gap: 20px 48px; align-items: center; } .loyal h3 { font-size: 1.45rem; line-height: 1.2; letter-spacing: -.03em; margin: 0 0 10px; } .loyal p { margin: 0; }
-@media (max-width: 860px) { .sc-you, .loyal { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 860px) { .loyal { grid-template-columns: minmax(0, 1fr); }
   .sc li { grid-template-columns: minmax(0, 1fr) auto 34px; gap: 6px 12px; } .sc .tr { grid-row: 2; grid-column: 1 / -1; } .sc b { font-size: 1.08rem; } }
 .result .bigv.money { font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: -.04em; }
 </style>
@@ -387,40 +401,28 @@ body:has(#privacy:target) .center { display: none; }
     </section>
     <div class="nums">
       <h2>How long members stay</h2>
-      <p class="s-lead">We put Europe's gym chains on one scale. Below, you can work out how long members stay at your gym.</p>
+      <p class="s-lead">We put Europe's gym chains on one scale.</p>
       <div class="scale">
         <div class="viz"><div class="sc-h"><b>Months the average member stays</b><span>Leavers a year per 100 members</span></div><ol class="sc" id="sc"><li><span class="nm">LifeFit<small>Germany</small></span><span class="tr"><i style="width:100.0%"></i></span><b>36 months</b><span class="lv">34</span></li><li><span class="nm">David Lloyd<small>UK and Europe</small></span><span class="tr"><i style="width:99.1%"></i></span><b>35 months</b><span class="lv">34</span></li><li><span class="nm">Basic-Fit<small>Europe's largest chain</small></span><span class="tr"><i style="width:67.6%"></i></span><b>24 months</b><span class="lv">50</span></li><li><span class="nm">PureGym<small>UK</small></span><span class="tr"><i style="width:56.3%"></i></span><b>20 months</b><span class="lv">60</span></li><li><span class="nm">The Gym Group<small>UK</small></span><span class="tr"><i style="width:52.1%"></i></span><b>18.5 months</b><span class="lv">65</span></li><li><span class="nm">Average European gym<small>Churned dataset</small></span><span class="tr"><i style="width:33.5%"></i></span><b>12 months</b><span class="lv">101</span></li></ol><p class="src">The months for Basic-Fit, PureGym and The Gym Group come from their own reports. For David Lloyd, LifeFit and the European average we worked them out from the share who leave. The comparison is approximate. Data from 2025–2026.</p></div>
         <div class="viz loyal"><div><h3>Past 18 months, they stay for years</h3><p>David Lloyd members who make it past 18 months stay 84 months on average. That's about 7 years.</p></div>
           <div class="hb"><div class="r"><div class="l"><span>All members</span><b>35 months</b></div><div class="t"><i class="lo" style="width:41.9%"></i></div></div>
           <div class="r"><div class="l"><span>Members past 18 months</span><b>84 months</b></div><div class="t"><i class="hi" style="width:100%"></i></div></div><p class="src">David Lloyd annual report 2025. We worked out the months for all members from the share who leave.</p></div></div>
-        <div class="sc-you">
-          <div class="viz inputs"><h3>Your gym</h3>
-            <div class="inp"><label for="y_all">Total members <b id="t_all"></b></label><input type="range" id="y_all" min="20" max="3000" step="10" value="400"></div>
-            <div class="inp"><label for="y_out">Members who leave in an average month <b id="t_out"></b></label><input type="range" id="y_out" min="1" max="200" step="1" value="25"></div>
-          </div>
-          <div class="result" aria-live="polite">
-            <span>Your average member stays</span><span class="bigv money" id="y_mon"></span>
-            <div class="rw"><span>Leavers a year per 100 members</span><b id="y_lv"></b></div>
-            <div class="rw"><span id="y_lab">If they stayed as long as at David Lloyd, you'd lose this many fewer a year</span><b id="y_less"></b></div>
-            <small>Average stay = total members ÷ members who leave each month.</small>
-          </div>
-        </div>
       </div>
     </div>
     <div class="nums">
-      <h2>What are a few more months worth?</h2>
-      <p class="s-lead">New members are hard to find. See what it brings in when the ones you have stay a little longer.</p>
+      <h2>What is it worth if fewer members leave?</h2>
+      <p class="s-lead">New and long-time members both leave. See what your gym would earn if some of them stayed.</p>
       <div class="calc">
         <div class="viz inputs">
-          <div class="inp"><label for="c_new">New members a month <b id="t_new"></b></label><input type="range" id="c_new" min="2" max="150" step="1" value="20"></div>
+          <div class="inp"><label for="c_out">Members who leave a month, new and old <b id="t_out"></b></label><input type="range" id="c_out" min="2" max="150" step="1" value="25"></div>
           <div class="inp"><label for="c_price">Monthly price <b id="t_price"></b></label><input type="range" id="c_price" min="15" max="200" step="1" value="50"></div>
-          <div class="inp"><label for="c_more">Extra months they stay <b id="t_more"></b></label><input type="range" id="c_more" min="1" max="12" step="1" value="3"></div>
+          <div class="inp"><label for="c_keep">How many of them would stay <b id="t_keep"></b></label><input type="range" id="c_keep" min="1" max="25" step="1" value="5"></div>
         </div>
         <div class="result" aria-live="polite">
-          <span>That adds about, per year</span><span class="bigv money" id="o_sum"></span>
-          <div class="rw"><span>People joining in a year</span><b id="o_year"></b></div>
-          <div class="rw"><span>Each member pays an extra</span><b id="o_each"></b></div>
-          <small>A rough estimate, not a promise. New members a year × monthly price × extra months.</small>
+          <span>Extra income in the first year, about</span><span class="bigv money" id="o_sum"></span>
+          <div class="rw"><span>More members by the end of the year</span><b id="o_mem"></b></div>
+          <div class="rw"><span>Extra income a month by then</span><b id="o_mon"></b></div>
+          <small>A rough estimate, not a promise. We assume the same number stay every month, and that they pay from the next month until the end of the year.</small>
         </div>
       </div>
     </div>
@@ -461,20 +463,13 @@ body:has(#privacy:target) .center { display: none; }
   }
   const $ = (id) => document.getElementById(id), L = 'en-IE', C = '€';
   const money = (n) => C === 'Ft' || L === 'et-EE' ? n.toLocaleString(L) + '\u00a0' + C : C + n.toLocaleString(L);
-  const LAB = ["months", "If they stayed as long as at David Lloyd, you'd lose this many fewer a year", "Your members stay longer than David Lloyd's"];
-  function mine() {
-    const all = +$('y_all').value, o = $('y_out'); o.max = Math.max(5, Math.round(all * .2)); const out = +o.value, m = all / out, lv = out * 12 / all * 100;
-    const less = Math.round(out * 12 - all * .341), t = (m < 120 ? Math.round(m) : '120+') + ' ' + LAB[0];
-    $('t_all').textContent = all.toLocaleString(L); $('t_out').textContent = out; $('y_mon').textContent = t; $('y_lv').textContent = Math.round(lv);
-    $('y_lab').textContent = less > 0 ? LAB[1] : LAB[2]; $('y_less').textContent = less > 0 ? less.toLocaleString(L) : '✓';
-  }
-  ['y_all', 'y_out'].forEach((id) => $(id).addEventListener('input', mine)); mine();
+  /* keep k leavers every month: each pays from the next month to month 12, so 11 + 10 + ... + 0 = 66 payments per k */
   function calc() {
-    const n = +$('c_new').value, p = +$('c_price').value, m = +$('c_more').value;
-    $('t_new').textContent = n; $('t_price').textContent = money(p); $('t_more').textContent = m;
-    $('o_sum').textContent = money(n * 12 * p * m); $('o_year').textContent = n * 12; $('o_each').textContent = money(p * m);
+    const out = +$('c_out').value, p = +$('c_price').value; $('c_keep').max = out; const k = +$('c_keep').value;
+    $('t_out').textContent = out; $('t_price').textContent = money(p); $('t_keep').textContent = k;
+    $('o_sum').textContent = money(k * 66 * p); $('o_mem').textContent = k * 12; $('o_mon').textContent = money(k * 12 * p);
   }
-  ['c_new', 'c_price', 'c_more'].forEach((id) => $(id).addEventListener('input', calc)); calc();
+  ['c_out', 'c_price', 'c_keep'].forEach((id) => $(id).addEventListener('input', calc)); calc();
 })();
 </script>
 </body>

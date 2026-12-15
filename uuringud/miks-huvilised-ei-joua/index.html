@@ -290,6 +290,20 @@ body:has(#privacy:target) .center { display: none; }
 .ghost:hover { border-color: var(--paper); }
 .get { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; scroll-margin-top: 40px; background: rgba(18,26,43,.78); border: 1px solid rgba(148,163,184,.2); border-radius: 26px; padding: clamp(22px, 4vw, 48px); }
 .get img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(148,163,184,.25); }
+.rev { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; scroll-margin-top: 40px; background: rgba(18,26,43,.78); border: 1px solid rgba(198,244,50,.4); border-radius: 26px; padding: clamp(22px, 4vw, 48px); }
+.rev .why { display: grid; gap: 20px; }
+.rev .why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; color: var(--slate); line-height: 1.5; }
+.rev .why li { padding-left: 30px; position: relative; } .rev .why li b { color: var(--paper); font-weight: 600; }
+.rev .why li::before { content: ""; position: absolute; left: 4px; top: .3em; width: 13px; height: 7px; border: solid var(--signal); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.rev .by { display: flex; gap: 14px; align-items: center; margin: 4px 0 0; color: var(--slate); font-size: .92rem; line-height: 1.45; } .rev .by img { border-radius: 50%; object-fit: cover; } .rev .by b { color: var(--paper); }
+.rev form { display: grid; gap: 16px; } .rev form[hidden] { display: none; }
+.fld { display: grid; gap: 7px; font-size: .92rem; font-weight: 500; color: var(--paper); } .fld i { font-style: normal; font-weight: 400; color: var(--slate); }
+.fld input, .fld textarea { width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; font-weight: 400; color: var(--paper); background: var(--night); border: 1px solid rgba(148,163,184,.35); border-radius: 12px; padding: 12px 14px; resize: vertical; }
+.fld input:focus-visible, .fld textarea:focus-visible { outline: 2px solid var(--signal); outline-offset: 1px; } .fld [aria-invalid] { border-color: #F59E0B; }
+.fld ::placeholder { color: #8391A6; opacity: 1; }
+.rev .hint { margin: -8px 0 0; font-size: .82rem; color: var(--slate); } .rev .msg:empty { display: none; }
+.rev button.cta { border: 0; font: inherit; font-weight: 600; cursor: pointer; width: 100%; } .rev button.cta:disabled { opacity: .6; cursor: default; }
+@media (max-width: 860px) { .rev { grid-template-columns: minmax(0, 1fr); } }
 .get form, .got { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 480px; }
 .get form[hidden], .got[hidden] { display: none; }
 .got:focus { outline: none; }
@@ -321,6 +335,7 @@ body:has(#privacy:target) .center { display: none; }
   .get .row { flex-direction: column; align-items: stretch; border-radius: 22px; } .get .row button { width: 100%; }
   .xl { font-size: .7rem; } .xl span { padding-inline: 4px; }
 }
+.jump { margin: 24px 0 0; }
 </style>
 </head>
 <body>
@@ -341,6 +356,7 @@ body:has(#privacy:target) .center { display: none; }
         <p class="eyebrow">Gym Lead Labi uuring · Eesti 2026</p>
         <h1>6 peamist põhjust, miks huvilised <span>spordiklubisse ei jõua</span></h1>
         <p class="s-lead">Vaatasime läbi 226 Eesti spordiklubi ja stuudio kodulehte ning 249 videot sellest, kuidas klubid kasvavad. Siin on kuus kohta, kus huviline enne esimest trenni kaob.</p>
+        <p class="jump"><a class="ghost" href="#ulevaade">Lase oma klubi üle vaadata</a></p>
       </div>
       <div>
         <div class="dots" role="img" aria-label="Sajast täpist 14 on rohelised: nii suurel osal klubide kodulehtedest on proovitrenn"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -354,7 +370,7 @@ body:has(#privacy:target) .center { display: none; }
         <li><a href="#p2"><b>2</b>Kodulehelt ei leia vastuseid</a></li>
         <li><a href="#p3"><b>3</b>Esimene samm on liiga raske</a></li>
         <li><a href="#p4"><b>4</b>Vastus tuleb liiga hilja</a></li>
-        <li><a href="#p5"><b>5</b>Otsustamisel ei aita keegi</a></li>
+        <li><a href="#p5"><b>5</b>Algaja ei tea, kas ta on oodatud</a></li>
         <li><a href="#p6"><b>6</b>Küsijad ununevad</a></li>
       </ol>
     </nav>
@@ -432,17 +448,17 @@ body:has(#privacy:target) .center { display: none; }
     <section class="reason" id="p5">
       <div class="txt">
         <p class="no">5 <span>/ 6</span></p>
-        <h2>Otsustamisel ei aita keegi</h2>
-        <p>Survet ei taha keegi. Aga kui keegi ei aita, läheb inimene „järele mõtlema“ ja tagasi ei tule. Hea müüja küsib, kuulab ja võtab kahtlused maha.</p>
-        <p class="fix"><b>Mida teha</b>Ära küsi, kas inimene tahab liituda. Paku kaht varianti ja küsi, kumb sobib.</p>
+        <h2>Algaja ei tea, kas ta on oodatud</h2>
+        <p>Kas ma saan hakkama? Kas kõik hakkavad vaatama? Mis esimeses trennis üldse toimub? Tihti inimene seda ei küsi, vaid jätab lihtsalt tulemata.</p>
+        <p class="fix"><b>Mida teha</b>Kirjuta kodulehele paar lauset algajale: kes ta vastu võtab, mida kaasa võtta ja mis esimeses trennis juhtub.</p>
       </div>
       <figure class="viz">
-        <h3>Kui suur osa huvilistest liitus ühes USA klubis</h3>
+        <h3>Kas klubi koduleht räägib algajatest?</h3>
         <div class="hb">
-          <div class="r"><div class="l"><span>Müüs treener</span><b>12%</b></div><div class="t"><i class="lo" style="width:12%"></i></div></div>
-          <div class="r"><div class="l"><span>Müüs eraldi müüja</span><b>68%</b></div><div class="t"><i class="hi" style="width:68%"></i></div></div>
+          <div class="r"><div class="l"><span>Mainib algajaid</span><b>36%</b></div><div class="t"><i class="hi" style="width:36%"></i></div></div>
+          <div class="r"><div class="l"><span>Ei maini neid üldse</span><b>64%</b></div><div class="t"><i class="lo" style="width:64%"></i></div></div>
         </div>
-        <p class="src">Ühe klubi lugu, muutus ühe kuuga. Rääkis <a href="https://www.youtube.com/watch?v=EsAoI151q80&amp;t=475s" rel="noopener">The Gym Business Coach</a>.</p>
+        <p class="src">Gym Lead Lab, detsember 2026. 226 klubi ja stuudio kodulehte.</p>
       </figure>
     </section>
 
@@ -451,7 +467,7 @@ body:has(#privacy:target) .center { display: none; }
         <p class="no">6 <span>/ 6</span></p>
         <h2>Küsijad ununevad</h2>
         <p>„Praegu mitte“ ei tähenda „mitte kunagi“. Enamik ei osta kohe, aga klubi on neile selleks ajaks juba helistamise lõpetanud.</p>
-        <p class="fix"><b>Mida teha</b>Hoia kõik päringud ühes nimekirjas ja kirjuta paar korda aastas. Ainult neile, kes on selleks loa andnud.</p>
+        <p class="fix"><b>Mida teha</b>Ameerikas soovitatakse uue huvilisega viis päeva järjest kolm korda päevas ühendust võtta. Euroopas ei pea nii tegema. Kirjuta parem üks isiklik sõnum: kasuta nime ja tuleta meelde, mis inimest huvitas. Nii on näha, et sa hoolid, ja seda hinnatakse.</p>
       </div>
       <figure class="viz">
         <h3>Enamik küsijaid ei osta esimese kolme kuu jooksul</h3>
@@ -502,18 +518,53 @@ body:has(#privacy:target) .center { display: none; }
       </div>
     </div>
 
+    <section class="rev" id="ulevaade" aria-labelledby="rev-title">
+      <div class="why">
+        <h2 id="rev-title">Vaatan su klubi üle</h2>
+        <p class="s-lead">Kalkulaator näitab, mitu liiget võib saamata jääda. Mina aitan leida, miks. Saada mulle oma kodulehe link. Vaatan selle läbi nagu inimene, kes otsib endale trenni.</p>
+        <ul>
+          <li><b>Kolm asja, mida parandada.</b> Kõige tähtsam on esimene.</li>
+          <li><b>Võrdlus teistega.</b> Näed, mis on 226 Eesti klubi kodulehel olemas ja sinu omal puudu.</li>
+          <li><b>Soovitused jäävad sulle.</b> Ka siis, kui me kunagi koostööd ei tee.</li>
+        </ul>
+        <p class="by"><img src="/kit/et/assets/hain-sarg-avatar.png" width="48" height="48" alt="" loading="lazy"><span><b>Hain Särg</b><br>Vastan sulle ise, kolme tööpäeva jooksul.</span></p>
+      </div>
+      <div>
+        <form id="review" novalidate>
+          <label class="fld" for="r_site"><span>Klubi koduleht</span><input id="r_site" name="website" type="text" inputmode="url" placeholder="sinuklubi.ee" autocomplete="url" autocapitalize="none" spellcheck="false" maxlength="200" required aria-describedby="r_hint"></label>
+          <p class="hint" id="r_hint">Kodulehte pole? Sobib ka Instagrami või Facebooki link.</p>
+          <label class="fld" for="r_email"><span>E-post</span><input id="r_email" name="email" type="email" placeholder="nimi@sinuklubi.ee" autocomplete="email" required></label>
+          <label class="fld" for="r_worry"><span>Mis sulle praegu kõige rohkem muret teeb? <i>Pole kohustuslik</i></span><textarea id="r_worry" name="question" rows="2" maxlength="600" placeholder="Näiteks: küsitakse palju, aga trenni ei tulda"></textarea></label>
+          <input type="hidden" name="_subject" value="Klubi ülevaade: uus soov">
+          <input type="hidden" name="source" value="Club review request (gymleadlab.eu/uuringud, 6 pohjust)">
+          <input type="hidden" name="lang" value="et">
+          <input type="hidden" name="consent_text">
+          <input type="hidden" name="consent_time">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+          <button class="cta" type="submit">Vaata mu klubi üle</button>
+          <p class="msg" id="r_msg" role="status" aria-live="polite"></p>
+          <p class="fine">Tasuta. Kirjutan ainult sinu klubi ülevaate asjus. <a href="/kit/et/#privacy">Privaatsus</a></p>
+        </form>
+        <div id="r_done" class="got" role="status" tabindex="-1" hidden>
+          <h2>Aitäh, link on käes</h2>
+          <p class="s-lead">Vaatan su klubi üle ja kirjutan kolme tööpäeva jooksul. Seni võta kaasa juhend, kus on 10 valmis sõnumit ja viie päeva plaan.</p>
+          <div class="btns"><a class="cta" href="/kit/et/6-pohjust-miks-inimesed-sinu-klubi-vahele-jatavad.pdf" download="6-peamist-pohjust-miks-huvilised-spordiklubisse-ei-joua.pdf">Laadi juhend alla</a></div>
+        </div>
+      </div>
+    </section>
+
     <section class="get" id="juhend" aria-labelledby="get-title">
       <img src="/kit/et/assets/lk-1.png" width="662" height="936" alt="Juhendi kaas: 6 peamist põhjust, miks huvilised spordiklubisse ei jõua" loading="lazy">
       <div>
         <form id="guide" novalidate>
-          <h2 id="get-title">Võta juhend kaasa</h2>
-          <p class="s-lead">18 lehte PDF-ina: 10 valmis sõnumit, viie päeva plaan ja kontrollnimekiri. Tasuta.</p>
+          <h2 id="get-title">Tahad enne ise proovida?</h2>
+          <p class="s-lead">Võta kaasa tasuta juhend: 10 valmis sõnumit, viie päeva plaan ja kontrollnimekiri. 18 lehte PDF-ina.</p>
           <label class="sr" for="g_email">E-posti aadress</label>
           <div class="row">
             <input id="g_email" name="email" type="email" placeholder="E-posti aadress" autocomplete="email" required>
             <button type="submit">Saan juhendi</button>
           </div>
-          <label class="tick"><input type="checkbox" name="consent_email" value="yes"><span>Saatke mulle vahel nõuandeid klubi kasvatamise kohta. Loobuda saan igal ajal.</span></label>
+          <label class="tick"><input type="checkbox" name="consent_email" value="yes"><span>Jah, saatke mulle vahel ka nõuandeid, kuidas klubisse rohkem liikmeid saada. Loobuda saan igal ajal.</span></label>
           <input type="hidden" name="source" value="Estonian study: 6 pohjust (gymleadlab.eu/uuringud)">
           <input type="hidden" name="lang" value="et">
           <input type="hidden" name="consent_text">
@@ -527,7 +578,7 @@ body:has(#privacy:target) .center { display: none; }
           <p class="s-lead">Alusta teisest lehest, see võtab paar minutit.</p>
           <div class="btns">
             <a class="cta" href="/kit/et/6-pohjust-miks-inimesed-sinu-klubi-vahele-jatavad.pdf" download="6-peamist-pohjust-miks-huvilised-spordiklubisse-ei-joua.pdf">Laadi alla PDF</a>
-            <a class="ghost" href="/">Liitu ootenimekirjaga</a>
+            <a class="ghost" href="#ulevaade">Lase oma klubi üle vaadata</a>
           </div>
         </div>
       </div>
@@ -536,12 +587,13 @@ body:has(#privacy:target) .center { display: none; }
     <div class="meth">
       <details><summary>Kuidas me seda mõõtsime?</summary><div>
         <p>Detsembris 2026 koostasime äriregistri ja Google Mapsi avalike andmete põhjal nimekirja 437 Eesti spordiklubist, treeningstuudiost ja personaaltreenerist. Kokku on neil 544 asukohta. Kodulehe leidsime 248-l ja neist 226 käisime läbi.</p>
-        <p>Lehti luges programm, mis otsis hindu, tunniplaani, proovitrenni ja broneerimist. Üksik leht võis seega valesti kirja saada. 51 klubi hinna vaatasime käsitsi üle. Kui klubi müüb ainult pakette või üksikuid kordi, arvutasime hinna ümber ühe kuu peale.</p>
+        <p>Lehti luges programm, mis otsis hindu, tunniplaani, proovitrenni, broneerimist ja seda, kas algajaid on mainitud. Üksik leht võis seega valesti kirja saada. 51 klubi hinna vaatasime käsitsi üle. Kui klubi müüb ainult pakette või üksikuid kordi, arvutasime hinna ümber ühe kuu peale.</p>
         <p>Klubide nimesid ega tulemusi me ei avalda.</p>
       </div></details>
       <details><summary>Kõik Eesti numbrid tabelina</summary><div><table>
         <tr><th>Kodulehel on proovitrenn</th><td>31 / 226</td></tr>
         <tr><th>Kodulehel saab online'is broneerida</th><td>79 / 226</td></tr>
+        <tr><th>Kodulehel on mainitud algajaid</th><td>82 / 226</td></tr>
         <tr><th>Kodulehel pole tunniplaani</th><td>99 / 226</td></tr>
         <tr><th>Kodulehel pole hinda</th><td>95 / 226</td></tr>
         <tr><th>Asukohti, millel on alla 20 Google'i arvustuse</th><td>421 / 544</td></tr>
@@ -558,7 +610,7 @@ body:has(#privacy:target) .center { display: none; }
         <p>Nõustajate numbrid tulevad nende endi avalikust jutust oma klientide kohta. Need ei ole teadusuuringud ega käi Eesti kohta. Ühegi nimetatud ettevõttega pole Gym Lead Lab seotud.</p>
         <ul>
           <li><b>42 tundi:</b> Gym Members Now (USA), <a href="https://www.youtube.com/watch?v=CTyvC4mG1yE" rel="noopener">video</a></li>
-          <li><b>12% ja 68%:</b> The Gym Business Coach (USA), <a href="https://www.youtube.com/watch?v=EsAoI151q80&amp;t=475s" rel="noopener">video</a></li>
+          <li><b>Kolm korda päevas, viis päeva:</b> Gym Launch (USA), <a href="https://www.youtube.com/watch?v=LIMt9yh3cLs" rel="noopener">video</a></li>
           <li><b>63%:</b> GSD Show (USA), <a href="https://www.youtube.com/watch?v=gnP5rnT24fQ&amp;t=227s" rel="noopener">video</a></li>
           <li><b>Siht kalkulaatoris:</b> 70% liitujaid on nõustajate soovitatud tase (allikad juhendi viimasel lehel). 40% trenni jõudjaid on meie enda valitud siht, mitte mõõdetud keskmine.</li>
         </ul>
@@ -611,18 +663,27 @@ body:has(#privacy:target) .center { display: none; }
   ['r_enq', 'r_show', 'r_join', 'r_price', 'r_stay'].forEach((id) => $(id).addEventListener('input', calc));
   calc();
 
-  /* the guide is shown only after the email has been accepted */
-  const form = $('guide'), msg = $('g_msg'), btn = form.querySelector('button');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim())) { msg.textContent = 'Selline e-posti aadress ei tundu õige.'; form.email.focus(); return; }
-    form.consent_time.value = new Date().toISOString();
-    form.consent_text.value = form.consent_email.checked ? 'Agreed to: email tips | Shown in Estonian: ' + form.consent_email.parentNode.textContent.trim() : 'Guide only, no marketing consent';
-    btn.disabled = true; msg.textContent = 'Saadan…';
-    fetch('https://formspree.io/f/xljbynza', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then((r) => { if (!r.ok) throw new Error(r.status); form.hidden = true; $('g_done').hidden = false; $('g_done').focus(); })
-      .catch(() => { btn.disabled = false; msg.textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
-  });
+  /* both forms: the thank-you part is shown only after the form service has accepted the entry */
+  const okMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  const okSite = (v) => /^(https?:\/\/)?[^\s\/@]+\.[^\s\/@]{2,}(\/\S*)?$/i.test(v.trim()) || /^@[\w.]{2,}$/.test(v.trim());
+  function wire(id, msgId, doneId, without) {
+    const form = $(id), msg = $(msgId), btn = form.querySelector('button');
+    const bad = (field, text) => { msg.textContent = text; field.setAttribute('aria-invalid', 'true'); field.focus(); };
+    form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.website && !okSite(form.website.value)) return bad(form.website, 'Lisa klubi kodulehe, Instagrami või Facebooki link.');
+      if (!okMail(form.email.value)) return bad(form.email, 'Selline e-posti aadress ei tundu õige.');
+      form.consent_time.value = new Date().toISOString();
+      form.consent_text.value = form.consent_email && form.consent_email.checked ? 'Agreed to: email tips | Shown in Estonian: ' + form.consent_email.parentNode.textContent.trim() : without;
+      btn.disabled = true; msg.textContent = 'Saadan…';
+      fetch('https://formspree.io/f/xljbynza', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then((r) => { if (!r.ok) throw new Error(r.status); form.hidden = true; $(doneId).hidden = false; $(doneId).focus(); })
+        .catch(() => { btn.disabled = false; msg.textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
+    });
+  }
+  wire('review', 'r_msg', 'r_done', 'Club review only, no marketing consent');
+  wire('guide', 'g_msg', 'g_done', 'Guide only, no marketing consent');
 })();
 </script>
 </body>

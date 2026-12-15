@@ -22,16 +22,25 @@
   ['r_enq', 'r_show', 'r_join', 'r_price', 'r_stay'].forEach((id) => $(id).addEventListener('input', calc));
   calc();
 
-  /* the guide is shown only after the email has been accepted */
-  const form = $('guide'), msg = $('g_msg'), btn = form.querySelector('button');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim())) { msg.textContent = 'Selline e-posti aadress ei tundu õige.'; form.email.focus(); return; }
-    form.consent_time.value = new Date().toISOString();
-    form.consent_text.value = form.consent_email.checked ? 'Agreed to: email tips | Shown in Estonian: ' + form.consent_email.parentNode.textContent.trim() : 'Guide only, no marketing consent';
-    btn.disabled = true; msg.textContent = 'Saadan…';
-    fetch('https://formspree.io/f/xljbynza', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-      .then((r) => { if (!r.ok) throw new Error(r.status); form.hidden = true; $('g_done').hidden = false; $('g_done').focus(); })
-      .catch(() => { btn.disabled = false; msg.textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
-  });
+  /* both forms: the thank-you part is shown only after the form service has accepted the entry */
+  const okMail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  const okSite = (v) => /^(https?:\/\/)?[^\s\/@]+\.[^\s\/@]{2,}(\/\S*)?$/i.test(v.trim()) || /^@[\w.]{2,}$/.test(v.trim());
+  function wire(id, msgId, doneId, without) {
+    const form = $(id), msg = $(msgId), btn = form.querySelector('button');
+    const bad = (field, text) => { msg.textContent = text; field.setAttribute('aria-invalid', 'true'); field.focus(); };
+    form.addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (form.website && !okSite(form.website.value)) return bad(form.website, 'Lisa klubi kodulehe, Instagrami või Facebooki link.');
+      if (!okMail(form.email.value)) return bad(form.email, 'Selline e-posti aadress ei tundu õige.');
+      form.consent_time.value = new Date().toISOString();
+      form.consent_text.value = form.consent_email && form.consent_email.checked ? 'Agreed to: email tips | Shown in Estonian: ' + form.consent_email.parentNode.textContent.trim() : without;
+      btn.disabled = true; msg.textContent = 'Saadan…';
+      fetch('https://formspree.io/f/xljbynza', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then((r) => { if (!r.ok) throw new Error(r.status); form.hidden = true; $(doneId).hidden = false; $(doneId).focus(); })
+        .catch(() => { btn.disabled = false; msg.textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
+    });
+  }
+  wire('review', 'r_msg', 'r_done', 'Club review only, no marketing consent');
+  wire('guide', 'g_msg', 'g_done', 'Guide only, no marketing consent');
 })();
