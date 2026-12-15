@@ -22,15 +22,15 @@ S = {
  v6=('Miks liikmesus lõpetati', [('Hind', '43%', 100, 'hi'), ('Ajapuudus', '25%', 58, 'lo'), ('Muutused elus', '25%', 58, 'lo')], 'Küsitlus Suurbritannias, üle 2000 inimese. PureGym, 2026.'),
  nums='Kui kaua liikmena püsitakse?', curve='Mitu liiget sajast on alles', cx=['algus', '3', '6 kuud', '1 aasta', '2 aastat'],
  scp='Panime Euroopa klubiketid ühele skaalale.',
- loy=('Kes püsib üle 18 kuu, jääb aastateks', 'David Lloydi liikmed, kes on käinud üle 18 kuu, püsivad keskmiselt lausa 84 kuud ehk umbes 7 aastat.', 'Kõik liikmed', 'Üle 18 kuu käinud liikmed', 'David Lloydi 2025. aasta aruanne. Kõigi liikmete kuud arvutasime lahkujate osakaalu põhjal.'),
+ loy=('Kes püsib üle 18 kuu, jääb aastateks', 'David Lloydi liikmed, kes on käinud üle 18 kuu, püsivad keskmiselt lausa 84 kuud ehk 7 aastat.', 'Kõik liikmed', 'Üle 18 kuu käinud liikmed', 'David Lloydi 2025. aasta aruanne. Kõigi liikmete kuud arvutasime lahkujate osakaalu põhjal.', '7 aastat'),
  sch='Mitu kuud püsib keskmine liige',
  scl='Aastas lahkub 100 liikme kohta',
  mon='kuud',
  scn={'lf': ('LifeFit', 'Saksamaa'), 'dl': ('David Lloyd', 'Suurbritannia ja Euroopa'), 'bf': ('Basic-Fit', 'Euroopa suurim kett'), 'pg': ('PureGym', 'Suurbritannia'), 'tg': ('The Gym Group', 'Suurbritannia'), 'eu': ('Euroopa klubide keskmine', 'Churnedi andmestik')},
  scs='Basic-Fiti, PureGymi ja The Gym Groupi kuud on nende enda aruannetest. David Lloydi, LifeFiti ja Euroopa keskmise kuud arvutasime lahkujate osakaalu põhjal. Võrdlus on ligikaudne. Andmed aastatest 2025–2026.',
- calc='Mida annab, kui vähem liikmeid lahkub?', calcp='Lahkuvad nii uued kui ka vanad liikmed. Arvuta, kui palju teenib klubi juurde, kui osa neist jääb.',
- sl=('Lahkub liikmeid kuus, uued ja vanad kokku', 'Kuumaks', 'Mitu neist jääks edasi'), price=(62, 20, 200, 1), money="€", loc="et-EE",
- res=('Lisatulu esimesel aastal umbes', 'Liikmeid aasta lõpuks rohkem', 'Lisatulu kuus aasta lõpuks'), rnote='Ligikaudne arvutus, mitte lubadus. Eeldame, et igal kuul jääb edasi sama palju inimesi ja nad maksavad järgmisest kuust kuni aasta lõpuni.',
+ calc='Kui palju on väärt liige, kes jääb?', calcp='Sisesta oma klubi numbrid ja vaata, kui palju raha tuleb juurde, kui kas või mõni lahkuja jääb.',
+ sl=('Mitu liiget kuus lahkub?', 'Kuupileti hind', 'Mitu neist suudad alles hoida?'), price=(62, 20, 200, 1), money="€", loc="et-EE",
+ res=('Aastaga teenid juurde umbes', 'Aasta lõpus on liikmeid rohkem', 'Iga kuu tuleb siis juurde'), rnote='Umbkaudne arvutus, mitte lubadus. Arvestasime, et hoiad iga kuu alles sama palju liikmeid ja nad käivad vähemalt aasta lõpuni.',
  m1="Kuidas me seda uurisime?", m1p=['Vaatasime läbi 20 Euroopa suure klubiketi aastaaruanded, investoriesitlused ja kodulehed. Lisasime avaldatud uuringud selle kohta, miks liikmed lahkuvad. Ise me liikmeid ei küsitlenud.', 'Liikmena püsimise andmed pärinevad Health & Fitness Associationi 2026. aasta raportist: 12,4\xa0miljonit liikmesust 38 riigist, jaanuar 2024 kuni aprill 2026. Kõige rohkem andmeid on Euroopast, kuid need ei kirjelda iga riiki ega klubi.', 'Kõik numbrid on aastatest 2024–2026. Allikad on uurinud erinevaid klubisid, seepärast erinevad ka tulemused. Näiteks Churnedi andmetel lahkub Euroopas esimese aasta jooksul 68 uut liiget sajast. Meie kasutame suurema andmestiku tagasihoidlikumat numbrit.', 'Uuringud näitavad, mis lahkumisega kaasas käib, kuid ei tõesta, et just see lahkumise põhjustas. Osa lahkujaid võis minna lihtsalt teise klubisse.', 'Ketid mõõdavad püsimist erinevalt: ühed kuudes, teised aastas lahkujate osakaaluna. Viisime kõik samale kujule: kui kuus lahkub 5% liikmetest, püsib liige keskmiselt 100 ÷ 5 = 20 kuud. Basic-Fit on avaldanud mõlemad numbrid (umbes 4% kuus ja umbes 24 kuud) ja need lähevad kokku. PureGym ja The Gym Group ei selgita, kuidas nad keskmise arvutavad.'],
  m2="Kust numbrid pärit on?", nohtml="Ühegi nimetatud ettevõttega pole Gym Lead Lab seotud."),
 "en": dict(
@@ -53,7 +53,7 @@ S = {
  v6=('Why people cancelled', [('Cost', '43%', 100, 'hi'), ('Not enough time', '25%', 58, 'lo'), ('Life changed', '25%', 58, 'lo')], 'UK survey of more than 2,000 people. PureGym, 2026.'),
  nums="How long members stay", curve="Members still there out of 100", cx=["start", "3 mo", "6 mo", "1 year", "2 years"],
  scp="We put Europe's gym chains on one scale.",
- loy=('Past 18 months, they stay for years', "David Lloyd members who make it past 18 months stay 84 months on average. That's about 7 years.", 'All members', 'Members past 18 months', 'David Lloyd annual report 2025. We worked out the months for all members from the share who leave.'),
+ loy=('Past 18 months, they stay for years', "David Lloyd members who make it past 18 months stay 84 months on average. That's 7 years.", 'All members', 'Members past 18 months', 'David Lloyd annual report 2025. We worked out the months for all members from the share who leave.', '7 years'),
  sch='Months the average member stays',
  scl='Leavers a year per 100 members',
  mon='months',
@@ -84,7 +84,7 @@ S = {
  v6=('Miért mondták le', [('Ár', '43%', 100, 'hi'), ('Nem volt idő', '25%', 58, 'lo'), ('Megváltozott az élete', '25%', 58, 'lo')], 'Több mint 2000 fős brit felmérés. PureGym, 2026.'),
  nums="Meddig maradnak a tagok", curve="Száz tagból ennyien vannak még ott", cx=["kezdés", "3 hó", "6 hó", "1 év", "2 év"],
  scp='Egy skálára tettük az európai edzőteremláncokat.',
- loy=('Aki 18 hónapnál tovább marad, évekig marad', 'A David Lloyd tagjai közül azok, akik túljutnak a 18. hónapon, átlagosan 84 hónapig maradnak. Ez nagyjából 7 év.', 'Összes tag', '18 hónapnál régebbi tagok', 'David Lloyd, 2025-ös éves jelentés. Az összes tag hónapjait a távozók arányából számoltuk ki.'),
+ loy=('Aki 18 hónapnál tovább marad, évekig marad', 'A David Lloyd tagjai közül azok, akik túljutnak a 18. hónapon, átlagosan 84 hónapig maradnak. Ez 7 év.', 'Összes tag', '18 hónapnál régebbi tagok', 'David Lloyd, 2025-ös éves jelentés. Az összes tag hónapjait a távozók arányából számoltuk ki.', '7 év'),
  sch='Ennyi hónapig marad egy átlagos tag',
  scl='100 tagból évente távozik',
  mon='hónap',
@@ -192,7 +192,7 @@ def body(l, founder):
         <div class="viz"><div class="sc-h"><b>{s['sch']}</b><span>{s['scl']}</span></div><ol class="sc" id="sc">{scale(s)}</ol><p class="src">{s['scs']}</p></div>
         <div class="viz loyal"><div><h3>{s['loy'][0]}</h3><p>{s['loy'][1]}</p></div>
           <div class="hb"><div class="r"><div class="l"><span>{s['loy'][2]}</span><b>35 {s['mon']}</b></div><div class="t"><i class="lo" style="width:41.9%"></i></div></div>
-          <div class="r"><div class="l"><span>{s['loy'][3]}</span><b>84 {s['mon']}</b></div><div class="t"><i class="hi" style="width:100%"></i></div></div><p class="src">{s['loy'][4]}</p></div></div>
+          <div class="r"><div class="l"><span>{s['loy'][3]}</span><b>{s['loy'][5]}</b></div><div class="t"><i class="hi" style="width:100%"></i></div></div><p class="src">{s['loy'][4]}</p></div></div>
       </div>
     </div>
     <div class="nums">

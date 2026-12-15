@@ -93,7 +93,7 @@ button:hover { filter: brightness(1.05); }
 /* privacy view */
 #privacy { display: none; }
 #privacy:target { display: block; }
-body:has(#privacy:target) .center { display: none; }
+body:has(#privacy:target) .center, body:has(#privacy:target) .reads { display: none; }
 .legal { max-width: 680px; margin: 0 auto; padding-block: 40px; }
 .legal h2 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -.03em; font-weight: 600; }
 .legal h3 { margin: 22px 0 6px; font-size: 1.05rem; font-weight: 600; }
@@ -209,6 +209,21 @@ body:has(#privacy:target) .center { display: none; }
 /* the second study's card: line chart; text and button stay on the left on every card */
 .f-viz .curve { display: block; width: 100%; }
 @media (max-width: 720px) { .feature.line .f-viz { max-width: none; } }
+
+/* landing page: what we do, then two studies below the sign-up */
+.center .box { max-width: 760px; }
+.center .pitch { max-width: 50ch; text-wrap: balance; }
+.reads { width: 100%; max-width: 860px; margin: 0 auto; padding-block: clamp(16px, 4vh, 40px) clamp(48px, 9vh, 88px); display: grid; gap: 20px; }
+.reads > h2 { margin: 0; text-align: center; font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.reads-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.read { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; align-content: start; text-decoration: none; color: inherit; transition: border-color .2s; }
+.read:hover { border-color: rgba(198,244,50,.55); }
+.read .n { font-size: 2.1rem; font-weight: 600; letter-spacing: -.04em; line-height: 1; color: var(--signal); }
+.read .w { font-size: .88rem; line-height: 1.35; color: var(--slate); }
+.read h3 { grid-column: 1 / -1; margin: 0; font-size: 1.12rem; line-height: 1.3; font-weight: 600; color: var(--paper); text-wrap: pretty; }
+.read h3 span { color: var(--signal); }
+@media (max-width: 640px) { .reads-g { grid-template-columns: minmax(0, 1fr); } }
+.center h1 span { display: inline-block; }
 /* visual study page */
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; background: var(--signal); transform: scaleX(0); transform-origin: 0 0; }
 .study { position: relative; z-index: 1; width: 100%; max-width: 1040px; margin: 0 auto; display: grid; gap: clamp(88px, 14vw, 168px); padding-block: clamp(40px, 8vh, 88px) 80px; }
@@ -404,9 +419,9 @@ body:has(#privacy:target) .center { display: none; }
       <p class="s-lead">We put Europe's gym chains on one scale.</p>
       <div class="scale">
         <div class="viz"><div class="sc-h"><b>Months the average member stays</b><span>Leavers a year per 100 members</span></div><ol class="sc" id="sc"><li><span class="nm">LifeFit<small>Germany</small></span><span class="tr"><i style="width:100.0%"></i></span><b>36 months</b><span class="lv">34</span></li><li><span class="nm">David Lloyd<small>UK and Europe</small></span><span class="tr"><i style="width:99.1%"></i></span><b>35 months</b><span class="lv">34</span></li><li><span class="nm">Basic-Fit<small>Europe's largest chain</small></span><span class="tr"><i style="width:67.6%"></i></span><b>24 months</b><span class="lv">50</span></li><li><span class="nm">PureGym<small>UK</small></span><span class="tr"><i style="width:56.3%"></i></span><b>20 months</b><span class="lv">60</span></li><li><span class="nm">The Gym Group<small>UK</small></span><span class="tr"><i style="width:52.1%"></i></span><b>18.5 months</b><span class="lv">65</span></li><li><span class="nm">Average European gym<small>Churned dataset</small></span><span class="tr"><i style="width:33.5%"></i></span><b>12 months</b><span class="lv">101</span></li></ol><p class="src">The months for Basic-Fit, PureGym and The Gym Group come from their own reports. For David Lloyd, LifeFit and the European average we worked them out from the share who leave. The comparison is approximate. Data from 2025–2026.</p></div>
-        <div class="viz loyal"><div><h3>Past 18 months, they stay for years</h3><p>David Lloyd members who make it past 18 months stay 84 months on average. That's about 7 years.</p></div>
+        <div class="viz loyal"><div><h3>Past 18 months, they stay for years</h3><p>David Lloyd members who make it past 18 months stay 84 months on average. That's 7 years.</p></div>
           <div class="hb"><div class="r"><div class="l"><span>All members</span><b>35 months</b></div><div class="t"><i class="lo" style="width:41.9%"></i></div></div>
-          <div class="r"><div class="l"><span>Members past 18 months</span><b>84 months</b></div><div class="t"><i class="hi" style="width:100%"></i></div></div><p class="src">David Lloyd annual report 2025. We worked out the months for all members from the share who leave.</p></div></div>
+          <div class="r"><div class="l"><span>Members past 18 months</span><b>7 years</b></div><div class="t"><i class="hi" style="width:100%"></i></div></div><p class="src">David Lloyd annual report 2025. We worked out the months for all members from the share who leave.</p></div></div>
       </div>
     </div>
     <div class="nums">

@@ -93,7 +93,7 @@ button:hover { filter: brightness(1.05); }
 /* privacy view */
 #privacy { display: none; }
 #privacy:target { display: block; }
-body:has(#privacy:target) .center { display: none; }
+body:has(#privacy:target) .center, body:has(#privacy:target) .reads { display: none; }
 .legal { max-width: 680px; margin: 0 auto; padding-block: 40px; }
 .legal h2 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -.03em; font-weight: 600; }
 .legal h3 { margin: 22px 0 6px; font-size: 1.05rem; font-weight: 600; }
@@ -209,6 +209,21 @@ body:has(#privacy:target) .center { display: none; }
 /* the second study's card: line chart; text and button stay on the left on every card */
 .f-viz .curve { display: block; width: 100%; }
 @media (max-width: 720px) { .feature.line .f-viz { max-width: none; } }
+
+/* landing page: what we do, then two studies below the sign-up */
+.center .box { max-width: 760px; }
+.center .pitch { max-width: 50ch; text-wrap: balance; }
+.reads { width: 100%; max-width: 860px; margin: 0 auto; padding-block: clamp(16px, 4vh, 40px) clamp(48px, 9vh, 88px); display: grid; gap: 20px; }
+.reads > h2 { margin: 0; text-align: center; font-size: 1.1rem; font-weight: 600; color: var(--text); }
+.reads-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.read { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: center; align-content: start; text-decoration: none; color: inherit; transition: border-color .2s; }
+.read:hover { border-color: rgba(198,244,50,.55); }
+.read .n { font-size: 2.1rem; font-weight: 600; letter-spacing: -.04em; line-height: 1; color: var(--signal); }
+.read .w { font-size: .88rem; line-height: 1.35; color: var(--slate); }
+.read h3 { grid-column: 1 / -1; margin: 0; font-size: 1.12rem; line-height: 1.3; font-weight: 600; color: var(--paper); text-wrap: pretty; }
+.read h3 span { color: var(--signal); }
+@media (max-width: 640px) { .reads-g { grid-template-columns: minmax(0, 1fr); } }
+.center h1 span { display: inline-block; }
 </style>
 </head>
 <body>
@@ -225,7 +240,8 @@ body:has(#privacy:target) .center { display: none; }
 
   <main class="center" id="top">
     <div class="box">
-      <h1>Iratkozz fel <span>a várólistára</span></h1>
+      <h1>Segítünk, hogy <span>több tagja legyen az edzőtermednek</span></h1>
+      <p class="pitch">Hogy az érdeklődők eljussanak az első edzésre, és tagok legyenek. Iratkozz fel a várólistára, és írunk, amikor új termeket fogadunk.</p>
       <form id="waitlist" novalidate>
         <label class="sr" for="email">Az e-mail-címed</label>
         <div class="row">
@@ -243,6 +259,10 @@ body:has(#privacy:target) .center { display: none; }
       <div class="done" id="done" role="status" hidden><b>Rajta vagy a listán!</b><span>Írunk, amikor új termeket fogadunk.</span></div>
     </div>
   </main>
+  <section class="reads" aria-labelledby="reads-title">
+    <h2 id="reads-title">Kutatások, amelyek segíthetnek</h2>
+    <div class="reads-g"><a class="card read" href="/hu/kutatasok/"><span class="n">92%</span><span class="w">a budapesti edzőtermi weboldalaknak 3 másodpercnél tovább tölt be</span><h3>Megmértük a budapesti edzőtermek weboldalait <span aria-hidden="true">→</span></h3></a><a class="card read" href="/hu/kutatasok/miert-hagyjak-abba-az-edzest/"><span class="n">46%</span><span class="w">a tagoknak egy éven belül elmegy</span><h3>Miért hagyják abba az emberek az edzést? <span aria-hidden="true">→</span></h3></a></div>
+  </section>
   <section id="privacy" aria-labelledby="privacy-title">
     <div class="legal">
       <h2 id="privacy-title">Adatkezelési tájékoztató</h2>

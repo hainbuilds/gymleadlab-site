@@ -25,7 +25,9 @@ T = {
   locale="et_EE", title="Rohkem liikmeid sinu klubisse | Gym Lead Lab",
   desc="Aitame spordiklubidel ja stuudiotel huvilistest liikmeid teha. Liitu ootenimekirjaga.",
   mission_nav="Missioon", studies_nav="Uuringud", menu="Menüü",
-  h1="Liitu <span>ootenimekirjaga</span>",
+  h1="Aitame spordiklubidel <span>rohkem liikmeid saada</span>",
+  pitch="Et huviline jõuaks päriselt trenni ja temast saaks liige. Liitu ootenimekirjaga ja kirjutame sulle, kui võtame uusi klubisid juurde.",
+  reads="Uuringud, millest võib abi olla",
   email="E-posti aadress", btn="Liitu ootenimekirjaga", join="Liitun",
   fine='Kirjutame ainult ootenimekirja asjus. Loobuda saad igal ajal. <a href="#privacy">Privaatsus</a>',
   done="Oled nimekirjas!", done2="Kirjutame sulle, kui võtame uusi klubisid juurde.",
@@ -51,7 +53,9 @@ T = {
   locale="en_GB", title="More members for your gym | Gym Lead Lab",
   desc="We help gyms and studios turn interested people into members. Join the waitlist.",
   mission_nav="Mission", studies_nav="Studies", menu="Menu",
-  h1="Join <span>the waitlist</span>",
+  h1="We help gyms <span>get more members</span>",
+  pitch="So people who are curious about your gym come in and become members. Join the waitlist and we'll email you when we take on new gyms.",
+  reads="Research that might help you",
   email="Your email address", btn="Join the waitlist", join="Join",
   fine='We\'ll only email you about the waitlist. You can leave at any time. <a href="#privacy">Privacy</a>',
   done="You're on the waitlist!", done2="We'll email you when we open for new gyms.",
@@ -76,8 +80,9 @@ T = {
   locale="hu_HU", title="Több tag az edzőtermedbe | Gym Lead Lab",
   desc="Segítünk az edzőtermeknek és stúdióknak, hogy az érdeklődőkből tagok legyenek. Iratkozz fel a várólistára.",
   mission_nav="Küldetés", studies_nav="Kutatások", menu="Menü",
-  h1="Iratkozz fel <span>a várólistára</span>",
-  email="Az e-mail-címed", btn="Feliratkozom a várólistára", join="Feliratkozom",
+  h1="Segítünk, hogy <span>több tagja legyen az edzőtermednek</span>",
+  pitch="Hogy az érdeklődők eljussanak az első edzésre, és tagok legyenek. Iratkozz fel a várólistára, és írunk, amikor új termeket fogadunk.",
+  reads="Kutatások, amelyek segíthetnek",  email="Az e-mail-címed", btn="Feliratkozom a várólistára", join="Feliratkozom",
   fine='Csak a várólistával kapcsolatban írunk. Bármikor leiratkozhatsz. <a href="#privacy">Adatvédelem</a>',
   done="Rajta vagy a listán!", done2="Írunk, amikor új termeket fogadunk.",
   js=dict(bad="Kérjük, adj meg egy érvényes e-mail-címet.", sending="Küldés…", error="Valami hiba történt, és az adataid nem érkeztek meg. Próbáld újra, vagy írj a hain.sarg@gmail.com címre."),
@@ -211,12 +216,30 @@ FORM_JS = """<script>
 </script>
 """
 
+# two small study cards below the sign-up: number, what it means, title, link
+READS = {
+ "et": [("14%", "Eesti klubide kodulehtedest on proovitrenn", "6 peamist põhjust, miks huvilised spordiklubisse ei jõua", STUDY_ET),
+        ("46%", "liikmetest lahkub esimese aasta jooksul", None, None)],
+ "en": [("249", "expert videos behind this free guide", "6 reasons people skip your gym, and how to fix them", KIT["en"]),
+        ("46%", "of members leave within their first year", None, None)],
+ "hu": [("92%", "a budapesti edzőtermi weboldalaknak 3 másodpercnél tovább tölt be", "Megmértük a budapesti edzőtermek weboldalait", STUDIES["hu"]),
+        ("46%", "a tagoknak egy éven belül elmegy", None, None)],
+}
+
+def reads(l):
+    out = []
+    for n, what, title, url in READS[l]:
+        title, url = title or study_stop.S[l]["title"], url or STOP[l]
+        out.append(f'<a class="card read" href="{url}"><span class="n">{n}</span><span class="w">{what}</span><h3>{title} <span aria-hidden="true">→</span></h3></a>')
+    return "".join(out)
+
 def home(l):
     t = T[l]
     body = f"""
   <main class="center" id="top">
     <div class="box">
       <h1>{t['h1']}</h1>
+      <p class="pitch">{t['pitch']}</p>
       <form id="waitlist" novalidate>
         <label class="sr" for="email">{t['email']}</label>
         <div class="row">
@@ -234,6 +257,10 @@ def home(l):
       <div class="done" id="done" role="status" hidden><b>{t['done']}</b><span>{t['done2']}</span></div>
     </div>
   </main>
+  <section class="reads" aria-labelledby="reads-title">
+    <h2 id="reads-title">{t['reads']}</h2>
+    <div class="reads-g">{reads(l)}</div>
+  </section>
   <section id="privacy" aria-labelledby="privacy-title">
     <div class="legal">
       {t['legal']}
