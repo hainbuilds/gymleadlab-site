@@ -271,7 +271,7 @@ def study_et():
     prices = [("alla 20 €", 6), ("20–39 €", 20), ("40–59 €", 26), ("60–79 €", 20), ("80–99 €", 21), ("100–119 €", 12), ("120 € ja rohkem", 10)]
     cols = "".join(f'<div role="img" aria-label="{k}: {n} klubi" title="{k}: {n} klubi"><b>{n}</b><i style="height:{n * 6.5:g}px"></i></div>' for k, n in prices)
     rows = "\n        ".join(f"<tr><th>Kuuhind {k}</th><td>{n} / 115</td></tr>" for k, n in prices)
-    body = (ROOT / "tools/study_et.html").read_text(encoding="utf-8").replace("{{DOTS}}", dots(14)).replace("{{COLS}}", cols).replace("{{ROWS}}", rows).replace("{{FOUNDER}}", founder("et"))
+    body = (ROOT / "tools/study_et.html").read_text(encoding="utf-8").replace("{{DOTS}}", dots(14)).replace("{{COLS}}", cols).replace("{{ROWS}}", rows).replace("{{FOUNDER}}", founder("et", FIRST_STORY))
     title, desc = "6 peamist põhjust, miks huvilised spordiklubisse ei jõua | Gym Lead Lab", "Kuus kohta, kus huviline enne esimest trenni kaob, ja mida sellega teha. Uurisime 226 Eesti spordiklubi kodulehte."
     schema = {"@context": "https://schema.org", "@type": "Article", "headline": "6 peamist põhjust, miks huvilised spordiklubisse ei jõua", "inLanguage": "et", "datePublished": "2026-12-15",
               "author": {"@type": "Person", "name": "Hain Särg"}, "publisher": {"@type": "Organization", "name": "Gym Lead Lab"}}
@@ -294,8 +294,22 @@ FOUNDER = {
   last="Szeretnél több tagot az edzőtermedbe?", sub="Iratkozz fel a várólistára, és írunk, amikor új termeket fogadunk."),
 }
 
-def founder(l):
-    f = FOUNDER[l]
+# the second study (why people stop) tells Hain's own story about weekly meetings instead
+STOP_STORY = {
+ "et": dict(h="Lihtsam on jätkata, kui keegi sind ootab",
+  p="Juhtisin Ameerikas tiime ja koolitasin tudengeid. Õpetasin neile kasulikke oskusi ja aitasin neil inimesena kasvada. Märkasin, et kõige rohkem aitasid head iganädalased kohtumised. Kui keegi sind igal nädalal ootab, püsib huvi alles, õppimisest saab harjumus ja pooleli jätta on palju raskem. Usun, et trenniga on samamoodi."),
+ "en": dict(h="It's easier to keep going when someone expects you",
+  p="I used to lead teams in America, training college students in good skills and character. What I noticed is how much a good weekly meeting mattered. When someone expected them every week, it was much easier for them to stay in the program, stay interested and make learning a habit. I believe the gym works the same way."),
+ "hu": dict(h="Könnyebb folytatni, ha valaki számít rád",
+  p="Amerikában csapatokat vezettem, és egyetemistákat képeztem: hasznos készségeket tanítottam nekik, és segítettem, hogy emberileg is fejlődjenek. Azt vettem észre, hogy a jó heti találkozók segítettek a legtöbbet. Ha valaki minden héten számított rájuk, könnyebben maradtak a programban, megmaradt az érdeklődésük, és szokásukká vált a tanulás. Hiszem, hogy az edzéssel is így van."),
+}
+
+# the first study (why people never reach the gym, Estonian only) tells his sales story
+FIRST_STORY = dict(h="Müüma õppisin uksest uksele käies",
+  p="Müügiga olen tegelenud kaheksa aastat. Viis suve, neist kolm Alaskal, müüsin Ameerikas uksest uksele õppematerjale. Seal sain selgeks, et pealekäimisest pole kasu. Tuleb küsida, kuulata ja teha järgmine samm lihtsaks. Spordiklubis on samamoodi: inimene tahab alustada, aga keegi peab teda esimese sammuga aitama.")
+
+def founder(l, story=None):
+    f = {**FOUNDER[l], **(story or {})}
     return f"""<section class="card founder" aria-labelledby="founder-title">
       <img src="/mission/hain-portrait.png" width="250" height="298" alt="Hain Särg, {f['role']}" loading="lazy">
       <div>
@@ -315,7 +329,7 @@ def study_stop_page(l):
     s = study_stop.S[l]
     schema = {"@context": "https://schema.org", "@type": "Article", "headline": s["title"], "inLanguage": l, "datePublished": "2026-12-15",
               "author": {"@type": "Person", "name": "Hain Särg"}, "publisher": {"@type": "Organization", "name": "Gym Lead Lab"}}
-    return page(l, STOP, s["title"] + " | Gym Lead Lab", s["desc"], study_stop.body(l, founder(l)), current="studies", schema=schema, image=STOP[l] + "og.png",
+    return page(l, STOP, s["title"] + " | Gym Lead Lab", s["desc"], study_stop.body(l, founder(l, STOP_STORY[l])), current="studies", schema=schema, image=STOP[l] + "og.png",
                 css=(ROOT / "tools/study_et.css").read_text(encoding="utf-8") + study_stop.CSS, script=study_stop.script(l))
 
 def stop_card(l):
