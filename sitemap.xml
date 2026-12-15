@@ -37,6 +37,24 @@
     <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/"/>
   </url>
   <url>
+    <loc>https://gymleadlab.eu/uuringud/miks-trennis-kaimine-lopetatakse/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/uuringud/miks-trennis-kaimine-lopetatakse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/studies/why-people-stop-going-to-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/miert-hagyjak-abba-az-edzest/"/>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/en/studies/why-people-stop-going-to-the-gym/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/uuringud/miks-trennis-kaimine-lopetatakse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/studies/why-people-stop-going-to-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/miert-hagyjak-abba-az-edzest/"/>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/hu/kutatasok/miert-hagyjak-abba-az-edzest/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/uuringud/miks-trennis-kaimine-lopetatakse/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/studies/why-people-stop-going-to-the-gym/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/miert-hagyjak-abba-az-edzest/"/>
+  </url>
+  <url>
     <loc>https://gymleadlab.eu/uuringud/miks-huvilised-ei-joua/</loc>
   </url>
   <url>

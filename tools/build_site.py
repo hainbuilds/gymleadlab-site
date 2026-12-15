@@ -12,6 +12,11 @@ NAMES = {"et": "Eesti", "en": "English", "hu": "Magyar"}
 HOME = {"et": "/", "en": "/en/", "hu": "/hu/"}
 STUDIES = {"et": "/uuringud/", "en": "/en/studies/", "hu": "/hu/kutatasok/"}
 MISSION = {l: f"/mission/?lang={l}" for l in LANGS}
+import sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.dont_write_bytecode = True
+import study_stop
+STOP = study_stop.PATHS
 STUDY_ET = "/uuringud/miks-huvilised-ei-joua/"
 KIT = {l: f"/kit/{l}/" for l in LANGS}
 
@@ -306,6 +311,20 @@ def founder(l):
       <a class="cta" href="{HOME[l]}">{T[l]['btn']}</a>
     </section>"""
 
+def study_stop_page(l):
+    s = study_stop.S[l]
+    schema = {"@context": "https://schema.org", "@type": "Article", "headline": s["title"], "inLanguage": l, "datePublished": "2026-12-15",
+              "author": {"@type": "Person", "name": "Hain Särg"}, "publisher": {"@type": "Organization", "name": "Gym Lead Lab"}}
+    return page(l, STOP, s["title"] + " | Gym Lead Lab", s["desc"], study_stop.body(l, dots, founder(l)), current="studies", schema=schema, image=STOP[l] + "og.png",
+                css=(ROOT / "tools/study_et.css").read_text(encoding="utf-8") + study_stop.CSS, script=study_stop.script(l))
+
+def stop_card(l):
+    s = study_stop.S[l]
+    return f"""<a class="card feature" href="{STOP[l]}">
+      <div><span class="g-eyebrow">{s['eye']}</span><h2>{s['title']}</h2><p>{s['card']}</p><span class="g-btn">{s['go']}</span></div>
+      <div class="f-viz" aria-hidden="true"><div class="dots">{dots(study_stop.LEAVE)}</div><p>{s['cap'][0]} {s['cap'][1].rstrip('.')}</p></div>
+    </a>"""
+
 def studies(l):
     t = T[l]
     stats = "".join(f'<div class="card"><b>{n}</b><span>{s}</span></div>' for n, s in t["stats"])
@@ -313,10 +332,11 @@ def studies(l):
     if t["how"]:
         method = f'<details class="how"><summary>{t["how"]}</summary>{method}</details>'
     if l == "et":
-        content = f"""<a class="card feature" href="{STUDY_ET}">
+        content = f"""<div class="lib"><a class="card feature" href="{STUDY_ET}">
       <div><span class="g-eyebrow">{t['r_eyebrow']}</span><h2>6 peamist põhjust, miks huvilised spordiklubisse ei jõua</h2><p>Kuus kohta, kus inimene enne esimest trenni kaob, ja mida sellega teha. 226 kodulehte, hinnad ja kalkulaator.</p><span class="g-btn">Vaata uuringut →</span></div>
       <div class="f-viz" aria-hidden="true"><div class="dots">{dots(14)}</div><p>14 kodulehel sajast on proovitrenn kirjas</p></div>
-    </a>"""
+    </a>
+    {stop_card(l)}</div>"""
     else:
         content = f"""<section class="sec" aria-labelledby="study-title">
       <p class="eyebrow">{t['r_eyebrow']}</p>
@@ -325,6 +345,7 @@ def studies(l):
       <div class="stats">{stats}</div>
       {method}
     </section>
+    {stop_card(l)}
     {guide_card(l)}"""
     body = f"""
   <main class="more" id="top">
@@ -343,6 +364,7 @@ def write(url, text):
 for l in LANGS:
     write(HOME[l], home(l))
     write(STUDIES[l], studies(l))
+    write(STOP[l], study_stop_page(l))
 
 write(STUDY_ET, study_et())
 
@@ -376,6 +398,6 @@ put_switch("mission/index.html", LANGS[0], {l: f"?lang={l}" for l in LANGS}, dat
 def entry(url, paths=None):
     alt = "".join(f'\n    <xhtml:link rel="alternate" hreflang="{l}" href="{BASE}{paths[l]}"/>' for l in LANGS) if paths else ""
     return f"  <url>\n    <loc>{BASE}{url}</loc>{alt}\n  </url>\n"
-urls = "".join(entry(p[l], p) for p in (HOME, STUDIES) for l in LANGS) + entry(STUDY_ET) + entry("/mission/") + "".join(entry(KIT[l]) for l in LANGS)
+urls = "".join(entry(p[l], p) for p in (HOME, STUDIES, STOP) for l in LANGS) + entry(STUDY_ET) + entry("/mission/") + "".join(entry(KIT[l]) for l in LANGS)
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8")
 print("built: home and studies in", ", ".join(LANGS), "+ /et/ redirect, switchers, sitemap")
