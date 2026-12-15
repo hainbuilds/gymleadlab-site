@@ -206,10 +206,9 @@ body:has(#privacy:target) .center { display: none; }
 @media (max-width: 720px) { .card.founder { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 22px; } .founder img { width: 220px; height: auto; margin: 0 auto; } .founder > div { padding: 18px 0 26px; } }
 
 .lib { display: grid; gap: 28px; }
-/* the second study's card: picture on the left */
+/* the second study's card: line chart; text and button stay on the left on every card */
 .f-viz .curve { display: block; width: 100%; }
-@media (min-width: 721px) { .feature.flip { grid-template-columns: .9fr 1.1fr; } .feature.flip .f-viz { order: -1; } }
-@media (max-width: 720px) { .feature.flip .f-viz { max-width: none; } }
+@media (max-width: 720px) { .feature.line .f-viz { max-width: none; } }
 </style>
 </head>
 <body>

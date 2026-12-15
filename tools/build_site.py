@@ -320,7 +320,7 @@ def study_stop_page(l):
 
 def stop_card(l):
     s = study_stop.S[l]
-    return f"""<a class="card feature flip" href="{STOP[l]}">
+    return f"""<a class="card feature line" href="{STOP[l]}">
       <div><span class="g-eyebrow">{s['eye']}</span><h2>{s['title']}</h2><p>{s['card']}</p><span class="g-btn">{s['go']}</span></div>
       <div class="f-viz" aria-hidden="true">{study_stop.curve_svg(l)}<p>{s['cap'][0]} {s['cap'][1].rstrip('.')}</p></div>
     </a>"""
