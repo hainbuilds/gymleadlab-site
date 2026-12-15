@@ -315,14 +315,14 @@ def study_stop_page(l):
     s = study_stop.S[l]
     schema = {"@context": "https://schema.org", "@type": "Article", "headline": s["title"], "inLanguage": l, "datePublished": "2026-12-15",
               "author": {"@type": "Person", "name": "Hain Särg"}, "publisher": {"@type": "Organization", "name": "Gym Lead Lab"}}
-    return page(l, STOP, s["title"] + " | Gym Lead Lab", s["desc"], study_stop.body(l, dots, founder(l)), current="studies", schema=schema, image=STOP[l] + "og.png",
+    return page(l, STOP, s["title"] + " | Gym Lead Lab", s["desc"], study_stop.body(l, founder(l)), current="studies", schema=schema, image=STOP[l] + "og.png",
                 css=(ROOT / "tools/study_et.css").read_text(encoding="utf-8") + study_stop.CSS, script=study_stop.script(l))
 
 def stop_card(l):
     s = study_stop.S[l]
-    return f"""<a class="card feature" href="{STOP[l]}">
+    return f"""<a class="card feature flip" href="{STOP[l]}">
       <div><span class="g-eyebrow">{s['eye']}</span><h2>{s['title']}</h2><p>{s['card']}</p><span class="g-btn">{s['go']}</span></div>
-      <div class="f-viz" aria-hidden="true"><div class="dots">{dots(study_stop.LEAVE)}</div><p>{s['cap'][0]} {s['cap'][1].rstrip('.')}</p></div>
+      <div class="f-viz" aria-hidden="true">{study_stop.curve_svg(l)}<p>{s['cap'][0]} {s['cap'][1].rstrip('.')}</p></div>
     </a>"""
 
 def studies(l):

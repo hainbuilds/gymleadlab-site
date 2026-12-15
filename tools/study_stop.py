@@ -1,6 +1,5 @@
 """Second study: why people stop going to the gym. Europe study, so it exists in all three languages."""
 PATHS = {"et": "/uuringud/miks-trennis-kaimine-lopetatakse/", "en": "/en/studies/why-people-stop-going-to-the-gym/", "hu": "/hu/kutatasok/miert-hagyjak-abba-az-edzest/"}
-LEAVE = 48  # 100 - 51.9, White Report
 
 S = {
 "et": dict(
@@ -21,8 +20,8 @@ S = {
  v4=("Treeneri paar sõna liikmega", [("Peab oluliseks", "ligi 90%", 90, "lo"), ("Sai viimasel korral", "37%", 37, "hi")], "10 062 liiget ligi 200 Briti klubist. TRP 10 000, 2013."),
  v5=("Kui tõenäoliselt loobutakse", [("Trenn on mõnus", "1×", 43.5, "lo"), ("Trenn ei ole mõnus", "2,3×", 100, "hi")], "Liikmed, kes tulid trenni mõnu pärast. TRP 10 000, 2013."),
  v6=("Pidev järjekord ja treener, kes ei räägi", "üle 2×", "tõenäolisem, et liige loobub, kui siis, kui järjekordi pole ja treener räägib temaga regulaarselt.", "TRP 10 000, 2013."),
- nums="Kui kauaks liikmed jäävad", curve="Nelja aasta pärast on sajast alles kümme", cx=["alguses", "1 aasta", "2 aastat", "3 aastat", "4 aastat"], cu="liiget",
- csrc="Mitu liiget sajast on alles. 342 759 Briti klubiliikme andmed, 2009–2012.",
+ nums="Kui kauaks liikmed jäävad", curve="Nelja aasta pärast on sajast alles kümme", cx=["alguses", "1 aasta", "2 aastat", "3 aastat", "4 aastat"],
+ age=("Nooremad lähevad kiiremini", [("16–24-aastased", "50%", 50, ""), ("Üle 55-aastased", "66%", 66, "")], "Kui suur osa liikmetest on aasta pärast alles. 342 759 Briti klubiliikme andmed, 2009–2012."),
  chains="Suured ketid täna", crow=[("Basic-Fit", "keskmine liige jääb", "24 kuud"), ("PureGym", "keskmine liige jääb", "20 kuud"), ("David Lloyd", "aastaga lahkub", "34%"), ("LifeFit", "aastaga lahkub", "34%")], chsrc="Kettide enda aruanded, 2025–2026. Igaüks mõõdab veidi isemoodi.",
  calc="Mida annab paar kuud kauem?", calcp="Uut liiget on raske leida. Vaata, palju toob klubile see, kui olemasolevad jäävad natuke kauemaks.",
  sl=("Uusi liikmeid kuus", "Kuupileti hind", "Mitu kuud kauem jäävad"), price=(62, 20, 200, 1), money="€", loc="et-EE",
@@ -47,8 +46,8 @@ S = {
  v4=("A few words from a trainer", [("Members who value it", "nearly 90%", 90, "lo"), ("Got it on their last visit", "37%", 37, "hi")], "10,062 members of nearly 200 UK clubs. TRP 10,000, 2013."),
  v5=("How likely members are to cancel", [("Enjoys training", "1×", 43.5, "lo"), ("Doesn't enjoy it", "2.3×", 100, "hi")], "Members who came for the enjoyment. TRP 10,000, 2013."),
  v6=("Constant queues and a trainer who doesn't talk", "over 2×", "more likely to cancel than members who don't queue and whose trainer talks to them regularly.", "TRP 10,000, 2013."),
- nums="How long members stay", curve="After four years, ten in a hundred are left", cx=["start", "1 year", "2 years", "3 years", "4 years"], cu="members",
- csrc="Members still there, out of 100. Records of 342,759 UK gym members, 2009–2012.",
+ nums="How long members stay", curve="After four years, ten in a hundred are left", cx=["start", "1 year", "2 years", "3 years", "4 years"],
+ age=("Younger members leave sooner", [("Aged 16–24", "50%", 50, ""), ("Over 55", "66%", 66, "")], "Share of members still there after a year. Records of 342,759 UK gym members, 2009–2012."),
  chains="The big chains today", crow=[("Basic-Fit", "average member stays", "24 months"), ("PureGym", "average member stays", "20 months"), ("David Lloyd", "leave in a year", "34%"), ("LifeFit", "leave in a year", "34%")], chsrc="The chains' own reports, 2025–2026. Each measures it slightly differently.",
  calc="What are a few more months worth?", calcp="New members are hard to find. See what it brings in when the ones you have stay a little longer.",
  sl=("New members a month", "Monthly price", "Extra months they stay"), price=(50, 15, 200, 1), money="€", loc="en-IE",
@@ -73,8 +72,8 @@ S = {
  v4=("Pár szó az edzőtől", [("Fontosnak tartja", "közel 90%", 90, "lo"), ("Legutóbb megkapta", "37%", 37, "hi")], "10 062 tag közel 200 brit klubból. TRP 10 000, 2013."),
  v5=("Mekkora eséllyel mondják le", [("Élvezi az edzést", "1×", 43.5, "lo"), ("Nem élvezi", "2,3×", 100, "hi")], "Olyan tagok, akik a mozgás öröméért jöttek. TRP 10 000, 2013."),
  v6=("Állandó sorban állás, és az edző sem szól hozzájuk", "több mint 2×", "akkora eséllyel mondják le, mint azok, akiknek nem kell várniuk, és akikkel az edző rendszeresen beszélget.", "TRP 10 000, 2013."),
- nums="Meddig maradnak a tagok", curve="Négy év után százból tízen maradnak", cx=["kezdés", "1 év", "2 év", "3 év", "4 év"], cu="tag",
- csrc="Száz tagból ennyien maradtak. 342 759 brit klubtag adatai, 2009–2012.",
+ nums="Meddig maradnak a tagok", curve="Négy év után százból tízen maradnak", cx=["kezdés", "1 év", "2 év", "3 év", "4 év"],
+ age=("A fiatalabbak hamarabb elmennek", [("16–24 évesek", "50%", 50, ""), ("55 év felettiek", "66%", 66, "")], "A tagok ekkora része van még ott egy év után. 342 759 brit klubtag adatai, 2009–2012."),
  chains="A nagy láncok ma", crow=[("Basic-Fit", "egy átlagos tag marad", "24 hónap"), ("PureGym", "egy átlagos tag marad", "20 hónap"), ("David Lloyd", "egy év alatt távozik", "34%"), ("LifeFit", "egy év alatt távozik", "34%")], chsrc="A láncok saját jelentései, 2025–2026. Mindegyik kicsit máshogy méri.",
  calc="Mennyit ér pár plusz hónap?", calcp="Új tagot nehéz találni. Nézd meg, mennyit hoz, ha a meglévők kicsit tovább maradnak.",
  sl=("Új tagok havonta", "Havi bérlet ára", "Ennyi hónappal maradnak tovább"), price=(20000, 5000, 60000, 500), money="Ft", loc="hu-HU",
@@ -98,8 +97,8 @@ SOURCES = [
 
 CSS = """
 .dots-cap small { display: block; margin-top: 6px; font-size: .8rem; color: var(--slate); }
-.cols.five, .five + .xl { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-.five i.hi { background: var(--signal); }
+.s-hero .curve { display: block; width: 100%; max-width: 440px; justify-self: center; }
+.s-hero .dots-cap { max-width: 440px; }
 .chain { display: grid; gap: 0; margin: 0; }
 .chain div { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(148,163,184,.16); }
 .chain dt { font-weight: 600; } .chain dt span { display: block; font-weight: 400; font-size: .85rem; color: var(--slate); }
@@ -109,12 +108,26 @@ CSS = """
 @media (max-width: 860px) { .pair.even { grid-template-columns: minmax(0, 1fr); } }
 """
 
+def curve_svg(l):
+    """Members still there out of 100, by year. The study's own picture (cards, opening, share image)."""
+    s, vals, xs = S[l], (100, 52, 24, 14, 10), (26, 107, 188, 269, 350)
+    pts = [(x, 262 - v * 2.2) for x, v in zip(xs, vals)]
+    line = " ".join(f"{x},{y:g}" for x, y in pts)
+    marks = "".join(f'<circle cx="{x}" cy="{y:g}" r="{8 if i == 1 else 5.5}" fill="{"#C6F432" if i == 1 else "#3E7BFA"}" stroke="#0E1524" stroke-width="3"/>'
+                    f'<text x="{x + (10 if i == 0 else 4)}" y="{y - 15:g}" text-anchor="{"start" if i < 4 else "middle"}" font-size="{30 if i == 1 else 19}" font-weight="600" fill="#fff">{v}</text>'
+                    for i, ((x, y), v) in enumerate(zip(pts, vals)))
+    labels = "".join(f'<text x="{x}" y="288" text-anchor="{"start" if i == 0 else "middle"}" font-size="13" fill="#94A3B8">{t}</text>' for i, (x, t) in enumerate(zip([12] + list(xs[1:]), s["cx"])))
+    return (f'<svg class="curve" viewBox="0 0 380 300" role="img" aria-label="{s["curve"]}: ' + ", ".join(f"{t} {v}" for t, v in zip(s["cx"], vals)) + '">'
+            f'<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7BFA" stop-opacity=".5"/><stop offset="1" stop-color="#3E7BFA" stop-opacity=".04"/></linearGradient></defs>'
+            f'<polygon points="26,262 {line} 350,262" fill="url(#cg)"/><line x1="12" y1="262" x2="372" y2="262" stroke="#94A3B8" stroke-opacity=".35"/>'
+            f'<polyline points="{line}" fill="none" stroke="#3E7BFA" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>{marks}{labels}</svg>')
+
 def bars(v):
     h, rows, src = v
     r = "".join(f'<div class="r"><div class="l"><span>{a}</span><b>{b}</b></div><div class="t"><i{f" class={chr(34)}{c}{chr(34)}" if c else ""} style="width:{w}%"></i></div></div>' for a, b, w, c in rows)
     return f'<figure class="viz"><h3>{h}</h3><div class="hb">{r}</div><p class="src">{src}</p></figure>'
 
-def body(l, dots, founder):
+def body(l, founder):
     s = S[l]
     h, n, say, src = s["v6"]
     viz = [bars(s[f"v{i}"]) for i in range(1, 6)] + [f'<figure class="viz"><h3>{h}</h3><p class="hero-n">{n}</p><p class="say">{say}</p><p class="src">{src}</p></figure>']
@@ -124,8 +137,6 @@ def body(l, dots, founder):
       <div class="txt"><p class="no">{i} <span>/ 6</span></p><h2>{r[0]}</h2><p>{r[1]}</p><p class="fix"><b>{s['do']}</b>{r[2]}</p></div>
       {viz[i - 1]}
     </section>""" for i, r in enumerate(s["r"], 1))
-    curve = list(zip(s["cx"], (100, 52, 24, 14, 10)))
-    cols = "".join(f'<div role="img" aria-label="{k}: {v} {s["cu"]}" title="{k}: {v} {s["cu"]}"><b>{v}</b><i style="height:{v * 1.8:g}px"></i></div>' for k, v in curve)
     chain = "".join(f"<div><dt>{a}<span>{b}</span></dt><dd>{c}</dd></div>" for a, b, c in s["crow"])
     p0, lo, hi, st = s["price"]
     src = "".join(f'<li><b>{a}:</b> <a href="{u}" rel="noopener">{b}</a></li>' for a, b, u in SOURCES)
@@ -134,13 +145,13 @@ def body(l, dots, founder):
   <main class="study" id="top">
     <header class="s-hero">
       <div><p class="eyebrow">{s['eye']}</p><h1>{s['h1']}</h1><p class="s-lead">{s['lead']}</p></div>
-      <div><div class="dots" role="img" aria-label="{s['cap'][0]} {s['cap'][1]}">{dots(LEAVE)}</div><p class="dots-cap"><b>{s['cap'][0]}</b><br>{s['cap'][1]}<small>{s['cap'][2]}</small></p></div>
+      <div>{curve_svg(l)}<p class="dots-cap"><b>{s['cap'][0]}</b><br>{s['cap'][1]}<small>{s['cap'][2]}</small></p></div>
     </header>
     <nav aria-label="{s['nav']}"><ol class="path">{nav}</ol></nav>{reasons}
     <div class="nums">
       <h2>{s['nums']}</h2>
       <div class="pair even">
-        <figure class="viz"><h3>{s['curve']}</h3><div class="cols five">{cols}</div><div class="xl" aria-hidden="true">{"".join(f"<span>{k}</span>" for k in s["cx"])}</div><p class="src">{s['csrc']}</p></figure>
+        {bars(s['age'])}
         <div class="viz"><h3>{s['chains']}</h3><dl class="chain">{chain}</dl><p class="src">{s['chsrc']}</p></div>
       </div>
     </div>
