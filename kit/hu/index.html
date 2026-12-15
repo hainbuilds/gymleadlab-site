@@ -293,6 +293,13 @@ html.embed .hero .wrap { display: block !important; max-width: none !important; 
 html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 100vh; padding-top: 22px; }
 </style>
 <!-- EMBED:END -->
+<style id="gll-nav-css">
+.links { display: inline-flex; gap: 20px; }
+.links a { color: #DCE3EE; font-size: .88rem; font-weight: 500; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links a[aria-current="page"] { color: #C6F432; }
+@media (max-width: 760px) { .links { display: none; } }
+</style>
 </head>
 <body>
 
@@ -303,8 +310,8 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
 </div>
 
 <header><div class="wrap">
-  <a class="lockup" href="#top">Gym Lead<span class="tag"><span>Lab</span></span></a>
-  <span class="hdr-r"><details class="gll-lang"><summary aria-label="Keel / Nyelv / Language: Magyar"><span class="gll-cur"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/kit/hu/" hreflang="hu" lang="hu" aria-current="page"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a><a href="/kit/et/" hreflang="et" lang="et"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/kit/en/" hreflang="en" lang="en"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script><a class="cta-link" href="#get">Kérem a csomagot</a></span>
+  <a class="lockup" href="/hu/">Gym Lead<span class="tag"><span>Lab</span></span></a>
+  <span class="hdr-r"><span class="links"><a class="navlink" href="/mission/?lang=hu">Küldetés</a><a class="navlink" href="/hu/kutatasok/">Kutatások</a></span><details class="gll-lang"><summary aria-label="Keel / Language / Nyelv: Magyar"><span class="gll-cur"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/kit/et/" hreflang="et" lang="et"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/kit/en/" hreflang="en" lang="en"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a><a href="/kit/hu/" hreflang="hu" lang="hu" aria-current="page"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script><a class="cta-link" href="#get">Kérem a csomagot</a></span>
 </div></header>
 
 <main>
@@ -351,14 +358,10 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
           <a href="6-reasons-people-skip-your-gym.pdf" download>6 ok, amiért kihagyják az edzőtermedet <span>PDF (angol) ↓</span></a>
         </div>
         <p class="fine">Kezdd az elsővel, kb. 5 perc.</p>
-        <div class="callbox" id="callbox">
-          <b>Szeretnél egyet az 5 helyből?</b>
-          <p class="help">A hirdetéseket mi futtatjuk és fizetjük, és minden érdeklődőt felhívunk. Te csak az új tagokért fizetsz: tagonként két havi tagdíjat. <a href="#founding">Hogyan működik →</a></p>
-          <label class="f" for="phone">Telefonszám</label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel" value="+36 " placeholder="+36 30 123 4567">
-          <div class="err" id="err2"></div>
-          <button type="button" class="btn" id="callme">Hívjatok fel</button>
-          <p class="fine">A számodat csak erre a hívásra használjuk.</p>
+        <div class="callbox">
+          <b>Több tagot szeretnél az edzőtermedbe?</b>
+          <p class="help">Iratkozz fel a várólistára, és írunk, amikor új termeket fogadunk.</p>
+          <a class="btn" href="/hu/">Feliratkozom a várólistára →</a>
         </div>
       </div>
     </form>
@@ -418,72 +421,13 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
   </div>
 </div></section>
 
-<!-- CURRENT CAMPAIGN (change this section when the offer changes) -->
-<section class="band" id="founding"><div class="wrap">
-  <div class="eyebrow">Alapító edzőtermi pilot · 5 hely Magyarországon</div>
-  <h2>Az első 5 magyarországi edzőterem: <em>0 € előre</em>, nekünk csak az új tagokért fizetsz</h2>
-  <p class="sub">Mi futtatjuk a hirdetéseket, mi fizetjük a hirdetési keretet, felhívunk minden érdeklődőt, és időpontot foglalunk neki nálad. Neked csak fogadnod kell őket. Minden új tagért két havi tagdíjat fizetsz nekünk. Nincs új tag, nincs számla.</p>
-  <div class="offer">
-    <div class="box">
-      <h3>Amit felépítünk neked</h3>
-      <ul>
-        <li>Érdeklődő oldal és próbaajánlat a weboldaladon, vagy ha nincs, a miénken</li>
-        <li>Emlékeztetők, hogy az érdeklődők el is jöjjenek</li>
-        <li>Instagram- és Facebook-hirdetések, a hirdetési keretet mi fizetjük</li>
-        <li>Minden érdeklődőt felhívunk, és időpontot foglalunk neki nálad</li>
-      </ul>
-      <p style="margin:0 0 14px"><b>A te részed:</b> fogadod a hozzád foglalt érdeklődőket. Minden mást mi intézünk. Nincs hosszú távú szerződés, és az érdeklődők listája a tiéd marad. <a href="/feltetelek/" style="color:inherit">Minden feltétel →</a></p>
-      <a class="btn" href="#get">Foglald le az 5 hely egyikét →</a>
-    </div>
-    <div class="person">
-      <div class="top"><div class="av"><img src="assets/hain-sarg-avatar.png" alt="Särg Hain, a Gym Lead Lab alapítója"></div><div><b>Hain Särg</b><small>Alapító, Gym Lead Lab</small></div></div>
-      <div class="creds">
-        <div><b>8</b><span>év értékesítésben</span></div>
-        <div><b>15 000+</b><span>értékesítési beszélgetés</span></div>
-        <div><b>2 100+</b><span>személyes eladás</span></div>
-      </div>
-      <p>8 éve értékesítek személyesen és vezetek értékesítési csapatokat. Most abban segítek az edzőtermeknek, hogy ugyanezt tegyék.</p>
-      <div class="contact">
-        <a href="mailto:hain.sarg@gmail.com">✉ Írj nekem</a>
-        <a id="c-wa" href="#" hidden>WhatsApp</a>
-        <a id="c-book" href="#book">15 perces hívás foglalása</a>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- BOOKING -->
-<section class="band" id="book"><div class="wrap">
-  <div class="book-head">
-    <div>
-      <div class="eyebrow">Beszéljünk</div>
-      <h2>Foglalj egy <em>15 perces hívást</em></h2>
-      <p class="sub">Inkább átbeszélnéd? Válassz egy neked megfelelő időpontot. Kötelezettség és nyomulás nélkül.</p>
-      <div class="chips"><span>15 perc</span><span>Ingyenes</span><span>Kötelezettség nélkül</span></div>
-    </div>
-    <ul class="book-list"><li><span>Együtt megnézzük az edzőtermedet és a számaidat</span></li><li><span>Megtudod, hol veszítheted a legtöbb tagot</span></li><li><span>Ha tudunk segíteni, elmondjuk, hogyan működik a kampány</span></li></ul>
-  </div>
-  <div class="calcard">
-    <div class="bar"><span>Válassz napot és időpontot</span><small>Google Calendar</small></div>
-    <div class="calframe" id="cal">
-      <div class="calprev" aria-hidden="false">
-        <div class="grid"><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></div>
-        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cover"><button type="button" class="btn" id="cal-btn">Szabad időpontok megjelenítése</button><p>A naptár a Google-től töltődik be, amikor rákattintasz.</p></div>
-      </div>
-    </div>
-  </div>
-</div></section>
-
 <!-- FAQ -->
 <section class="band" id="faq"><div class="wrap">
   <div class="eyebrow">Kérdések</div>
   <h2>Mielőtt <em>feliratkozol</em></h2>
   <div class="faq">
-    <details><summary>Tényleg ingyenes a csomag?</summary><p>Igen. Mindkét riportot azonnal megkapod, fizetés és kötelezettség nélkül. Ha megadod a telefonszámodat és bepipálod a négyzetet, egyszer felhívunk, hogy beszéljünk az edzőtermedről. Ennyi.</p></details>
+    <details><summary>Tényleg ingyenes a csomag?</summary><p>Igen. Mindkét riportot azonnal megkapod, fizetés és kötelezettség nélkül. Ha bepipálod a négyzetet, időnként tippeket is küldünk.</p></details>
     <details><summary>Kinek szól?</summary><p>Független budapesti edzőtermeknek, stúdióknak, személyi edzőknek, box- és küzdősporttermeknek, jóga- és pilatesstúdióknak. A riportok jelzik, hol más a tanács kis stúdióknak és nagyobb edzőtermeknek.</p></details>
-    <details><summary>Hogyan működik, hogy „csak az új tagokért fizetsz”?</summary><p>Az 5 pilot edzőteremnek nincs beállítási és havidíj, a hirdetési keretet is mi fizetjük. Minden új tagért két havi tagdíjat fizetsz. <a href="/feltetelek/">Minden feltétel</a>.</p></details>
-    <details><summary>Van szerződés?</summary><p>Nincs hosszú távú szerződés. A feltételeket indulás előtt írásba foglaljuk, és bármikor kiszállhatsz.</p></details>
     <details><summary>Mi történik az adataimmal?</summary><p>Az e-mail-címedet a csomag elküldésére használjuk, és csak akkor keresünk tovább, ha ezt bepipáltad. Az adataidat soha nem adjuk el és nem adjuk tovább. <a href="#privacy">Adatkezelési tájékoztató</a>.</p></details>
   </div>
 </div></section>
@@ -498,11 +442,9 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
   <h2>Adatkezelési tájékoztató</h2>
   <p>A Gym Lead Lab üzemeltetője az OÜ Eulers (cégjegyzékszám: 14942836, székhely: Mäe tn 2a, Elva, Észtország). Kapcsolat: hain.sarg@gmail.com</p>
   <h3>Milyen adatokat kezelünk, és miért?</h3>
-  <p>Az e-mail-címedet, a telefonszámodat (ha megadod), valamint azt, hogy mihez és mikor járultál hozzá. Az e-mail-címedet a Taglétszám-növelő Csomag elküldésére használjuk. További e-maileket csak akkor küldünk, illetve csak akkor hívunk vagy írunk, ha ezt bepipáltad. Hozzájárulásodat bármikor visszavonhatod egy e-maillel a hain.sarg@gmail.com címre, vagy az e-mailjeinkben található leiratkozási linkkel. Az adataidat nem adjuk el, és nem adjuk tovább másnak.</p>
+  <p>Az e-mail-címedet, a keresztnevedet (ha megadod), valamint azt, hogy mihez és mikor járultál hozzá. Az e-mail-címedet a Taglétszám-növelő Csomag elküldésére használjuk. További e-maileket csak akkor küldünk, illetve csak akkor hívunk vagy írunk, ha ezt bepipáltad. Hozzájárulásodat bármikor visszavonhatod egy e-maillel a hain.sarg@gmail.com címre, vagy az e-mailjeinkben található leiratkozási linkkel. Az adataidat nem adjuk el, és nem adjuk tovább másnak.</p>
   <h3>Ki tárolja az adatokat?</h3>
   <p>Az adataidat az az űrlapkezelő szolgáltatás tárolja, amelyen keresztül a jelentkezéseket fogadjuk. Az oldal a betűtípusokat a Google Fonts szolgáltatásból tölti be, ezért a böngésződ elküldi az IP-címedet a Google-nek. Analitikai és hirdetési sütiket csak akkor használunk, ha a sütibannerben elfogadod őket.</p>
-  <h3>Időpontfoglaló naptár</h3>
-  <p>Ha a „Szabad időpontok megjelenítése” gombra kattintasz, a foglalási naptár a Google Naptárból töltődik be, ilyenkor a Google megkapja az IP-címedet, és saját sütiket helyezhet el. Ha hívást foglalsz, az ott megadott adatokat a Google kezeli a nevünkben, hogy rögzíthessük az időpontot.</p>
   <h3>Sütik és mérés</h3>
   <p>Mérőeszközöket, például a Meta Pixelt vagy a Google Analyticset, csak akkor használunk, ha a sütibannerben az „Elfogadom” gombra kattintasz. Ezekből látjuk, hányan látogatnak el az oldalra és iratkoznak fel, így javíthatjuk a hirdetéseinket. Ha a „Nem, köszönöm” gombra kattintasz, semmi nem töltődik be. A döntésedet bármikor megváltoztathatod az oldal alján található „Süti-beállítások” linkkel.</p>
   <h3>Meddig őrizzük meg, és milyen jogaid vannak?</h3>
@@ -519,7 +461,7 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
 
 <footer><div class="wrap">
   <span>© 2026 Gym Lead Lab · OÜ Eulers, Észtország</span>
-  <span><a href="/">Főoldal</a> · <a href="research.html">Kutatás (angol)</a> · <a href="#faq">GYIK</a> · <a href="#privacy">Adatvédelem</a><span id="cookie-link" hidden> · <a href="#" onclick="openCookies();return false">Süti-beállítások</a></span></span>
+  <span><a href="/hu/">Főoldal</a> · <a href="research.html">Kutatás (angol)</a> · <a href="#faq">GYIK</a> · <a href="#privacy">Adatvédelem</a><span id="cookie-link" hidden> · <a href="#" onclick="openCookies();return false">Süti-beállítások</a></span></span>
 </div></footer>
 
 <script>
@@ -550,14 +492,10 @@ const VARIANTS = {
 })();
 
 const form = document.getElementById('kit');
-const PREFIX = '36';
 function show(n) {
   form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.step == n));
 }
 function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-function validPhone(v) { return v.replace(/\D/g, '').length >= 7; }
-/* the phone field may start with the country code: on its own that counts as no number */
-function phoneValue() { const v = form.phone.value.trim(); return PREFIX && v.replace(/\D/g, '') === PREFIX ? '' : v; }
 
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -566,7 +504,7 @@ form.addEventListener('submit', e => {
   form.first_name.value = form.first_name.value.trim();
   document.getElementById('consent_time').value = new Date().toISOString();
   document.getElementById('consent_text').value = (form.consent_email.checked ? 'Agreed to: email tips | Shown in Hungarian: ' + form.consent_email.parentNode.textContent.trim() : 'Guide only, no marketing consent');
-  const fd = new FormData(form); fd.delete('phone');
+  const fd = new FormData(form);
   const btn = document.getElementById('submit');
   btn.disabled = true; btn.textContent = "Küldés…";
   fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
@@ -574,38 +512,8 @@ form.addEventListener('submit', e => {
     .catch(() => { btn.disabled = false; btn.textContent = "Kérem a 2027-es csomagot"; document.getElementById('err1').textContent = 'Valami hiba történt. Próbáld újra, vagy írj a hain.sarg@gmail.com címre.'; });
 });
 
-/* optional call request from the thank-you screen, sent as its own submission */
-const callBtn = document.getElementById('callme');
-callBtn.addEventListener('click', () => {
-  const v = phoneValue();
-  if (!v || !validPhone(v)) { document.getElementById('err2').textContent = 'Ez a szám túl rövidnek tűnik.'; form.phone.focus(); return; }
-  document.getElementById('err2').textContent = '';
-  const fd = new FormData(form);
-  fd.set('phone', v);
-  fd.set('source', form.source.value + ' · call request');
-  fd.set('consent_phone', 'yes');
-  fd.set('consent_time', new Date().toISOString());
-  fd.set('consent_text', 'Asked for a call about the pilot: entered a phone number and clicked "' + callBtn.textContent + '"');
-  const label = callBtn.textContent;
-  callBtn.disabled = true; callBtn.textContent = "Küldés…";
-  fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
-    .then(r => { if (!r.ok) throw new Error(r.status); document.getElementById('callbox').innerHTML = "<b>Köszönjük! Hamarosan hívunk.</b>"; })
-    .catch(() => { callBtn.disabled = false; callBtn.textContent = label; document.getElementById('err2').textContent = 'Valami hiba történt. Próbáld újra, vagy írj a hain.sarg@gmail.com címre.'; });
-});
-form.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.id === 'phone') { e.preventDefault(); callBtn.click(); }
-});
-
-/* Booking calendar: loads from Google only when the visitor asks for it */
-const CAL_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2iPp1fPHte90Xb-Nz9QLS_embHkGckCNi7suOZLlF20Fsg_YhO8lh2vAaoGCkLjhE0U7kTKeIC?gv=true';
-document.getElementById('cal-btn').addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.src = CAL_URL + '&hl=hu'; f.title = 'Időpontfoglaló naptár'; f.loading = 'lazy';
-  const box = document.getElementById('cal'); box.innerHTML = ''; box.appendChild(f);
-});
 
 /* Contact buttons */
-if (CONFIG.whatsappUrl) { const a = document.getElementById('c-wa'); a.href = CONFIG.whatsappUrl; a.hidden = false; }
 
 /* Consent-first tracking: nothing loads until the visitor clicks Accept */
 const CK = 'gll-cookie-choice';

@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uuringud | Gym Lead Lab</title>
+<meta name="description" content="Käisime läbi Eesti spordiklubide kodulehed. Vaata, mida leidsime.">
+<link rel="canonical" href="https://gymleadlab.eu/uuringud/">
+<link rel="alternate" hreflang="et" href="https://gymleadlab.eu/uuringud/">
+<link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/studies/">
+<link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/">
+<link rel="alternate" hreflang="x-default" href="https://gymleadlab.eu/uuringud/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Gym Lead Lab">
+<meta property="og:title" content="Uuringud | Gym Lead Lab">
+<meta property="og:description" content="Käisime läbi Eesti spordiklubide kodulehed. Vaata, mida leidsime.">
+<meta property="og:image" content="https://gymleadlab.eu/og.png">
+<meta property="og:url" content="https://gymleadlab.eu/uuringud/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@700;800&display=swap">
+<style>
+:root {
+  --night: #0B0F1A;
+  --night-2: #121A2B;
+  --paper: #FFFFFF;
+  --navy: #0C1A31;
+  --blue: #3E7BFA;
+  --signal: #C6F432;
+  --slate: #94A3B8;
+  --text: #DCE3EE;
+  --f-sans: "Geist", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --f-logo: "Sora", var(--f-sans);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--f-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
+/* background motion: a slowly drifting blue glow, a faint lime glow, and thin 18° lines that move to the right,
+   like the logo. All behind the content, never under the pointer, and still when the visitor prefers less motion. */
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.glow { position: absolute; border-radius: 50%; filter: blur(60px); will-change: transform; }
+.glow.blue { width: 90vmax; height: 60vmax; left: 50%; bottom: -38vmax; margin-left: -45vmax; background: radial-gradient(closest-side, rgba(62,123,250,.55), transparent); animation: drift-a 26s ease-in-out infinite alternate; }
+.glow.lime { width: 40vmax; height: 40vmax; right: -12vmax; top: -14vmax; background: radial-gradient(closest-side, rgba(198,244,50,.09), transparent); animation: drift-b 34s ease-in-out infinite alternate; }
+.lines { position: absolute; top: -10%; bottom: -10%; left: -30%; right: -30%; transform: skewX(-18deg); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); }
+.lines::before { content: ""; position: absolute; inset: 0 -160px 0 -160px; background: repeating-linear-gradient(90deg, rgba(148,163,184,.13) 0 1px, transparent 1px 160px); animation: slide 40s linear infinite; will-change: transform; }
+@keyframes drift-a { from { transform: translate3d(-6vmax, 0, 0) scale(1); } to { transform: translate3d(6vmax, -3vmax, 0) scale(1.08); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-8vmax, 6vmax, 0); } }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(160px); } }
+@media (prefers-reduced-motion: reduce) { .glow, .lines::before { animation: none; } }
+
+.shell { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.top, .foot { width: 100%; max-width: 1200px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.navlink { font-size: .88rem; font-weight: 500; color: var(--text); text-decoration: none; }
+.navlink:hover { color: var(--paper); text-decoration: underline; }
+.lockup { display: inline-flex; align-items: center; gap: .3em; font-family: var(--f-logo); font-weight: 700; letter-spacing: -.025em; line-height: 1; white-space: nowrap; color: var(--paper); text-decoration: none; font-size: 1.1rem; }
+.tag { display: inline-block; background: var(--signal); color: var(--navy); font-family: var(--f-logo); font-weight: 800; font-size: .7em; line-height: 1.15; padding: .04em .42em .08em; margin-left: .12em; transform: skewX(-20deg); }
+.tag > span { display: inline-block; transform: skewX(20deg); }
+
+.center { flex: 1; display: grid; place-items: center; padding-block: clamp(36px, 8vh, 96px) clamp(20px, 4vh, 40px); position: relative; z-index: 1; }
+.box { width: 100%; max-width: 520px; display: grid; gap: 20px; justify-items: center; text-align: center; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 500; color: var(--signal); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(198,244,50,.15); }
+h1 { margin: 0; font-size: clamp(2.2rem, 5.6vw, 3.4rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+h1 span { color: var(--blue); }
+.pitch { color: var(--slate); font-size: 1.06rem; max-width: 42ch; margin: 0; text-wrap: pretty; }
+
+form { width: 100%; display: grid; gap: 10px; margin-top: 6px; }
+label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+.done { display: grid; gap: 4px; background: var(--night-2); border: 1px solid rgba(198,244,50,.4); border-radius: 18px; padding: 16px 20px; }
+.done b { color: var(--signal); font-weight: 600; }
+.done span { color: var(--text); font-size: .95rem; }
+button[disabled] { opacity: .6; cursor: progress; }
+.fine b { color: var(--text); font-weight: 500; }
+button { flex: none; font: inherit; font-weight: 600; font-size: .95rem; border: 0; border-radius: 999px; padding: 11px 20px; background: var(--signal); color: var(--navy); cursor: pointer; white-space: nowrap; }
+button:hover { filter: brightness(1.05); }
+.fine { font-size: .78rem; color: var(--slate); margin: 0; }
+.msg { font-size: .9rem; min-height: 1.4em; margin: 0; color: var(--text); }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .8rem; color: var(--slate); }
+.foot a { color: var(--slate); }
+
+/* privacy view */
+#privacy { display: none; }
+#privacy:target { display: block; }
+body:has(#privacy:target) .center { display: none; }
+.legal { max-width: 680px; margin: 0 auto; padding-block: 40px; }
+.legal h2 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -.03em; font-weight: 600; }
+.legal h3 { margin: 22px 0 6px; font-size: 1.05rem; font-weight: 600; }
+.legal p { margin: 0; color: var(--slate); font-size: .96rem; }
+.legal p + p { margin-top: 8px; }
+.legal .back { display: inline-block; margin-top: 26px; color: var(--signal); font-weight: 600; }
+
+.more { position: relative; z-index: 1; width: 100%; max-width: 1000px; margin: 0 auto; display: grid; gap: clamp(64px, 10vw, 112px); padding-block: 24px 40px; }
+.sec { display: grid; gap: 22px; scroll-margin-top: 24px; }
+.eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin: 0; }
+.sec h2 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+.sec .lead { margin: 0; color: var(--slate); max-width: 60ch; }
+.card { background: rgba(18,26,43,.72); border: 1px solid rgba(148,163,184,.2); border-radius: 20px; padding: 22px 24px; }
+.big { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 26px; align-items: center; }
+.big .num { font-family: var(--f-logo); font-weight: 800; font-size: clamp(3.6rem, 11vw, 6.4rem); line-height: .9; letter-spacing: -.05em; color: var(--signal); }
+.big p { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.4; color: var(--text); }
+@media (max-width: 560px) { .big { grid-template-columns: 1fr; } }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats .card { padding: 18px 20px; }
+.stats b { display: block; font-family: var(--f-logo); font-weight: 700; font-size: 1.9rem; letter-spacing: -.04em; line-height: 1.05; color: var(--paper); }
+.stats span { display: block; margin-top: 6px; font-size: .9rem; line-height: 1.4; color: var(--slate); }
+.method { margin: 0; font-size: .82rem; line-height: 1.5; color: var(--slate); max-width: 80ch; }
+.cta { display: inline-block; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: 12px 24px; background: var(--signal); color: var(--navy); text-decoration: none; }
+.cta:hover { filter: brightness(1.05); }
+
+.how summary { cursor: pointer; font-size: .85rem; color: var(--slate); }
+.how .method { margin-top: 8px; }
+.gll-lang { position: relative; }
+.gll-lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid rgba(148,163,184,.28); border-radius: 999px; background: rgba(18,26,43,.75); color: #E6ECF5; line-height: 1; }
+.gll-lang summary::-webkit-details-marker { display: none; }
+.gll-lang summary:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }
+.gll-lang svg.f { width: 22px; height: 15px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.gll-lang .chev { width: 10px; height: 10px; opacity: .7; transition: transform .15s; }
+.gll-lang[open] .chev { transform: rotate(180deg); }
+.gll-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px; background: #121A2B; border: 1px solid rgba(148,163,184,.28); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.45); z-index: 60; display: grid; gap: 2px; }
+.gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
+.gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
+.gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
+
+/* waitlist version */
+.nav { display: flex; gap: 20px; align-items: center; }
+.navlink[aria-current="page"] { color: var(--signal); }
+.box, .box form { grid-template-columns: minmax(0, 1fr); }
+.box form, .box .done { max-width: 420px; }
+.box form { justify-self: center; }
+.row { display: flex; align-items: center; gap: 6px; background: var(--night-2); border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 6px; }
+.row:focus-within { border-color: rgba(198,244,50,.6); }
+.row input { flex: 1 1 auto; min-width: 0; font: inherit; color: var(--paper); background: transparent; border: 0; padding: 10px 14px; }
+.row input:focus-visible { outline: none; }
+.row input::placeholder { color: #8391A6; }
+.more { flex: 1; align-content: start; padding-block: clamp(40px, 8vh, 80px); }
+.head { display: grid; gap: 14px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.more > .cta { justify-self: center; }
+.links { display: flex; gap: 20px; }
+/* phones: the menu links get their own row under the logo */
+@media (max-width: 560px) { .top { flex-wrap: wrap; } .nav { display: contents; } .links { order: 3; width: 100%; justify-content: center; gap: 26px; } .stats { grid-template-columns: 1fr; } .row input { padding-inline: 12px 4px; } .row button { padding-inline: 16px; } }
+
+/* studies library */
+.guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 22px; padding: 30px 32px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.guide:hover { border-color: rgba(198,244,50,.55); transform: translateY(-2px); }
+.guide .pages { position: relative; height: 236px; }
+.guide .pages img { position: absolute; top: 14px; width: 150px; height: auto; aspect-ratio: 579 / 819; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 16px 34px rgba(0,0,0,.5); transition: transform .3s ease; }
+.guide .pages img:nth-child(1) { left: 0; transform: rotate(-9deg); }
+.guide .pages img:nth-child(2) { left: 84px; transform: rotate(8deg); }
+.guide .pages img:nth-child(3) { left: 40px; top: 0; transform: rotate(-1deg); }
+.guide:hover .pages img:nth-child(1) { transform: rotate(-13deg) translateX(-8px); }
+.guide:hover .pages img:nth-child(2) { transform: rotate(12deg) translateX(8px); }
+.guide .g-eyebrow { display: block; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-weight: 600; margin-bottom: 8px; }
+.guide h3 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.2; color: var(--paper); text-wrap: balance; }
+.guide ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.guide li { position: relative; padding-left: 26px; color: var(--text); font-size: .98rem; line-height: 1.45; }
+.guide li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--signal); font-weight: 700; }
+.guide .g-note { margin: -8px 0 16px; font-size: .85rem; color: var(--slate); }
+.guide .g-btn { display: inline-block; background: var(--signal); color: #0B1220; font-weight: 600; padding: 11px 20px; border-radius: 999px; }
+@media (max-width: 640px) {
+  .guide { grid-template-columns: 1fr; gap: 22px; padding: 24px 20px; }
+  .guide .pages { width: 240px; height: 220px; margin: 0 auto; }
+  .guide h3 { font-size: 1.25rem; }
+  .guide .g-btn { display: block; text-align: center; }
+}
+.guide { margin-top: 0; }
+.feature { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(24px, 4vw, 44px); text-decoration: none; color: inherit; transition: border-color .2s; }
+.feature:hover { border-color: rgba(198,244,50,.55); }
+.feature h2 { margin: 10px 0 14px; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+.feature p { margin: 0; color: var(--slate); text-wrap: pretty; }
+.g-eyebrow { font-size: .88rem; color: var(--signal); font-weight: 600; }
+.feature .g-btn { display: inline-block; margin-top: 24px; background: var(--signal); color: var(--navy); font-weight: 600; padding: 11px 20px; border-radius: 999px; }
+.f-viz .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; }
+.f-viz .dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(148,163,184,.22); }
+.f-viz .dots i.on { background: var(--signal); }
+.f-viz p { margin-top: 14px; font-size: .92rem; }
+@media (max-width: 720px) { .feature { grid-template-columns: minmax(0, 1fr); } .f-viz { max-width: 260px; } }
+
+/* founder card and closing bar */
+.card.founder { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; padding-block: 0; overflow: hidden; }
+.founder img { display: block; width: 100%; height: calc(100% - 24px); max-height: 340px; object-fit: contain; object-position: center bottom; align-self: end; }
+.founder > div { padding: 34px 0; align-self: center; }
+.card.founder h2 { margin: 0 0 18px; font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+.founder h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--signal); margin-top: 16px; }
+.founder .catch-p { margin: 0; font-size: 1.08rem; line-height: 1.65; color: var(--text); max-width: 64ch; text-wrap: pretty; }
+.founder .who { margin: 18px 0 0; font-size: .9rem; color: var(--slate); }
+.founder .who b { color: var(--paper); font-weight: 600; }
+.founder .passion { margin: 6px 0 0; font-size: .95rem; color: var(--slate); }
+.founder a { color: var(--text); font-weight: 500; }
+.last { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.last h2 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+.last p { margin: 0; color: var(--slate); max-width: 46ch; text-wrap: balance; }
+@media (max-width: 720px) { .card.founder { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 22px; } .founder img { width: 220px; height: auto; margin: 0 auto; } .founder > div { padding: 18px 0 26px; } }
+</style>
+</head>
+<body>
+<!-- Generated by tools/build_site.py: edit that file, not this one -->
+<div class="bg" aria-hidden="true"><div class="glow blue"></div><div class="glow lime"></div><div class="lines"></div></div>
+<div class="shell">
+  <header class="top">
+    <a class="lockup" href="/" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
+    <nav class="nav" aria-label="Menüü">
+      <span class="links"><a class="navlink" href="/mission/?lang=et">Missioon</a><a class="navlink" href="/uuringud/" aria-current="page">Uuringud</a></span>
+      <details class="gll-lang"><summary aria-label="Keel / Language / Nyelv: Eesti"><span class="gll-cur"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/uuringud/" hreflang="et" lang="et" aria-current="page"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/en/studies/" hreflang="en" lang="en"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a><a href="/hu/kutatasok/" hreflang="hu" lang="hu"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script>
+    </nav>
+  </header>
+
+  <main class="more" id="top">
+    <div class="head"><h1>Uuringud</h1><p class="pitch">Uurime, mis klubidele päriselt liikmeid toob, ja jagame seda tasuta.</p></div>
+    <a class="card feature" href="/uuringud/miks-huvilised-ei-joua/">
+      <div><span class="g-eyebrow">Gym Lead Labi uuring · Eesti</span><h2>6 peamist põhjust, miks huvilised spordiklubisse ei jõua</h2><p>Kuus kohta, kus inimene enne esimest trenni kaob, ja mida sellega teha. 226 kodulehte, hinnad ja kalkulaator.</p><span class="g-btn">Vaata uuringut →</span></div>
+      <div class="f-viz" aria-hidden="true"><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p>14 kodulehel sajast on proovitrenn kirjas</p></div>
+    </a>
+    <section class="card founder" aria-labelledby="founder-title">
+      <img src="/mission/hain-portrait.png" width="250" height="298" alt="Hain Särg, Gym Lead Labi asutaja" loading="lazy">
+      <div>
+        <h2 id="founder-title">Trenni alustamist ei peaks keegi kartma</h2>
+        <p class="catch-p">Trennis käin iga päev ja ilma selleta ma oma päeva ette ei kujuta. Gym Lead Labi tegin sellepärast, et liiga paljud jäävad saalist eemale hirmu pärast. Seda tahan muuta. Aitame klubidel teha esimese sammu lihtsaks ja turvaliseks.</p>
+        <p class="who"><b>Hain Särg</b>, Gym Lead Labi asutaja</p>
+        <p class="passion">See on mulle südameasi. <a href="/mission/?lang=et">Loe, miks ma selle projektiga alustasin →</a></p>
+      </div>
+    </section>
+    <section class="last" aria-labelledby="last-title">
+      <h2 id="last-title">Tahad klubisse rohkem liikmeid?</h2>
+      <p>Liitu ootenimekirjaga ja kirjutame sulle, kui võtame uusi klubisid juurde.</p>
+      <a class="cta" href="/">Liitu ootenimekirjaga</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Gym Lead Lab · OÜ Eulers</span>
+    <span><a href="/#privacy">Privaatsus</a></span>
+  </footer>
+</div>
+</body>
+</html>

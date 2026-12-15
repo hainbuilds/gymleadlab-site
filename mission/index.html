@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="hu">
+<html lang="et">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Küldetésünk | Gym Lead Lab</title>
-<meta name="description" content="Hain Särg, a Gym Lead Lab alapítója arról, miért hozta létre a céget: hogy senkinek se kelljen félnie az első edzéstől.">
-<meta property="og:title" content="Küldetésünk | Gym Lead Lab">
-<meta property="og:description" content="Senkinek se kelljen félnie az első edzéstől. Hain Särg, alapító.">
+<title>Miks me seda teeme | Gym Lead Lab</title>
+<meta name="description" content="Gym Lead Labi asutaja Hain Särg räägib, miks ta selle firma tegi: trenni alustamist ei peaks keegi kartma.">
+<meta property="og:title" content="Miks me seda teeme | Gym Lead Lab">
+<meta property="og:description" content="Trenni alustamist ei peaks keegi kartma. Hain Särg, asutaja.">
 <meta property="og:image" content="https://gymleadlab.eu/og.png">
 <meta property="og:url" content="https://gymleadlab.eu/mission/">
 <link rel="canonical" href="https://gymleadlab.eu/mission/">
-<link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/mission/">
-<link rel="alternate" hreflang="et" href="https://gymleadlab.eu/mission/?lang=et">
+<link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/mission/?lang=hu">
+<link rel="alternate" hreflang="et" href="https://gymleadlab.eu/mission/">
 <link rel="alternate" hreflang="en" href="https://gymleadlab.eu/mission/?lang=en">
 <meta name="theme-color" content="#0B0F1A">
 <link rel="icon" type="image/png" href="/icon.png">
@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@700;800&display=swap">
 <style>
 /* Mission page: same night background and brand as the homepage. A founder's letter in one readable column,
-   Hungarian by default with an English switch (?lang=en). Neon lime only on the button. */
+   Estonian by default with a language switch (?lang=en, ?lang=hu). Neon lime only on the button. */
 :root {
   --night: #0B0F1A;
   --night-2: #121A2B;
@@ -70,6 +70,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--signal); outlin
 .lockup { display: inline-flex; align-items: center; gap: .3em; font-family: var(--f-logo); font-weight: 700; letter-spacing: -.025em; line-height: 1; white-space: nowrap; color: var(--paper); text-decoration: none; font-size: 1.1rem; }
 .tag { display: inline-block; background: var(--signal); color: var(--navy); font-family: var(--f-logo); font-weight: 800; font-size: .7em; line-height: 1.15; padding: .04em .42em .08em; margin-left: .12em; transform: skewX(-20deg); }
 .tag > span { display: inline-block; transform: skewX(20deg); }
+
+.lang-wrap { display: flex; align-items: center; gap: 20px; }
+.navlink { font-size: .88rem; font-weight: 500; color: var(--text); text-decoration: none; }
+.navlink:hover { text-decoration: underline; }
+@media (max-width: 520px) { .top { gap: 10px; } .lang-wrap { gap: 11px; } .navlink { font-size: .8rem; } .lockup { font-size: .95rem; } }
 
 .lang { display: inline-flex; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 3px; background: var(--night-2); }
 .lang a { font-size: .78rem; font-weight: 600; color: var(--slate); text-decoration: none; padding: 4px 10px; border-radius: 999px; }
@@ -123,6 +128,7 @@ h1 span { color: var(--blue); }
 
 [data-lang] { display: none; }
 html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="en"] [data-lang="en"] { display: revert; }
+html[lang="et"] .lockup[data-lang="et"], html[lang="en"] .lockup[data-lang="en"], html[lang="hu"] .lockup[data-lang="hu"] { display: inline-flex; }
 </style>
 
 
@@ -133,8 +139,10 @@ html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="e
 
 <div class="shell">
   <header class="top">
-    <a class="lockup" href="/" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
-    <nav class="lang-wrap" aria-label="Nyelv / Keel / Language"><details class="gll-lang"><summary aria-label="Keel / Nyelv / Language: Magyar"><span class="gll-cur"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="?lang=hu" hreflang="hu" lang="hu" data-set="hu" aria-current="true"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a><a href="?lang=et" hreflang="et" lang="et" data-set="et" aria-current="false"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="?lang=en" hreflang="en" lang="en" data-set="en" aria-current="false"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script></nav>
+    <a class="lockup" href="/" data-lang="et" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
+    <a class="lockup" href="/en/" data-lang="en" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
+    <a class="lockup" href="/hu/" data-lang="hu" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
+    <nav class="lang-wrap" aria-label="Menu"><a class="navlink" href="/uuringud/" data-lang="et">Uuringud</a><a class="navlink" href="/en/studies/" data-lang="en">Studies</a><a class="navlink" href="/hu/kutatasok/" data-lang="hu">Kutatások</a><details class="gll-lang"><summary aria-label="Keel / Language / Nyelv: Eesti"><span class="gll-cur"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="?lang=et" hreflang="et" lang="et" data-set="et" aria-current="true"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="?lang=en" hreflang="en" lang="en" data-set="en" aria-current="false"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a><a href="?lang=hu" hreflang="hu" lang="hu" data-set="hu" aria-current="false"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script></nav>
   </header>
 
   <main>
@@ -182,8 +190,8 @@ html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="e
       </div>
 
       <div class="cta">
-        <p>Szeretnél több tagot az edzőtermedbe? Hagyd meg az elérhetőségedet, és felhívunk.</p>
-        <a class="btn" href="/#top">Jelentkezem</a>
+        <p>Több tagot szeretnél az edzőtermedbe? Iratkozz fel a várólistára, és írunk, amikor új termeket fogadunk.</p>
+        <a class="btn" href="/hu/">Feliratkozom</a>
       </div>
     </article>
 
@@ -231,8 +239,8 @@ html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="e
       </div>
 
       <div class="cta">
-        <p>Want more members in your gym? Leave your details and we'll give you a call.</p>
-        <a class="btn" href="/en/#top">Apply</a>
+        <p>Want more members in your gym? Join the waitlist, and we'll email you when we open for new gyms.</p>
+        <a class="btn" href="/en/">Join the waitlist</a>
       </div>
     </article>
     <!-- Estonian -->
@@ -279,8 +287,8 @@ html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="e
       </div>
 
       <div class="cta">
-        <p>Tahad oma klubisse rohkem liikmeid? Jäta kontaktid ja me helistame.</p>
-        <a class="btn" href="/et/#top">Soovin pakkumist</a>
+        <p>Tahad klubisse rohkem liikmeid? Liitu ootenimekirjaga ja kirjutame sulle, kui võtame uusi klubisid juurde.</p>
+        <a class="btn" href="/">Liitu ootenimekirjaga</a>
       </div>
     </article>
   </main>
@@ -288,14 +296,14 @@ html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="e
   <footer class="foot">
     <span>© 2026 Gym Lead Lab · OÜ Eulers, <span data-lang="hu">Észtország</span><span data-lang="et">Eesti</span><span data-lang="en">Estonia</span></span>
     <nav>
-      <a href="/" data-lang="hu">Főoldal</a><a href="/et/" data-lang="et">Avaleht</a><a href="/en/" data-lang="en">Home</a>
-      <a href="/#privacy" data-lang="hu">Adatvédelem</a><a href="/et/#privacy" data-lang="et">Privaatsus</a><a href="/en/#privacy" data-lang="en">Privacy</a>
+      <a href="/hu/" data-lang="hu">Főoldal</a><a href="/" data-lang="et">Avaleht</a><a href="/en/" data-lang="en">Home</a>
+      <a href="/hu/#privacy" data-lang="hu">Adatvédelem</a><a href="/#privacy" data-lang="et">Privaatsus</a><a href="/en/#privacy" data-lang="en">Privacy</a>
     </nav>
   </footer>
 </div>
 
 <script>
-/* Language: Hungarian by default; ?lang=et / ?lang=en (or the switch) shows Estonian or English and is remembered on this device. */
+/* Language: Estonian by default; ?lang=en / ?lang=hu (or the switch) shows English or Hungarian and is remembered on this device. */
 (function () {
   const meta = {
     hu: { title: 'Küldetésünk | Gym Lead Lab' },
@@ -314,7 +322,7 @@ html[lang="hu"] [data-lang="hu"], html[lang="et"] [data-lang="et"], html[lang="e
   }
   let lang = new URLSearchParams(location.search).get('lang');
   if (!meta[lang]) { try { lang = localStorage.getItem('gll-lang'); } catch (e) {} }
-  apply(meta[lang] ? lang : 'hu');
+  apply(meta[lang] ? lang : 'et');
   document.querySelectorAll('.gll-lang a[data-set]').forEach((a) => a.addEventListener('click', (e) => {
     e.preventDefault();
     a.closest('details').open = false;

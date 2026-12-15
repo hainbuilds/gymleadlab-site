@@ -2,60 +2,53 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gymleadlab.eu/</loc>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/"/>
-    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/"/>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
-    <loc>https://gymleadlab.eu/et/</loc>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/"/>
-    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/"/>
-    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/"/>
   </url>
   <url>
     <loc>https://gymleadlab.eu/en/</loc>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/"/>
-    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/"/>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/"/>
-    <lastmod>2026-12-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/"/>
   </url>
   <url>
-    <loc>https://gymleadlab.eu/kit/hu/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://gymleadlab.eu/hu/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/"/>
   </url>
   <url>
-    <loc>https://gymleadlab.eu/kit/en/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://gymleadlab.eu/uuringud/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/uuringud/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/studies/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/"/>
   </url>
   <url>
-    <loc>https://gymleadlab.eu/kit/et/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://gymleadlab.eu/en/studies/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/uuringud/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/studies/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/"/>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/hu/kutatasok/</loc>
+    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/uuringud/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/studies/"/>
+    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/hu/kutatasok/"/>
+  </url>
+  <url>
+    <loc>https://gymleadlab.eu/uuringud/miks-huvilised-ei-joua/</loc>
   </url>
   <url>
     <loc>https://gymleadlab.eu/mission/</loc>
-    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
-    <loc>https://gymleadlab.eu/feltetelek/</loc>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/feltetelek/"/>
-    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/tingimused/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/terms/"/>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://gymleadlab.eu/kit/et/</loc>
   </url>
   <url>
-    <loc>https://gymleadlab.eu/et/tingimused/</loc>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/feltetelek/"/>
-    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/tingimused/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/terms/"/>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://gymleadlab.eu/kit/en/</loc>
   </url>
   <url>
-    <loc>https://gymleadlab.eu/en/terms/</loc>
-    <xhtml:link rel="alternate" hreflang="hu" href="https://gymleadlab.eu/feltetelek/"/>
-    <xhtml:link rel="alternate" hreflang="et" href="https://gymleadlab.eu/et/tingimused/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gymleadlab.eu/en/terms/"/>
-    <lastmod>2026-12-04</lastmod>
+    <loc>https://gymleadlab.eu/kit/hu/</loc>
   </url>
 </urlset>

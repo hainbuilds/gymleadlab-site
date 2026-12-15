@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6 peamist põhjust, miks huvilised spordiklubisse ei jõua | Gym Lead Lab</title>
+<meta name="description" content="Kuus kohta, kus huviline enne esimest trenni kaob, ja mida sellega teha. Uurisime 226 Eesti spordiklubi kodulehte.">
+<link rel="canonical" href="https://gymleadlab.eu/uuringud/miks-huvilised-ei-joua/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="et_EE">
+<meta property="og:site_name" content="Gym Lead Lab">
+<meta property="og:title" content="6 peamist põhjust, miks huvilised spordiklubisse ei jõua | Gym Lead Lab">
+<meta property="og:description" content="Kuus kohta, kus huviline enne esimest trenni kaob, ja mida sellega teha. Uurisime 226 Eesti spordiklubi kodulehte.">
+<meta property="og:image" content="https://gymleadlab.eu/uuringud/miks-huvilised-ei-joua/og.png">
+<meta property="og:url" content="https://gymleadlab.eu/uuringud/miks-huvilised-ei-joua/">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "6 peamist põhjust, miks huvilised spordiklubisse ei jõua", "inLanguage": "et", "datePublished": "2026-12-15", "author": {"@type": "Person", "name": "Hain Särg"}, "publisher": {"@type": "Organization", "name": "Gym Lead Lab"}}</script>
+<meta name="theme-color" content="#0B0F1A">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Sora:wght@700;800&display=swap">
+<style>
+:root {
+  --night: #0B0F1A;
+  --night-2: #121A2B;
+  --paper: #FFFFFF;
+  --navy: #0C1A31;
+  --blue: #3E7BFA;
+  --signal: #C6F432;
+  --slate: #94A3B8;
+  --text: #DCE3EE;
+  --f-sans: "Geist", -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --f-logo: "Sora", var(--f-sans);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--night); color: var(--paper); font-family: var(--f-sans); font-size: 1.0625rem; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+a { color: var(--text); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 8px; }
+/* background motion: a slowly drifting blue glow, a faint lime glow, and thin 18° lines that move to the right,
+   like the logo. All behind the content, never under the pointer, and still when the visitor prefers less motion. */
+.bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.glow { position: absolute; border-radius: 50%; filter: blur(60px); will-change: transform; }
+.glow.blue { width: 90vmax; height: 60vmax; left: 50%; bottom: -38vmax; margin-left: -45vmax; background: radial-gradient(closest-side, rgba(62,123,250,.55), transparent); animation: drift-a 26s ease-in-out infinite alternate; }
+.glow.lime { width: 40vmax; height: 40vmax; right: -12vmax; top: -14vmax; background: radial-gradient(closest-side, rgba(198,244,50,.09), transparent); animation: drift-b 34s ease-in-out infinite alternate; }
+.lines { position: absolute; top: -10%; bottom: -10%; left: -30%; right: -30%; transform: skewX(-18deg); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 35%, #000 85%); }
+.lines::before { content: ""; position: absolute; inset: 0 -160px 0 -160px; background: repeating-linear-gradient(90deg, rgba(148,163,184,.13) 0 1px, transparent 1px 160px); animation: slide 40s linear infinite; will-change: transform; }
+@keyframes drift-a { from { transform: translate3d(-6vmax, 0, 0) scale(1); } to { transform: translate3d(6vmax, -3vmax, 0) scale(1.08); } }
+@keyframes drift-b { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-8vmax, 6vmax, 0); } }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(160px); } }
+@media (prefers-reduced-motion: reduce) { .glow, .lines::before { animation: none; } }
+
+.shell { position: relative; z-index: 1; min-height: 100%; display: flex; flex-direction: column; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+.top, .foot { width: 100%; max-width: 1200px; margin: 0 auto; }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.navlink { font-size: .88rem; font-weight: 500; color: var(--text); text-decoration: none; }
+.navlink:hover { color: var(--paper); text-decoration: underline; }
+.lockup { display: inline-flex; align-items: center; gap: .3em; font-family: var(--f-logo); font-weight: 700; letter-spacing: -.025em; line-height: 1; white-space: nowrap; color: var(--paper); text-decoration: none; font-size: 1.1rem; }
+.tag { display: inline-block; background: var(--signal); color: var(--navy); font-family: var(--f-logo); font-weight: 800; font-size: .7em; line-height: 1.15; padding: .04em .42em .08em; margin-left: .12em; transform: skewX(-20deg); }
+.tag > span { display: inline-block; transform: skewX(20deg); }
+
+.center { flex: 1; display: grid; place-items: center; padding-block: clamp(36px, 8vh, 96px) clamp(20px, 4vh, 40px); position: relative; z-index: 1; }
+.box { width: 100%; max-width: 520px; display: grid; gap: 20px; justify-items: center; text-align: center; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; font-weight: 500; color: var(--signal); }
+.status i { width: 7px; height: 7px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 4px rgba(198,244,50,.15); }
+h1 { margin: 0; font-size: clamp(2.2rem, 5.6vw, 3.4rem); line-height: 1.04; letter-spacing: -.045em; font-weight: 600; text-wrap: balance; }
+h1 span { color: var(--blue); }
+.pitch { color: var(--slate); font-size: 1.06rem; max-width: 42ch; margin: 0; text-wrap: pretty; }
+
+form { width: 100%; display: grid; gap: 10px; margin-top: 6px; }
+label.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+.done { display: grid; gap: 4px; background: var(--night-2); border: 1px solid rgba(198,244,50,.4); border-radius: 18px; padding: 16px 20px; }
+.done b { color: var(--signal); font-weight: 600; }
+.done span { color: var(--text); font-size: .95rem; }
+button[disabled] { opacity: .6; cursor: progress; }
+.fine b { color: var(--text); font-weight: 500; }
+button { flex: none; font: inherit; font-weight: 600; font-size: .95rem; border: 0; border-radius: 999px; padding: 11px 20px; background: var(--signal); color: var(--navy); cursor: pointer; white-space: nowrap; }
+button:hover { filter: brightness(1.05); }
+.fine { font-size: .78rem; color: var(--slate); margin: 0; }
+.msg { font-size: .9rem; min-height: 1.4em; margin: 0; color: var(--text); }
+
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: .8rem; color: var(--slate); }
+.foot a { color: var(--slate); }
+
+/* privacy view */
+#privacy { display: none; }
+#privacy:target { display: block; }
+body:has(#privacy:target) .center { display: none; }
+.legal { max-width: 680px; margin: 0 auto; padding-block: 40px; }
+.legal h2 { margin: 0 0 6px; font-size: 1.8rem; letter-spacing: -.03em; font-weight: 600; }
+.legal h3 { margin: 22px 0 6px; font-size: 1.05rem; font-weight: 600; }
+.legal p { margin: 0; color: var(--slate); font-size: .96rem; }
+.legal p + p { margin-top: 8px; }
+.legal .back { display: inline-block; margin-top: 26px; color: var(--signal); font-weight: 600; }
+
+.more { position: relative; z-index: 1; width: 100%; max-width: 1000px; margin: 0 auto; display: grid; gap: clamp(64px, 10vw, 112px); padding-block: 24px 40px; }
+.sec { display: grid; gap: 22px; scroll-margin-top: 24px; }
+.eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin: 0; }
+.sec h2 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+.sec .lead { margin: 0; color: var(--slate); max-width: 60ch; }
+.card { background: rgba(18,26,43,.72); border: 1px solid rgba(148,163,184,.2); border-radius: 20px; padding: 22px 24px; }
+.big { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 26px; align-items: center; }
+.big .num { font-family: var(--f-logo); font-weight: 800; font-size: clamp(3.6rem, 11vw, 6.4rem); line-height: .9; letter-spacing: -.05em; color: var(--signal); }
+.big p { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.4; color: var(--text); }
+@media (max-width: 560px) { .big { grid-template-columns: 1fr; } }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 820px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats .card { padding: 18px 20px; }
+.stats b { display: block; font-family: var(--f-logo); font-weight: 700; font-size: 1.9rem; letter-spacing: -.04em; line-height: 1.05; color: var(--paper); }
+.stats span { display: block; margin-top: 6px; font-size: .9rem; line-height: 1.4; color: var(--slate); }
+.method { margin: 0; font-size: .82rem; line-height: 1.5; color: var(--slate); max-width: 80ch; }
+.cta { display: inline-block; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: 12px 24px; background: var(--signal); color: var(--navy); text-decoration: none; }
+.cta:hover { filter: brightness(1.05); }
+
+.how summary { cursor: pointer; font-size: .85rem; color: var(--slate); }
+.how .method { margin-top: 8px; }
+.gll-lang { position: relative; }
+.gll-lang summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 1px solid rgba(148,163,184,.28); border-radius: 999px; background: rgba(18,26,43,.75); color: #E6ECF5; line-height: 1; }
+.gll-lang summary::-webkit-details-marker { display: none; }
+.gll-lang summary:focus-visible { outline: 2px solid #C6F432; outline-offset: 2px; }
+.gll-lang svg.f { width: 22px; height: 15px; border-radius: 3px; display: block; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
+.gll-lang .chev { width: 10px; height: 10px; opacity: .7; transition: transform .15s; }
+.gll-lang[open] .chev { transform: rotate(180deg); }
+.gll-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 160px; padding: 6px; background: #121A2B; border: 1px solid rgba(148,163,184,.28); border-radius: 14px; box-shadow: 0 12px 30px rgba(0,0,0,.45); z-index: 60; display: grid; gap: 2px; }
+.gll-menu a { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; color: #E6ECF5; text-decoration: none; font-size: .92rem; font-weight: 500; font-family: inherit; }
+.gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
+.gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
+
+/* waitlist version */
+.nav { display: flex; gap: 20px; align-items: center; }
+.navlink[aria-current="page"] { color: var(--signal); }
+.box, .box form { grid-template-columns: minmax(0, 1fr); }
+.box form, .box .done { max-width: 420px; }
+.box form { justify-self: center; }
+.row { display: flex; align-items: center; gap: 6px; background: var(--night-2); border: 1px solid rgba(148,163,184,.25); border-radius: 999px; padding: 6px; }
+.row:focus-within { border-color: rgba(198,244,50,.6); }
+.row input { flex: 1 1 auto; min-width: 0; font: inherit; color: var(--paper); background: transparent; border: 0; padding: 10px 14px; }
+.row input:focus-visible { outline: none; }
+.row input::placeholder { color: #8391A6; }
+.more { flex: 1; align-content: start; padding-block: clamp(40px, 8vh, 80px); }
+.head { display: grid; gap: 14px; }
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.more > .cta { justify-self: center; }
+.links { display: flex; gap: 20px; }
+/* phones: the menu links get their own row under the logo */
+@media (max-width: 560px) { .top { flex-wrap: wrap; } .nav { display: contents; } .links { order: 3; width: 100%; justify-content: center; gap: 26px; } .stats { grid-template-columns: 1fr; } .row input { padding-inline: 12px 4px; } .row button { padding-inline: 16px; } }
+
+/* studies library */
+.guide { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 36px; align-items: center; margin-top: 22px; padding: 30px 32px; text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; }
+.guide:hover { border-color: rgba(198,244,50,.55); transform: translateY(-2px); }
+.guide .pages { position: relative; height: 236px; }
+.guide .pages img { position: absolute; top: 14px; width: 150px; height: auto; aspect-ratio: 579 / 819; border-radius: 6px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 16px 34px rgba(0,0,0,.5); transition: transform .3s ease; }
+.guide .pages img:nth-child(1) { left: 0; transform: rotate(-9deg); }
+.guide .pages img:nth-child(2) { left: 84px; transform: rotate(8deg); }
+.guide .pages img:nth-child(3) { left: 40px; top: 0; transform: rotate(-1deg); }
+.guide:hover .pages img:nth-child(1) { transform: rotate(-13deg) translateX(-8px); }
+.guide:hover .pages img:nth-child(2) { transform: rotate(12deg) translateX(8px); }
+.guide .g-eyebrow { display: block; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-weight: 600; margin-bottom: 8px; }
+.guide h3 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.2; color: var(--paper); text-wrap: balance; }
+.guide ul { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+.guide li { position: relative; padding-left: 26px; color: var(--text); font-size: .98rem; line-height: 1.45; }
+.guide li::before { content: "✓"; position: absolute; left: 0; top: 0; color: var(--signal); font-weight: 700; }
+.guide .g-note { margin: -8px 0 16px; font-size: .85rem; color: var(--slate); }
+.guide .g-btn { display: inline-block; background: var(--signal); color: #0B1220; font-weight: 600; padding: 11px 20px; border-radius: 999px; }
+@media (max-width: 640px) {
+  .guide { grid-template-columns: 1fr; gap: 22px; padding: 24px 20px; }
+  .guide .pages { width: 240px; height: 220px; margin: 0 auto; }
+  .guide h3 { font-size: 1.25rem; }
+  .guide .g-btn { display: block; text-align: center; }
+}
+.guide { margin-top: 0; }
+.feature { display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding: clamp(24px, 4vw, 44px); text-decoration: none; color: inherit; transition: border-color .2s; }
+.feature:hover { border-color: rgba(198,244,50,.55); }
+.feature h2 { margin: 10px 0 14px; font-size: clamp(1.7rem, 3.6vw, 2.5rem); line-height: 1.08; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+.feature p { margin: 0; color: var(--slate); text-wrap: pretty; }
+.g-eyebrow { font-size: .88rem; color: var(--signal); font-weight: 600; }
+.feature .g-btn { display: inline-block; margin-top: 24px; background: var(--signal); color: var(--navy); font-weight: 600; padding: 11px 20px; border-radius: 999px; }
+.f-viz .dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: 7px; }
+.f-viz .dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(148,163,184,.22); }
+.f-viz .dots i.on { background: var(--signal); }
+.f-viz p { margin-top: 14px; font-size: .92rem; }
+@media (max-width: 720px) { .feature { grid-template-columns: minmax(0, 1fr); } .f-viz { max-width: 260px; } }
+
+/* founder card and closing bar */
+.card.founder { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 36px; padding-block: 0; overflow: hidden; }
+.founder img { display: block; width: 100%; height: calc(100% - 24px); max-height: 340px; object-fit: contain; object-position: center bottom; align-self: end; }
+.founder > div { padding: 34px 0; align-self: center; }
+.card.founder h2 { margin: 0 0 18px; font-size: clamp(1.7rem, 3.2vw, 2.3rem); line-height: 1.1; letter-spacing: -.03em; font-weight: 600; text-wrap: balance; }
+.founder h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 4px; background: var(--signal); margin-top: 16px; }
+.founder .catch-p { margin: 0; font-size: 1.08rem; line-height: 1.65; color: var(--text); max-width: 64ch; text-wrap: pretty; }
+.founder .who { margin: 18px 0 0; font-size: .9rem; color: var(--slate); }
+.founder .who b { color: var(--paper); font-weight: 600; }
+.founder .passion { margin: 6px 0 0; font-size: .95rem; color: var(--slate); }
+.founder a { color: var(--text); font-weight: 500; }
+.last { display: grid; gap: 18px; justify-items: center; text-align: center; }
+.last h2 { margin: 0; font-size: clamp(1.7rem, 3.6vw, 2.4rem); line-height: 1.1; letter-spacing: -.035em; font-weight: 600; text-wrap: balance; }
+.last p { margin: 0; color: var(--slate); max-width: 46ch; text-wrap: balance; }
+@media (max-width: 720px) { .card.founder { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 22px; } .founder img { width: 220px; height: auto; margin: 0 auto; } .founder > div { padding: 18px 0 26px; } }
+/* visual study page */
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 50; background: var(--signal); transform: scaleX(0); transform-origin: 0 0; }
+.study { position: relative; z-index: 1; width: 100%; max-width: 1040px; margin: 0 auto; display: grid; gap: clamp(88px, 14vw, 168px); padding-block: clamp(40px, 8vh, 88px) 80px; }
+.study h2 { margin: 0; font-size: clamp(1.8rem, 4.2vw, 2.9rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 600; text-wrap: balance; }
+.study p { margin: 0; text-wrap: pretty; }
+.s-hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(32px, 6vw, 80px); align-items: center; }
+.s-hero > div { display: grid; gap: 20px; }
+.s-lead { color: var(--slate); font-size: 1.1rem; max-width: 44ch; }
+.dots { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(6px, 1.1vw, 11px); max-width: 360px; width: 100%; justify-self: center; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: rgba(148,163,184,.22); }
+.dots i.on { background: var(--signal); }
+.dots-cap { max-width: 360px; width: 100%; justify-self: center; color: var(--text); font-size: 1.05rem; line-height: 1.4; }
+.dots-cap b { font-size: 1.5rem; font-weight: 600; letter-spacing: -.03em; color: var(--paper); }
+.path { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.path a { display: grid; gap: 10px; height: 100%; align-content: start; padding: 16px; border-radius: 16px; border: 1px solid rgba(148,163,184,.2); background: rgba(18,26,43,.72); text-decoration: none; font-size: .9rem; line-height: 1.35; color: var(--text); transition: border-color .2s; }
+.path a:hover { border-color: rgba(198,244,50,.6); }
+.path b { font-size: 1.3rem; font-weight: 600; color: var(--signal); line-height: 1; }
+.reason { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 6vw, 80px); align-items: center; scroll-margin-top: 40px; }
+.reason > .txt { display: grid; gap: 18px; }
+.reason:nth-of-type(even) > .txt { order: 2; }
+.no { font-size: .95rem; font-weight: 600; color: var(--signal); }
+.no span { color: var(--slate); font-weight: 500; }
+.reason .txt > p { color: var(--text); font-size: 1.08rem; max-width: 46ch; }
+.fix { display: grid; gap: 4px; padding: 16px 20px; border-radius: 14px; background: rgba(198,244,50,.08); color: var(--text); }
+.fix b { color: var(--signal); font-weight: 600; font-size: .88rem; }
+.viz { background: rgba(18,26,43,.78); border: 1px solid rgba(148,163,184,.2); border-radius: 22px; padding: clamp(20px, 3vw, 30px); margin: 0; min-width: 0; }
+.viz h3 { margin: 0 0 20px; font-size: 1.02rem; font-weight: 600; line-height: 1.35; }
+.viz .src { margin-top: 20px; font-size: .78rem; line-height: 1.5; color: var(--slate); }
+.viz .src a { color: var(--slate); }
+.hb { display: grid; gap: 18px; }
+.hb .r { display: grid; gap: 7px; }
+.hb .l { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: .96rem; color: var(--text); }
+.hb .l b { font-size: 1.3rem; font-weight: 600; letter-spacing: -.02em; color: var(--paper); white-space: nowrap; }
+.hb .t { height: 16px; }
+.hb .t i { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--blue); transform-origin: 0 0; }
+.hb .t i.hi { background: var(--signal); } .hb .t i.lo { background: #64748B; }
+.seg { display: flex; gap: 2px; height: 28px; }
+.seg i { border-radius: 4px; font-style: normal; font-size: .82rem; font-weight: 600; line-height: 28px; padding-left: 9px; }
+.seg .a { background: #64748B; color: #fff; } .seg .b { background: var(--signal); color: var(--navy); }
+.key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; font-size: .9rem; color: var(--text); }
+.key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; background: #64748B; }
+.key .kb::before { background: var(--signal); }
+.hero-n { font-size: clamp(3rem, 7vw, 4.4rem); line-height: 1; font-weight: 600; letter-spacing: -.05em; margin-bottom: 18px !important; }
+.offers { display: grid; gap: 12px; }
+.offers > div { border-radius: 16px; padding: 20px 22px; border: 1px solid rgba(148,163,184,.22); }
+.offers small { display: block; font-size: .8rem; color: var(--slate); margin-bottom: 8px; }
+.offers b { display: block; font-size: 1.25rem; line-height: 1.2; font-weight: 600; letter-spacing: -.02em; }
+.offers p { margin-top: 6px; font-size: .94rem; color: var(--slate); }
+.offers .good { background: var(--signal); border-color: var(--signal); }
+.offers .good, .offers .good small, .offers .good p { color: var(--navy); }
+.phones { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.phones figcaption { margin-top: 10px; font-size: .86rem; color: var(--slate); text-align: center; }
+.phones figure { margin: 0; }
+.ph { border-radius: 24px; border: 5px solid #26324A; background: #fff; color: #0C1A31; padding: 16px 12px; min-height: 272px; display: flex; flex-direction: column; gap: 8px; font-size: .78rem; line-height: 1.35; }
+.ph strong { font-size: 1.02rem; line-height: 1.15; letter-spacing: -.02em; }
+.ph .brand { font-size: .68rem; font-weight: 600; color: #64748B; }
+.ph .pic { height: 62px; border-radius: 8px; background: #DDE3EC; }
+.ph .menu { color: #64748B; border-top: 1px solid #E2E8F0; padding-top: 6px; }
+.ph .go { margin-top: auto; background: var(--signal); border-radius: 999px; padding: 9px; text-align: center; font-weight: 600; }
+.nums { display: grid; gap: 28px; }
+.cols { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; align-items: end; height: 220px; border-bottom: 1px solid rgba(148,163,184,.35); position: relative; }
+.cols div { display: grid; justify-items: center; align-content: end; height: 100%; outline-offset: -2px; }
+.cols i { display: block; width: 24px; border-radius: 4px 4px 0 0; background: var(--blue); transform-origin: 0 100%; }
+.cols b { font-size: .95rem; font-weight: 600; margin-bottom: 6px; }
+.xl { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; margin-top: 8px; font-size: .78rem; color: var(--slate); text-align: center; }
+.pair { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; }
+.pair .viz { display: flex; flex-direction: column; }
+.pair .viz > .src { margin-top: auto; padding-top: 20px; }
+.viz .say { color: var(--text); font-size: 1.02rem; }
+.calc { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.inputs { display: grid; gap: 20px; }
+.inp label { display: flex; justify-content: space-between; gap: 12px; font-size: .96rem; color: var(--text); margin-bottom: 8px; }
+.inp label b { font-weight: 600; color: var(--paper); white-space: nowrap; }
+.inp input { width: 100%; accent-color: var(--signal); }
+.result { background: var(--signal); color: var(--navy); border-radius: 22px; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 4px; }
+.result .bigv { font-size: clamp(3.4rem, 8vw, 5.2rem); font-weight: 600; line-height: 1; letter-spacing: -.05em; }
+.result .rw { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(12,26,49,.2); padding-top: 12px; margin-top: 12px; }
+.result small { margin-top: auto; padding-top: 18px; font-size: .8rem; line-height: 1.45; }
+.end { text-align: center; display: grid; gap: 20px; justify-items: center; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.ghost { display: inline-block; font-weight: 600; font-size: .95rem; border-radius: 999px; padding: 11px 24px; border: 1px solid rgba(148,163,184,.45); color: var(--paper); text-decoration: none; }
+.ghost:hover { border-color: var(--paper); }
+.get { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(28px, 6vw, 72px); align-items: center; scroll-margin-top: 40px; background: rgba(18,26,43,.78); border: 1px solid rgba(148,163,184,.2); border-radius: 26px; padding: clamp(22px, 4vw, 48px); }
+.get img { width: 100%; height: auto; border-radius: 12px; border: 1px solid rgba(148,163,184,.25); }
+.get form, .got { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; max-width: 480px; }
+.get form[hidden], .got[hidden] { display: none; }
+.got:focus { outline: none; }
+.got .btns { justify-content: flex-start; margin-top: 6px; }
+.get .row { background: var(--night); }
+.get .msg:empty { display: none; }
+.tick { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; line-height: 1.45; color: var(--text); cursor: pointer; }
+.tick input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--signal); }
+.meth { border-top: 1px solid rgba(148,163,184,.2); }
+.meth details { border-bottom: 1px solid rgba(148,163,184,.2); }
+.meth summary { cursor: pointer; padding: 18px 0; font-weight: 600; }
+.meth summary:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; border-radius: 6px; }
+.meth details > div { padding-bottom: 22px; display: grid; gap: 12px; color: var(--slate); font-size: .95rem; max-width: 76ch; }
+.meth ul { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.meth table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.meth td, .meth th { text-align: left; padding: 7px 12px 7px 0; border-bottom: 1px solid rgba(148,163,184,.14); font-weight: 400; }
+.meth td { text-align: right; white-space: nowrap; color: var(--text); }
+/* bars grow once when they scroll into view; everything is visible without JavaScript */
+.js .viz:not(.in) .hb .t i { transform: scaleX(0); } .js .viz:not(.in) .cols i { transform: scaleY(0); }
+.hb .t i { transition: transform .8s cubic-bezier(.2,.7,.2,1); } .cols i { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+@media (prefers-reduced-motion: reduce) { .js .viz .hb .t i, .js .viz .cols i { transform: none !important; transition: none; } }
+@media (max-width: 860px) {
+  .get img { max-width: 170px; }
+  .s-hero, .reason, .pair, .calc, .get { grid-template-columns: minmax(0, 1fr); }
+  .reason:nth-of-type(even) > .txt { order: 0; }
+  .path { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+  .get .row { flex-direction: column; align-items: stretch; border-radius: 22px; } .get .row button { width: 100%; }
+  .xl { font-size: .7rem; } .xl span { padding-inline: 4px; }
+}
+</style>
+</head>
+<body>
+<!-- Generated by tools/build_site.py: edit that file, not this one -->
+<div class="bg" aria-hidden="true"><div class="glow blue"></div><div class="glow lime"></div><div class="lines"></div></div>
+<div class="shell">
+  <header class="top">
+    <a class="lockup" href="/" aria-label="Gym Lead Lab">Gym Lead<span class="tag"><span>Lab</span></span></a>
+    <nav class="nav" aria-label="Menüü">
+      <span class="links"><a class="navlink" href="/mission/?lang=et">Missioon</a><a class="navlink" href="/uuringud/" aria-current="page">Uuringud</a></span>
+      <details class="gll-lang"><summary aria-label="Keel / Language / Nyelv: Eesti"><span class="gll-cur"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/uuringud/miks-huvilised-ei-joua/" hreflang="et" lang="et" aria-current="page"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/en/studies/" hreflang="en" lang="en"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a><a href="/hu/kutatasok/" hreflang="hu" lang="hu"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script>
+    </nav>
+  </header>
+  <div class="progress" aria-hidden="true"></div>
+  <main class="study" id="top">
+    <header class="s-hero">
+      <div>
+        <p class="eyebrow">Gym Lead Labi uuring · Eesti 2026</p>
+        <h1>6 peamist põhjust, miks huvilised <span>spordiklubisse ei jõua</span></h1>
+        <p class="s-lead">Vaatasime läbi 226 Eesti spordiklubi ja stuudio kodulehte ning 249 videot sellest, kuidas klubid kasvavad. Siin on kuus kohta, kus huviline enne esimest trenni kaob.</p>
+      </div>
+      <div>
+        <div class="dots" role="img" aria-label="Sajast täpist 14 on rohelised: nii suurel osal klubide kodulehtedest on proovitrenn"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="dots-cap"><b>14 kodulehel sajast</b><br>on proovitrenn kirjas.</p>
+      </div>
+    </header>
+
+    <nav aria-label="Kuus põhjust">
+      <ol class="path">
+        <li><a href="#p1"><b>1</b>Pakkumine on liiga üldine</a></li>
+        <li><a href="#p2"><b>2</b>Kodulehelt ei leia vastuseid</a></li>
+        <li><a href="#p3"><b>3</b>Esimene samm on liiga raske</a></li>
+        <li><a href="#p4"><b>4</b>Vastus tuleb liiga hilja</a></li>
+        <li><a href="#p5"><b>5</b>Otsustamisel ei aita keegi</a></li>
+        <li><a href="#p6"><b>6</b>Küsijad ununevad</a></li>
+      </ol>
+    </nav>
+
+    <section class="reason" id="p1">
+      <div class="txt">
+        <p class="no">1 <span>/ 6</span></p>
+        <h2>Pakkumine on liiga üldine</h2>
+        <p>Keegi ei unista kümnest personaaltreeningust. Inimene tahab, et selg ei valutaks, saalis oleks julgem olla või suveks vorm parem.</p>
+        <p class="fix"><b>Mida teha</b>Kirjuta pakkumisse, kellele see on, mis sellest tuleb ja millal algab.</p>
+      </div>
+      <figure class="viz">
+        <h3>Sama teenus, kaks pakkumist</h3>
+        <div class="offers">
+          <div><small>Enne</small><b>Personaaltreening</b><p>10 trenni · 350 €<br>Ajad kokkuleppel</p></div>
+          <div class="good"><small>Pärast</small><b>6 nädalaga tugevaks</b><p>Algajatele naistele · grupis kuni 6<br>Algus 12. jaanuaril · 149 €, kõik hinnas</p></div>
+        </div>
+        <p class="src">Näide. Pakkumised ja hinnad on välja mõeldud.</p>
+      </figure>
+    </section>
+
+    <section class="reason" id="p2">
+      <div class="txt">
+        <p class="no">2 <span>/ 6</span></p>
+        <h2>Kodulehelt ei leia vastuseid</h2>
+        <p>Klubi otsijal on kolm küsimust: palju maksab, millal saab tulla ja kuidas alustada. Kui vastust kohe pole, on järgmise klubi leht juba lahti.</p>
+        <p class="fix"><b>Mida teha</b>Pane lehe ülaossa üks pakkumine, hind ja broneerimisnupp. Vaata leht oma telefonis üle.</p>
+      </div>
+      <figure class="viz">
+        <h3>Mida Eesti klubide kodulehtedelt ei leia</h3>
+        <div class="hb">
+          <div class="r" title="195 kodulehte 226-st"><div class="l"><span>Proovitrenn</span><b>86%</b></div><div class="t"><i style="width:86.3%"></i></div></div>
+          <div class="r" title="147 kodulehte 226-st"><div class="l"><span>Online-broneerimine</span><b>65%</b></div><div class="t"><i style="width:65%"></i></div></div>
+          <div class="r" title="99 kodulehte 226-st"><div class="l"><span>Tunniplaan</span><b>44%</b></div><div class="t"><i style="width:43.8%"></i></div></div>
+          <div class="r" title="95 kodulehte 226-st"><div class="l"><span>Hind</span><b>42%</b></div><div class="t"><i style="width:42%"></i></div></div>
+        </div>
+        <p class="src">Gym Lead Lab, detsember 2026. 226 klubi ja stuudio kodulehte.</p>
+      </figure>
+    </section>
+
+    <section class="reason" id="p3">
+      <div class="txt">
+        <p class="no">3 <span>/ 6</span></p>
+        <h2>Esimene samm on liiga raske</h2>
+        <p>„Astu kunagi läbi“ jääb enamasti tegemata. Uuel inimesel on vaja üht selget ja väikest sammu, mille järel ta teab, mis päeval tulla.</p>
+        <p class="fix"><b>Mida teha</b>Pane igasse postitusse ja reklaami sama järgmine samm: broneeri proovitrenn.</p>
+      </div>
+      <div class="viz">
+        <h3>Kumma lehe pealt sa ise trenni tuleksid?</h3>
+        <div class="phones">
+          <figure><div class="ph"><span class="brand">IRONHAUS ☰</span><div class="pic"></div><strong>Tere tulemast Ironhausi</strong><span>Kaasaegne jõusaal heade masinate ja sõbraliku õhkkonnaga.</span><span class="menu">Meist<br>Teenused<br>Hinnad küsimisel</span></div><figcaption>Tavaline koduleht</figcaption></figure>
+          <figure><div class="ph"><span class="brand">IRONHAUS · KALAMAJA</span><strong>Esimene nädal koos treeneriga. 19 €.</strong><span>3 min Balti jaamast<br>Tunnis kuni 8 inimest</span><div class="pic"></div><span>Edasi alates 59 € kuus</span><span class="go">Broneeri nädal</span></div><figcaption>Üks selge samm</figcaption></figure>
+        </div>
+        <p class="src">Näide, klubi ja hinnad on välja mõeldud.</p>
+      </div>
+    </section>
+
+    <section class="reason" id="p4">
+      <div class="txt">
+        <p class="no">4 <span>/ 6</span></p>
+        <h2>Vastus tuleb liiga hilja</h2>
+        <p>Kes täidab vormi, mõtleb trennile praegu. Tunni pärast on tal mõtted juba õhtusöögil. Või räägib ta klubiga, kes helistas esimesena.</p>
+        <p class="fix"><b>Mida teha</b>Saada kohe automaatne sõnum ja helista viie minuti jooksul.</p>
+      </div>
+      <figure class="viz">
+        <h3>Kui kaua huviline vastust ootab</h3>
+        <div class="hb">
+          <div class="r"><div class="l"><span>Kohalik ettevõte keskmiselt</span><b>42 tundi</b></div><div class="t"><i class="lo" style="width:100%"></i></div></div>
+          <div class="r"><div class="l"><span>Soovitus</span><b>5 minutit</b></div><div class="t"><i class="hi" style="width:3px;border-radius:0 2px 2px 0"></i></div></div>
+        </div>
+        <p class="src">USA kohalikud ettevõtted, mitte ainult spordiklubid. Number on pärit agentuurilt <a href="https://www.youtube.com/watch?v=CTyvC4mG1yE" rel="noopener">Gym Members Now</a>.</p>
+      </figure>
+    </section>
+
+    <section class="reason" id="p5">
+      <div class="txt">
+        <p class="no">5 <span>/ 6</span></p>
+        <h2>Otsustamisel ei aita keegi</h2>
+        <p>Survet ei taha keegi. Aga kui keegi ei aita, läheb inimene „järele mõtlema“ ja tagasi ei tule. Hea müüja küsib, kuulab ja võtab kahtlused maha.</p>
+        <p class="fix"><b>Mida teha</b>Ära küsi, kas inimene tahab liituda. Paku kaht varianti ja küsi, kumb sobib.</p>
+      </div>
+      <figure class="viz">
+        <h3>Kui suur osa huvilistest liitus ühes USA klubis</h3>
+        <div class="hb">
+          <div class="r"><div class="l"><span>Müüs treener</span><b>12%</b></div><div class="t"><i class="lo" style="width:12%"></i></div></div>
+          <div class="r"><div class="l"><span>Müüs eraldi müüja</span><b>68%</b></div><div class="t"><i class="hi" style="width:68%"></i></div></div>
+        </div>
+        <p class="src">Ühe klubi lugu, muutus ühe kuuga. Rääkis <a href="https://www.youtube.com/watch?v=EsAoI151q80&amp;t=475s" rel="noopener">The Gym Business Coach</a>.</p>
+      </figure>
+    </section>
+
+    <section class="reason" id="p6">
+      <div class="txt">
+        <p class="no">6 <span>/ 6</span></p>
+        <h2>Küsijad ununevad</h2>
+        <p>„Praegu mitte“ ei tähenda „mitte kunagi“. Enamik ei osta kohe, aga klubi on neile selleks ajaks juba helistamise lõpetanud.</p>
+        <p class="fix"><b>Mida teha</b>Hoia kõik päringud ühes nimekirjas ja kirjuta paar korda aastas. Ainult neile, kes on selleks loa andnud.</p>
+      </div>
+      <figure class="viz">
+        <h3>Enamik küsijaid ei osta esimese kolme kuu jooksul</h3>
+        <div class="seg" role="img" aria-label="63 protsenti ei osta esimese kolme kuu jooksul, 37 protsenti ülejäänud"><i class="b" style="width:63%">63%</i><i class="a" style="width:37%">37%</i></div>
+        <div class="key"><span class="kb">Ei osta esimese 3 kuu jooksul</span><span>Ülejäänud</span></div>
+        <p class="src">USA ettevõtete päringud, mitte ainult spordiklubid. Uuringut tsiteeris <a href="https://www.youtube.com/watch?v=gnP5rnT24fQ&amp;t=227s" rel="noopener">GSD Show</a>.</p>
+      </figure>
+    </section>
+
+    <div class="nums">
+      <h2>Eesti klubid numbrites</h2>
+      <div class="pair">
+        <figure class="viz">
+          <h3>Kuu aega trenni maksab tavaliselt umbes 62 €</h3>
+          <div class="cols"><div role="img" aria-label="alla 20 €: 6 klubi" title="alla 20 €: 6 klubi"><b>6</b><i style="height:39px"></i></div><div role="img" aria-label="20–39 €: 20 klubi" title="20–39 €: 20 klubi"><b>20</b><i style="height:130px"></i></div><div role="img" aria-label="40–59 €: 26 klubi" title="40–59 €: 26 klubi"><b>26</b><i style="height:169px"></i></div><div role="img" aria-label="60–79 €: 20 klubi" title="60–79 €: 20 klubi"><b>20</b><i style="height:130px"></i></div><div role="img" aria-label="80–99 €: 21 klubi" title="80–99 €: 21 klubi"><b>21</b><i style="height:136.5px"></i></div><div role="img" aria-label="100–119 €: 12 klubi" title="100–119 €: 12 klubi"><b>12</b><i style="height:78px"></i></div><div role="img" aria-label="120 € ja rohkem: 10 klubi" title="120 € ja rohkem: 10 klubi"><b>10</b><i style="height:65px"></i></div></div>
+          <div class="xl" aria-hidden="true"><span>alla 20</span><span>20–39</span><span>40–59</span><span>60–79</span><span>80–99</span><span>100–119</span><span>120+</span></div>
+          <p class="src">Klubide arv kuuhinna järgi eurodes. 115 hinnakirja, 62 € on mediaan: pooled küsivad vähem, pooled rohkem.</p>
+        </figure>
+        <figure class="viz">
+          <h3>Google'i arvustusi on vähe</h3>
+          <p class="hero-n">77%</p>
+          <p class="say">asukohtadest on Google'is alla 20 arvustuse. Paar uut kuus ja oled enamikust ees.</p>
+          <p class="src">544 asukohta, detsember 2026.</p>
+        </figure>
+      </div>
+    </div>
+
+    <div class="nums" id="arvuta">
+      <h2>Mitu liiget jääb klubil saamata?</h2>
+      <p class="s-lead">Sea liugurid klubi numbrite järgi. Võrdluseks võtsime sihi, kus trenni jõuab 40% küsijatest ja neist liitub 70%.</p>
+      <div class="calc">
+        <div class="viz inputs">
+          <div class="inp"><label for="r_enq">Päringuid kuus <b id="v_enq">40</b></label><input type="range" id="r_enq" min="5" max="200" step="5" value="40"></div>
+          <div class="inp"><label for="r_show">Trenni jõuab <b id="v_show">20%</b></label><input type="range" id="r_show" min="5" max="80" step="5" value="20"></div>
+          <div class="inp"><label for="r_join">Neist liitub <b id="v_join">45%</b></label><input type="range" id="r_join" min="10" max="95" step="5" value="45"></div>
+          <div class="inp"><label for="r_price">Kuupileti hind <b id="v_price">62 €</b></label><input type="range" id="r_price" min="20" max="200" step="1" value="62"></div>
+          <div class="inp"><label for="r_stay">Mitu kuud liige käib <b id="v_stay">10</b></label><input type="range" id="r_stay" min="2" max="24" step="1" value="10"></div>
+        </div>
+        <div class="result" aria-live="polite">
+          <span>Klubil jääb saamata umbes</span>
+          <span class="bigv" id="o_members">7,6</span>
+          <span id="o_label">uut liiget kuus</span>
+          <div class="rw"><span>Uusi liikmeid praegu</span><b id="o_now">3,6</b></div>
+          <div class="rw"><span>Kui jõuad sihini</span><b id="o_target">11,2</b></div>
+          <div class="rw"><span>Aastaga saamata jäänud tulu</span><b id="o_value"></b></div>
+          <small>Umbkaudne arvutus, mitte lubadus. Tulu = saamata liikmed × kuupilet × kuud, mis liige käib.</small>
+        </div>
+      </div>
+    </div>
+
+    <section class="get" id="juhend" aria-labelledby="get-title">
+      <img src="/kit/et/assets/lk-1.png" width="662" height="936" alt="Juhendi kaas: 6 peamist põhjust, miks huvilised spordiklubisse ei jõua" loading="lazy">
+      <div>
+        <form id="guide" novalidate>
+          <h2 id="get-title">Võta juhend kaasa</h2>
+          <p class="s-lead">18 lehte PDF-ina: 10 valmis sõnumit, viie päeva plaan ja kontrollnimekiri. Tasuta.</p>
+          <label class="sr" for="g_email">E-posti aadress</label>
+          <div class="row">
+            <input id="g_email" name="email" type="email" placeholder="E-posti aadress" autocomplete="email" required>
+            <button type="submit">Saan juhendi</button>
+          </div>
+          <label class="tick"><input type="checkbox" name="consent_email" value="yes"><span>Saatke mulle vahel nõuandeid klubi kasvatamise kohta. Loobuda saan igal ajal.</span></label>
+          <input type="hidden" name="source" value="Estonian study: 6 pohjust (gymleadlab.eu/uuringud)">
+          <input type="hidden" name="lang" value="et">
+          <input type="hidden" name="consent_text">
+          <input type="hidden" name="consent_time">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+          <p class="msg" id="g_msg" role="status" aria-live="polite"></p>
+          <p class="fine">Ilma linnukeseta me sulle uudiskirju ei saada. <a href="/kit/et/#privacy">Privaatsus</a></p>
+        </form>
+        <div id="g_done" class="got" role="status" tabindex="-1" hidden>
+          <h2>Juhend on sinu</h2>
+          <p class="s-lead">Alusta teisest lehest, see võtab paar minutit.</p>
+          <div class="btns">
+            <a class="cta" href="/kit/et/6-pohjust-miks-inimesed-sinu-klubi-vahele-jatavad.pdf" download="6-peamist-pohjust-miks-huvilised-spordiklubisse-ei-joua.pdf">Laadi alla PDF</a>
+            <a class="ghost" href="/">Liitu ootenimekirjaga</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="meth">
+      <details><summary>Kuidas me seda mõõtsime?</summary><div>
+        <p>Detsembris 2026 koostasime äriregistri ja Google Mapsi avalike andmete põhjal nimekirja 437 Eesti spordiklubist, treeningstuudiost ja personaaltreenerist. Kokku on neil 544 asukohta. Kodulehe leidsime 248-l ja neist 226 käisime läbi.</p>
+        <p>Lehti luges programm, mis otsis hindu, tunniplaani, proovitrenni ja broneerimist. Üksik leht võis seega valesti kirja saada. 51 klubi hinna vaatasime käsitsi üle. Kui klubi müüb ainult pakette või üksikuid kordi, arvutasime hinna ümber ühe kuu peale.</p>
+        <p>Klubide nimesid ega tulemusi me ei avalda.</p>
+      </div></details>
+      <details><summary>Kõik Eesti numbrid tabelina</summary><div><table>
+        <tr><th>Kodulehel on proovitrenn</th><td>31 / 226</td></tr>
+        <tr><th>Kodulehel saab online'is broneerida</th><td>79 / 226</td></tr>
+        <tr><th>Kodulehel pole tunniplaani</th><td>99 / 226</td></tr>
+        <tr><th>Kodulehel pole hinda</th><td>95 / 226</td></tr>
+        <tr><th>Asukohti, millel on alla 20 Google'i arvustuse</th><td>421 / 544</td></tr>
+        <tr><th>Kuuhind, mediaan (115 klubi)</th><td>62 €</td></tr>
+        <tr><th>Kuuhind alla 20 €</th><td>6 / 115</td></tr>
+        <tr><th>Kuuhind 20–39 €</th><td>20 / 115</td></tr>
+        <tr><th>Kuuhind 40–59 €</th><td>26 / 115</td></tr>
+        <tr><th>Kuuhind 60–79 €</th><td>20 / 115</td></tr>
+        <tr><th>Kuuhind 80–99 €</th><td>21 / 115</td></tr>
+        <tr><th>Kuuhind 100–119 €</th><td>12 / 115</td></tr>
+        <tr><th>Kuuhind 120 € ja rohkem</th><td>10 / 115</td></tr>
+      </table></div></details>
+      <details><summary>Kust on pärit teised numbrid?</summary><div>
+        <p>Nõustajate numbrid tulevad nende endi avalikust jutust oma klientide kohta. Need ei ole teadusuuringud ega käi Eesti kohta. Ühegi nimetatud ettevõttega pole Gym Lead Lab seotud.</p>
+        <ul>
+          <li><b>42 tundi:</b> Gym Members Now (USA), <a href="https://www.youtube.com/watch?v=CTyvC4mG1yE" rel="noopener">video</a></li>
+          <li><b>12% ja 68%:</b> The Gym Business Coach (USA), <a href="https://www.youtube.com/watch?v=EsAoI151q80&amp;t=475s" rel="noopener">video</a></li>
+          <li><b>63%:</b> GSD Show (USA), <a href="https://www.youtube.com/watch?v=gnP5rnT24fQ&amp;t=227s" rel="noopener">video</a></li>
+          <li><b>Siht kalkulaatoris:</b> 70% liitujaid on nõustajate soovitatud tase (allikad juhendi viimasel lehel). 40% trenni jõudjaid on meie enda valitud siht, mitte mõõdetud keskmine.</li>
+        </ul>
+      </div></details>
+    </div>
+
+    <section class="card founder" aria-labelledby="founder-title">
+      <img src="/mission/hain-portrait.png" width="250" height="298" alt="Hain Särg, Gym Lead Labi asutaja" loading="lazy">
+      <div>
+        <h2 id="founder-title">Trenni alustamist ei peaks keegi kartma</h2>
+        <p class="catch-p">Trennis käin iga päev ja ilma selleta ma oma päeva ette ei kujuta. Gym Lead Labi tegin sellepärast, et liiga paljud jäävad saalist eemale hirmu pärast. Seda tahan muuta. Aitame klubidel teha esimese sammu lihtsaks ja turvaliseks.</p>
+        <p class="who"><b>Hain Särg</b>, Gym Lead Labi asutaja</p>
+        <p class="passion">See on mulle südameasi. <a href="/mission/?lang=et">Loe, miks ma selle projektiga alustasin →</a></p>
+      </div>
+    </section>
+    <section class="last" aria-labelledby="last-title">
+      <h2 id="last-title">Tahad klubisse rohkem liikmeid?</h2>
+      <p>Liitu ootenimekirjaga ja kirjutame sulle, kui võtame uusi klubisid juurde.</p>
+      <a class="cta" href="/">Liitu ootenimekirjaga</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Gym Lead Lab · OÜ Eulers</span>
+    <span><a href="/#privacy">Privaatsus</a></span>
+  </footer>
+</div>
+<script>
+(function () {
+  const bar = document.querySelector('.progress'), root = document.documentElement;
+  function prog() { const h = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; }
+  addEventListener('scroll', prog, { passive: true }); addEventListener('resize', prog); prog();
+  if ('IntersectionObserver' in window) {
+    root.classList.add('js');
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .25 });
+    document.querySelectorAll('.viz').forEach((v) => io.observe(v));
+  }
+  const $ = (id) => document.getElementById(id);
+  const eur = (n) => Math.round(n).toLocaleString('et-EE') + ' €';
+  const num = (n) => n.toFixed(1).replace('.0', '').replace('.', ',');
+  function calc() {
+    const enq = +$('r_enq').value, show = +$('r_show').value / 100, join = +$('r_join').value / 100, price = +$('r_price').value, stay = +$('r_stay').value;
+    $('v_enq').textContent = enq; $('v_show').textContent = Math.round(show * 100) + '%'; $('v_join').textContent = Math.round(join * 100) + '%';
+    $('v_price').textContent = eur(price); $('v_stay').textContent = stay;
+    const now = enq * show * join, target = enq * Math.max(show, .4) * Math.max(join, .7), missed = Math.max(0, target - now);
+    $('o_members').textContent = missed < 10 ? num(missed) : Math.round(missed);
+    $('o_label').textContent = missed === 0 ? 'Oled juba sihil. Tubli!' : 'uut liiget kuus';
+    $('o_now').textContent = num(now); $('o_target').textContent = num(target); $('o_value').textContent = eur(missed * 12 * price * stay);
+  }
+  ['r_enq', 'r_show', 'r_join', 'r_price', 'r_stay'].forEach((id) => $(id).addEventListener('input', calc));
+  calc();
+
+  /* the guide is shown only after the email has been accepted */
+  const form = $('guide'), msg = $('g_msg'), btn = form.querySelector('button');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.value.trim())) { msg.textContent = 'Selline e-posti aadress ei tundu õige.'; form.email.focus(); return; }
+    form.consent_time.value = new Date().toISOString();
+    form.consent_text.value = form.consent_email.checked ? 'Agreed to: email tips | Shown in Estonian: ' + form.consent_email.parentNode.textContent.trim() : 'Guide only, no marketing consent';
+    btn.disabled = true; msg.textContent = 'Saadan…';
+    fetch('https://formspree.io/f/xljbynza', { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then((r) => { if (!r.ok) throw new Error(r.status); form.hidden = true; $('g_done').hidden = false; $('g_done').focus(); })
+      .catch(() => { btn.disabled = false; msg.textContent = 'Midagi läks viltu. Proovi uuesti või kirjuta hain.sarg@gmail.com.'; });
+  });
+})();
+</script>
+</body>
+</html>

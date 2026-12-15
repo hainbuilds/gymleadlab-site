@@ -291,6 +291,13 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
 .gll-menu a:hover, .gll-menu a:focus-visible { background: rgba(148,163,184,.16); }
 .gll-menu a[aria-current="page"], .gll-menu a[aria-current="true"] { display: none; }
 </style>
+<style id="gll-nav-css">
+.links { display: inline-flex; gap: 20px; }
+.links a { color: #DCE3EE; font-size: .88rem; font-weight: 500; text-decoration: none; }
+.links a:hover { text-decoration: underline; }
+.links a[aria-current="page"] { color: #C6F432; }
+@media (max-width: 760px) { .links { display: none; } }
+</style>
 </head>
 <body>
 
@@ -301,8 +308,8 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
 </div>
 
 <header><div class="wrap">
-  <a class="lockup" href="#top">Gym Lead<span class="tag"><span>Lab</span></span></a>
-  <span class="hdr-r"><details class="gll-lang"><summary aria-label="Keel / Nyelv / Language: English"><span class="gll-cur"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-cur"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-cur)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/kit/hu/" hreflang="hu" lang="hu"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a><a href="/kit/et/" hreflang="et" lang="et"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/kit/en/" hreflang="en" lang="en" aria-current="page"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script><a class="cta-link" href="#get">Get the free guide</a></span>
+  <a class="lockup" href="/en/">Gym Lead<span class="tag"><span>Lab</span></span></a>
+  <span class="hdr-r"><span class="links"><a class="navlink" href="/mission/?lang=en">Mission</a><a class="navlink" href="/en/studies/">Studies</a></span><details class="gll-lang"><summary aria-label="Keel / Language / Nyelv: English"><span class="gll-cur"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-cur"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-cur)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg></span><svg class="chev" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="gll-menu"><a href="/kit/et/" hreflang="et" lang="et"><svg class="f" viewBox="0 0 33 21" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="33" height="21" fill="#fff"/><rect width="33" height="14" fill="#000"/><rect width="33" height="7" fill="#0072CE"/></svg><span>Eesti</span></a><a href="/kit/en/" hreflang="en" lang="en" aria-current="page"><svg class="f" viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><clipPath id="uk-en"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#uk-en)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></svg><span>English</span></a><a href="/kit/hu/" hreflang="hu" lang="hu"><svg class="f" viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="3" height="2" fill="#477050"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#CE2939"/></svg><span>Magyar</span></a></div></details><script>if(!window.__gllLang){window.__gllLang=1;document.addEventListener('click',function(e){document.querySelectorAll('details.gll-lang[open]').forEach(function(d){if(!d.contains(e.target))d.open=false})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.gll-lang[open]').forEach(function(d){d.open=false})})}</script><a class="cta-link" href="#get">Get the free guide</a></span>
 </div></header>
 
 <main>
@@ -348,14 +355,10 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
           <a href="6-reasons-people-skip-your-gym.pdf" download>6 reasons people skip your gym <span>PDF ↓</span></a>
         </div>
         <p class="fine">Start with “The short version” on page 2. It takes 2 minutes.</p>
-        <div class="callbox" id="callbox">
-          <b>Want Gym Lead Lab in your country?</b>
-          <p class="help">We run and pay for the ads, call every lead, and you only pay for new members. We're piloting in Estonia and Hungary first. Leave your number and we'll tell you when we open in your country. <a href="#founding">How it works →</a></p>
-          <label class="f" for="phone">Your phone number</label>
-          <input type="tel" id="phone" name="phone" autocomplete="tel" value="" placeholder="With country code, e.g. +44 7700 900123">
-          <div class="err" id="err2"></div>
-          <button type="button" class="btn" id="callme">Add me to the waitlist</button>
-          <p class="fine">We'll use your number only for this.</p>
+        <div class="callbox">
+          <b>Want more members in your gym?</b>
+          <p class="help">Join the waitlist, and we'll email you when we open for new gyms.</p>
+          <a class="btn" href="/en/">Join the waitlist →</a>
         </div>
       </div>
     </form>
@@ -415,73 +418,13 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
   </div>
 </div></section>
 
-<!-- CURRENT CAMPAIGN (change this section when the offer changes) -->
-<section class="band" id="founding"><div class="wrap">
-  <div class="eyebrow">Founding Gym Pilot · Estonia and Hungary</div>
-  <h2>Starting in Estonia and Hungary: <em>€0 upfront</em>, you pay us only for new members</h2>
-  <p class="sub">We're piloting with 5 gyms in Estonia and 5 in Hungary. Other countries: <a href="/en/">join the waitlist</a>, and we'll email you when we open there. We run the ads, pay the ad budget, call every lead and book their visit. You just welcome the people we book in. For each new member, you pay us two months of their membership fee. No new members, no invoice.</p>
-  <div class="offer">
-    <div class="box">
-      <h3>What we build for you</h3>
-      <ul>
-        <li>A lead page and trial offer on your website, or on ours if you don't have one</li>
-        <li>Reminders so interested people actually show up</li>
-        <li>Instagram and Facebook ads, with the ad budget paid by us</li>
-        <li>We call every lead and book their visit to your gym</li>
-      </ul>
-      <p style="margin:0 0 14px"><b>Your part:</b> welcome the people we book in. We do everything else. No long-term contract, and your lead list stays yours.</p>
-      <a class="btn" href="/en/">Join the waitlist →</a>
-    </div>
-    <div class="person">
-      <div class="top"><div class="av"><img src="assets/hain-sarg-avatar.png" alt="Hain Särg, founder of Gym Lead Lab"></div><div><b>Hain Särg</b><small>Founder, Gym Lead Lab</small></div></div>
-      <div class="creds">
-        <div><b>8</b><span>years in sales</span></div>
-        <div><b>15,000+</b><span>sales conversations</span></div>
-        <div><b>2,100+</b><span>sales made face to face</span></div>
-      </div>
-      <p>I've spent 8 years selling face to face and leading sales teams. Now I help gyms do the same: answer fast, guide people to a yes, and keep them coming.</p>
-      <div class="contact">
-        <a href="mailto:hain.sarg@gmail.com">✉ Email me</a>
-        <a id="c-wa" href="#" hidden>WhatsApp</a>
-        <a id="c-book" href="#book">Book a 15-minute call</a>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- BOOKING -->
-<section class="band" id="book"><div class="wrap">
-  <div class="book-head">
-    <div>
-      <div class="eyebrow">Talk to us</div>
-      <h2>Book a <em>15-minute call</em></h2>
-      <p class="sub">Prefer to talk it through? Pick a time that suits you. No obligation, and no hard sell.</p>
-      <div class="chips"><span>15 minutes</span><span>Free</span><span>No obligation</span></div>
-    </div>
-    <ul class="book-list"><li><span>We look at your gym and your numbers together</span></li><li><span>You hear where you're most likely losing members</span></li><li><span>If we can help, we explain how the campaign works</span></li></ul>
-  </div>
-  <div class="calcard">
-    <div class="bar"><span>Choose a day and time</span><small>Google Calendar</small></div>
-    <div class="calframe" id="cal">
-      <div class="calprev" aria-hidden="false">
-        <div class="grid"><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i><i class="x"></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></div>
-        <div class="slots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="cover"><button type="button" class="btn" id="cal-btn">Show available times</button><p>The calendar loads from Google when you click.</p></div>
-      </div>
-    </div>
-  </div>
-</div></section>
-
 <!-- FAQ -->
 <section class="band" id="faq"><div class="wrap">
   <div class="eyebrow">Questions</div>
   <h2>Before you <em>sign up</em></h2>
   <div class="faq">
-    <details><summary>Is the guide really free?</summary><p>Yes. You get it straight away, with no payment and no obligation. If you leave your phone number and tick the box, we'll call you once to talk about your gym. That's it.</p></details>
+    <details><summary>Is the guide really free?</summary><p>Yes. You get it straight away, with no payment and no obligation. If you tick the box, we'll also send you occasional tips.</p></details>
     <details><summary>Who is it for?</summary><p>Independent gyms, studios, personal trainers, boxing and martial arts gyms, yoga and Pilates studios, wherever you are.</p></details>
-    <details><summary>How does “only pay when you get a new member” work?</summary><p>For the 5 pilot gyms, there's no setup or monthly fee, and we pay the ad budget. For each person who comes through our ads and buys a paid membership or package within 60 days, you pay two months of their membership fee. Free or discounted trials don't count. After 90 days we offer you a price to continue, and you decide.</p></details>
-    <details><summary>Is there a contract?</summary><p>We agree the terms on a short call and put them in writing before anything starts, so you know exactly what you're signing up for.</p></details>
-    <details><summary>What do you need from me?</summary><p>Just welcome the people we book in, and mark in the system who joined. We do everything else.</p></details>
     <details><summary>What happens to my data?</summary><p>We use your email to send the guide, and only contact you further if you ticked the box for it. We never sell or share your details. <a href="#privacy">Read the privacy notice</a>.</p></details>
   </div>
 </div></section>
@@ -496,11 +439,9 @@ html.embed #get { margin: 0 !important; border-radius: 0 !important; box-shadow:
   <h2>Privacy notice</h2>
   <p>Gym Lead Lab is run by OÜ Eulers (registry code 14942836, Mäe tn 2a, Elva, Estonia). Contact: hain.sarg@gmail.com</p>
   <h3>What we collect and why</h3>
-  <p>Your email address, your phone number if you give it, and what you agreed to and when. We use your email to send you the Membership Growth Kit. We only send you further emails, or call or text you, if you ticked the box for it. You can withdraw your consent at any time by emailing hain.sarg@gmail.com or using the unsubscribe link in our emails. We never sell or share your details.</p>
+  <p>Your email address, your first name if you give it, and what you agreed to and when. We use your email to send you the Membership Growth Kit. We only send you further emails, or call or text you, if you ticked the box for it. You can withdraw your consent at any time by emailing hain.sarg@gmail.com or using the unsubscribe link in our emails. We never sell or share your details.</p>
   <h3>Who stores it</h3>
   <p>Your details are stored by the form service we use to receive sign-ups. This page loads fonts from Google Fonts, so your browser sends your IP address to Google. We don't use analytics or advertising cookies unless you accept them in the cookie banner.</p>
-  <h3>Booking calendar</h3>
-  <p>If you click “Show available times”, the booking calendar loads from Google Calendar, and Google receives your IP address and may set its own cookies. When you book a call, the details you enter there are processed by Google on our behalf so we can hold the appointment.</p>
   <h3>Cookies and measurement</h3>
   <p>We only use measuring tools, such as the Meta Pixel or Google Analytics, if you click “Accept” in the cookie banner. They tell us how many people visit and sign up, so we can improve our ads. If you click “No thanks”, none are loaded. You can change your choice at any time using the “Cookie settings” link at the bottom of the page.</p>
   <h3>How long we keep it, and your rights</h3>
@@ -548,14 +489,10 @@ const VARIANTS = {
 })();
 
 const form = document.getElementById('kit');
-const PREFIX = '';
 function show(n) {
   form.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s.dataset.step == n));
 }
 function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
-function validPhone(v) { return v.replace(/\D/g, '').length >= 7; }
-/* the phone field may start with the country code: on its own that counts as no number */
-function phoneValue() { const v = form.phone.value.trim(); return PREFIX && v.replace(/\D/g, '') === PREFIX ? '' : v; }
 
 form.addEventListener('submit', e => {
   e.preventDefault();
@@ -564,7 +501,7 @@ form.addEventListener('submit', e => {
   form.first_name.value = form.first_name.value.trim();
   document.getElementById('consent_time').value = new Date().toISOString();
   document.getElementById('consent_text').value = (form.consent_email.checked ? 'Agreed to: email tips | Shown in English: ' + form.consent_email.parentNode.textContent.trim() : 'Guide only, no marketing consent');
-  const fd = new FormData(form); fd.delete('phone');
+  const fd = new FormData(form);
   const btn = document.getElementById('submit');
   btn.disabled = true; btn.textContent = "Sending…";
   fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
@@ -572,38 +509,8 @@ form.addEventListener('submit', e => {
     .catch(() => { btn.disabled = false; btn.textContent = "Send me the guide"; document.getElementById('err1').textContent = 'Something went wrong. Please try again, or email hain.sarg@gmail.com.'; });
 });
 
-/* optional call request from the thank-you screen, sent as its own submission */
-const callBtn = document.getElementById('callme');
-callBtn.addEventListener('click', () => {
-  const v = phoneValue();
-  if (!v || !validPhone(v)) { document.getElementById('err2').textContent = 'That number looks too short.'; form.phone.focus(); return; }
-  document.getElementById('err2').textContent = '';
-  const fd = new FormData(form);
-  fd.set('phone', v);
-  fd.set('source', form.source.value + ' · waitlist');
-  fd.set('consent_phone', 'yes');
-  fd.set('consent_time', new Date().toISOString());
-  fd.set('consent_text', 'Asked to be contacted about the pilot: entered a phone number and clicked "' + callBtn.textContent + '"');
-  const label = callBtn.textContent;
-  callBtn.disabled = true; callBtn.textContent = "Sending…";
-  fetch(CONFIG.endpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
-    .then(r => { if (!r.ok) throw new Error(r.status); document.getElementById('callbox').innerHTML = "<b>Thanks! You're on the waitlist.</b>"; })
-    .catch(() => { callBtn.disabled = false; callBtn.textContent = label; document.getElementById('err2').textContent = 'Something went wrong. Please try again, or email hain.sarg@gmail.com.'; });
-});
-form.addEventListener('keydown', e => {
-  if (e.key === 'Enter' && e.target.id === 'phone') { e.preventDefault(); callBtn.click(); }
-});
-
-/* Booking calendar: loads from Google only when the visitor asks for it */
-const CAL_URL = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2iPp1fPHte90Xb-Nz9QLS_embHkGckCNi7suOZLlF20Fsg_YhO8lh2vAaoGCkLjhE0U7kTKeIC?gv=true';
-document.getElementById('cal-btn').addEventListener('click', () => {
-  const f = document.createElement('iframe');
-  f.src = CAL_URL + '&hl=en'; f.title = 'Booking calendar'; f.loading = 'lazy';
-  const box = document.getElementById('cal'); box.innerHTML = ''; box.appendChild(f);
-});
 
 /* Contact buttons */
-if (CONFIG.whatsappUrl) { const a = document.getElementById('c-wa'); a.href = CONFIG.whatsappUrl; a.hidden = false; }
 
 /* Consent-first tracking: nothing loads until the visitor clicks Accept */
 const CK = 'gll-cookie-choice';
