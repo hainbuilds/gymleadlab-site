@@ -5,9 +5,9 @@ S = {
 "et": dict(
  title="Miks inimesed trennis käimise lõpetavad", h1="Miks inimesed <span>trennis käimise lõpetavad</span>",
  desc="Ligi pooled liikmed lähevad esimese aasta jooksul ära. Kuus põhjust ja mida klubi saab teha. Põhineb Euroopa klubikettide aruannetel ja uuringutel.",
- eye="Gym Lead Labi uuring · Euroopa", card="Kuus põhjust, miks liige ära läheb, ja mida klubi saab teha. 20 Euroopa suure klubiketi aruanded ja 350 000 liikme andmed.", go="Vaata uuringut →",
- lead="Lugesime läbi 20 Euroopa suure klubiketi aruanded ja uuringud, mille taga on üle 350 000 liikme andmed. Noppisime välja kuus põhjust, miks minnakse. Enamiku vastu saab klubi midagi teha.",
- cap=("48 liiget sajast", "läheb esimese aasta jooksul ära.", "Briti klubide andmed, 2009–2012"), nav="Kuus põhjust", do="Mida teha",
+ eye="Gym Lead Labi uuring · Euroopa", card="Kuus põhjust, miks liige ära läheb, ja mida klubi saab teha. 20 Euroopa suure klubiketi aruanded ja 12,4 miljoni liikmesuse andmed.", go="Vaata uuringut →",
+ lead="Lugesime läbi 20 Euroopa suure klubiketi aruanded ja värsked uuringud. Suurim neist põhineb 12,4 miljoni liikmesuse andmetel. Noppisime välja kuus põhjust, miks minnakse. Enamiku vastu saab klubi midagi teha.",
+ cap=("46 liiget sajast", "läheb esimese aasta jooksul ära.", "38 riigi andmed, kõige rohkem Euroopast, 2024–2026"), nav="Kuus põhjust", do="Mida teha",
  r=[("Esimene kord lükkub edasi", "Iga kümnes, kes ostab liikmesuse internetist, ei jõua klubisse mitte kordagi. Kes jõuab kohale alles kahe nädala pärast, loobub palju tõenäolisemalt.", "Lepi esimene trenn kokku kohe liitumisel, kõige parem sama nädala sisse."),
     ("Tuju ja aeg saavad otsa", "Alguses kannab hoog. Siis tuleb kiire nädal ja järgmisel korral on juba raskem tulla. Kes käib iga nädal samal päeval ja kellaajal, jääb liikmeks keskmiselt kuus kuud kauemaks.", "Aita uuel liikmel valida kindel päev ja kellaaeg. Kui ta kaks nädalat ei käi, kirjuta talle."),
     ("Trennis ollakse üksi", "Kes leiab trennist sõbra, loobub 40% väiksema tõenäosusega. Üksi saalis käijat ei oota keegi ja puudumist ei märka ka keegi.", "Kutsu uued liikmed algajate gruppi ja tutvusta neid teistele."),
@@ -20,20 +20,20 @@ S = {
  v4=("Treeneri paar sõna liikmega", [("Peab oluliseks", "ligi 90%", 90, "lo"), ("Sai viimasel korral", "37%", 37, "hi")], "10 062 liiget ligi 200 Briti klubist. TRP 10 000, 2013."),
  v5=("Kui tõenäoliselt loobutakse", [("Trenn on mõnus", "1×", 43.5, "lo"), ("Trenn ei ole mõnus", "2,3×", 100, "hi")], "Liikmed, kes tulid trenni mõnu pärast. TRP 10 000, 2013."),
  v6=("Pidev järjekord ja treener, kes ei räägi", "üle 2×", "tõenäolisem, et liige loobub, kui siis, kui järjekordi pole ja treener räägib temaga regulaarselt.", "TRP 10 000, 2013."),
- nums="Kui kauaks liikmed jäävad", curve="Nelja aasta pärast on sajast alles kümme", cx=["alguses", "1 aasta", "2 aastat", "3 aastat", "4 aastat"],
- age=("Nooremad lähevad kiiremini", [("16–24-aastased", "50%", 50, ""), ("Üle 55-aastased", "66%", 66, "")], "Kui suur osa liikmetest on aasta pärast alles. 342 759 Briti klubiliikme andmed, 2009–2012."),
+ nums="Kui kauaks liikmed jäävad", curve="Mitu liiget sajast on alles", cx=["algus", "3 k", "6 k", "1 aasta", "2 aastat"],
+ age=("Kes käib tihti, jääb kauemaks", [("Alla korra nädalas", "11 kuud", 52, "lo"), ("Vähemalt 2 korda nädalas", "22 kuud", 100, "hi")], "Kui tihti käidi esimesed 12 nädalat ja kui kauaks tavaliselt jäädi. HFA, 12,4 miljonit liikmesust, 2026."),
  chains="Suured ketid täna", crow=[("Basic-Fit", "keskmine liige jääb", "24 kuud"), ("PureGym", "keskmine liige jääb", "20 kuud"), ("David Lloyd", "aastaga lahkub", "34%"), ("LifeFit", "aastaga lahkub", "34%")], chsrc="Kettide enda aruanded, 2025–2026. Igaüks mõõdab veidi isemoodi.",
  calc="Mida annab paar kuud kauem?", calcp="Uut liiget on raske leida. Vaata, palju toob klubile see, kui olemasolevad jäävad natuke kauemaks.",
  sl=("Uusi liikmeid kuus", "Kuupileti hind", "Mitu kuud kauem jäävad"), price=(62, 20, 200, 1), money="€", loc="et-EE",
  res=("Aastas toob see juurde umbes", "Aasta jooksul liitujaid", "Iga liige maksab juurde"), rnote="Umbkaudne arvutus, mitte lubadus. Uued liikmed aastas × kuupilet × lisakuud.",
- m1="Kuidas me seda uurisime?", m1p=["Käisime läbi 20 suure Euroopa klubiketi aastaaruanded, investoritele mõeldud esitlused ja kodulehed. Juurde võtsime avaldatud uuringud liikmete lahkumise kohta. Ise me liikmeid ei küsitlenud.", "Kõige suuremad uuringud on Suurbritanniast ja juba üle kümne aasta vanad. Põhjused korduvad ka uuemates kettide aruannetes, aga täpsed protsendid võivad täna olla teised.", "Uuringud näitavad, mis käib lahkumisega koos. See ei tõesta, et üks põhjustab teist. Klubist lahkunu võis ka lihtsalt teise klubisse minna."],
+ m1="Kuidas me seda uurisime?", m1p=["Käisime läbi 20 suure Euroopa klubiketi aastaaruanded, investoritele mõeldud esitlused ja kodulehed. Juurde võtsime avaldatud uuringud liikmete lahkumise kohta. Ise me liikmeid ei küsitlenud.", "Kui kauaks liikmed jäävad, näitab Health & Fitness Associationi 2026. aasta raport: 12,4 miljonit liikmesust 38 riigist, jaanuar 2024 kuni aprill 2026. Kõige rohkem andmeid on Euroopast, aga iga klubi ja riigi kohta need numbrid ei käi.", "Põhjused 3 kuni 6 toetuvad osalt Briti uuringule, mis on üle kümne aasta vana. Täpsed protsendid võivad täna olla teised.", "Uuringud näitavad, mis käib lahkumisega koos. See ei tõesta, et üks põhjustab teist. Klubist lahkunu võis ka lihtsalt teise klubisse minna."],
  m2="Kust numbrid pärit on?", nohtml="Ühegi nimetatud ettevõttega pole Gym Lead Lab seotud."),
 "en": dict(
  title="Why people stop going to the gym", h1="Why people stop <span>going to the gym</span>",
  desc="Almost half of members leave within a year. Six reasons, and what a gym can do about each. Based on European gym chain reports and published studies.",
- eye="Gym Lead Lab research · Europe", card="Six reasons members leave, and what a gym can do about each. From the reports of 20 big European chains and data on 350,000 members.", go="See the study →",
- lead="We read the reports of 20 big European gym chains, plus studies covering more than 350,000 members. We picked out six reasons people leave. A gym can do something about most of them.",
- cap=("48 members in 100", "leave within the first year.", "UK gym data, 2009–2012"), nav="Six reasons", do="What to do",
+ eye="Gym Lead Lab research · Europe", card="Six reasons members leave, and what a gym can do about each. From the reports of 20 big European chains and data on 12.4 million memberships.", go="See the study →",
+ lead="We read the reports of 20 big European gym chains, plus recent studies. The largest covers 12.4 million memberships. We picked out six reasons people leave. A gym can do something about most of them.",
+ cap=("46 members in 100", "leave within the first year.", "38 countries, Europe the largest share, 2024–2026"), nav="Six reasons", do="What to do",
  r=[("The first visit gets put off", "One in ten people who join online never walk in. Those who take longer than two weeks to make their first visit are much more likely to quit.", "Book the first visit while they're joining, ideally for the same week."),
     ("Motivation and time run out", "The start is easy. Then comes a busy week, and the next visit is harder. People who come on the same day and time every week stay six months longer on average.", "Help new members pick a fixed day and time. If they miss two weeks, message them."),
     ("They train alone", "Members who make a friend at the gym are 40% less likely to cancel. When you train alone, nobody is waiting for you and nobody notices you're gone.", "Invite new members to a beginners' group and introduce them to others."),
@@ -46,20 +46,20 @@ S = {
  v4=("A few words from a trainer", [("Members who value it", "nearly 90%", 90, "lo"), ("Got it on their last visit", "37%", 37, "hi")], "10,062 members of nearly 200 UK clubs. TRP 10,000, 2013."),
  v5=("How likely members are to cancel", [("Enjoys training", "1×", 43.5, "lo"), ("Doesn't enjoy it", "2.3×", 100, "hi")], "Members who came for the enjoyment. TRP 10,000, 2013."),
  v6=("Constant queues and a trainer who doesn't talk", "over 2×", "more likely to cancel than members who don't queue and whose trainer talks to them regularly.", "TRP 10,000, 2013."),
- nums="How long members stay", curve="After four years, ten in a hundred are left", cx=["start", "1 year", "2 years", "3 years", "4 years"],
- age=("Younger members leave sooner", [("Aged 16–24", "50%", 50, ""), ("Over 55", "66%", 66, "")], "Share of members still there after a year. Records of 342,759 UK gym members, 2009–2012."),
+ nums="How long members stay", curve="Members still there out of 100", cx=["start", "3 mo", "6 mo", "1 year", "2 years"],
+ age=("Members who come often stay longer", [("Less than once a week", "11 months", 52, "lo"), ("At least twice a week", "22 months", 100, "hi")], "How often they came in the first 12 weeks, and how long they typically stayed. HFA, 12.4 million memberships, 2026."),
  chains="The big chains today", crow=[("Basic-Fit", "average member stays", "24 months"), ("PureGym", "average member stays", "20 months"), ("David Lloyd", "leave in a year", "34%"), ("LifeFit", "leave in a year", "34%")], chsrc="The chains' own reports, 2025–2026. Each measures it slightly differently.",
  calc="What are a few more months worth?", calcp="New members are hard to find. See what it brings in when the ones you have stay a little longer.",
  sl=("New members a month", "Monthly price", "Extra months they stay"), price=(50, 15, 200, 1), money="€", loc="en-IE",
  res=("That adds about, per year", "People joining in a year", "Each member pays an extra"), rnote="A rough estimate, not a promise. New members a year × monthly price × extra months.",
- m1="How did we study this?", m1p=["We went through the annual reports, investor presentations and websites of 20 big European gym chains, and added published studies on why members leave. We didn't survey members ourselves.", "The largest studies are from the UK and are more than ten years old. The same reasons show up in newer chain reports, but the exact percentages may be different today.", "The studies show what goes together with leaving. They don't prove that one causes the other. Someone who left a gym may also have joined another one."],
+ m1="How did we study this?", m1p=["We went through the annual reports, investor presentations and websites of 20 big European gym chains, and added published studies on why members leave. We didn't survey members ourselves.", "How long members stay comes from the Health & Fitness Association's 2026 report: 12.4 million memberships in 38 countries, January 2024 to April 2026. Europe has the largest share of the data, but the numbers don't describe every gym or country.", "Reasons 3 to 6 rely partly on a UK study that is more than ten years old. The exact percentages may be different today.", "The studies show what goes together with leaving. They don't prove that one causes the other. Someone who left a gym may also have joined another one."],
  m2="Where are the numbers from?", nohtml="Gym Lead Lab isn't affiliated with any of the companies named."),
 "hu": dict(
  title="Miért hagyják abba az emberek az edzést?", h1="Miért hagyják abba <span>az emberek az edzést?</span>",
  desc="A tagok közel fele egy éven belül távozik. Hat ok, és hogy mit tehet ellene egy edzőterem. Európai láncok jelentései és kutatások alapján.",
- eye="Gym Lead Lab kutatás · Európa", card="Hat ok, amiért a tagok elmennek, és hogy mit tehet ellene egy edzőterem. 20 nagy európai lánc jelentései és 350 000 tag adatai alapján.", go="Megnézem a kutatást →",
- lead="Átnéztük 20 nagy európai edzőteremlánc jelentéseit, és olyan kutatásokat, amelyek több mint 350 000 tag adataira épülnek. Hat okot emeltünk ki, amiért a tagok elmennek. A legtöbb ellen lehet tenni.",
- cap=("100 tagból 48", "az első évben távozik.", "Brit klubok adatai, 2009–2012"), nav="Hat ok", do="Mit tehetsz",
+ eye="Gym Lead Lab kutatás · Európa", card="Hat ok, amiért a tagok elmennek, és hogy mit tehet ellene egy edzőterem. 20 nagy európai lánc jelentései és 12,4 millió tagság adatai alapján.", go="Megnézem a kutatást →",
+ lead="Átnéztük 20 nagy európai edzőteremlánc jelentéseit és a friss kutatásokat. A legnagyobb 12,4 millió tagság adataira épül. Hat okot emeltünk ki, amiért a tagok elmennek. A legtöbb ellen lehet tenni.",
+ cap=("100 tagból 46", "az első évben távozik.", "38 ország adatai, a legtöbb Európából, 2024–2026"), nav="Hat ok", do="Mit tehetsz",
  r=[("Az első edzés egyre csúszik", "Aki online vesz bérletet, minden tizedik esetben egyszer sem megy el. Aki csak két hét után jut el először, sokkal nagyobb eséllyel hagyja abba.", "Beszéljétek meg az első edzést már a belépéskor, lehetőleg még arra a hétre."),
     ("Elfogy a kedv és az idő", "Az elején könnyű. Aztán jön egy zsúfolt hét, és legközelebb már nehezebb elindulni. Aki minden héten ugyanazon a napon, ugyanabban az időben jár, átlagosan hat hónappal tovább marad.", "Segíts az új tagnak fix napot és időpontot választani. Ha két hétig nem jön, írj neki."),
     ("Egyedül edzenek", "Aki barátra talál az edzőteremben, 40%-kal kisebb eséllyel mondja le a bérletét. Aki egyedül edz, azt senki sem várja, és a hiánya sem tűnik fel senkinek.", "Hívd meg az új tagokat egy kezdő csoportba, és mutasd be őket a többieknek."),
@@ -72,19 +72,19 @@ S = {
  v4=("Pár szó az edzőtől", [("Fontosnak tartja", "közel 90%", 90, "lo"), ("Legutóbb megkapta", "37%", 37, "hi")], "10 062 tag közel 200 brit klubból. TRP 10 000, 2013."),
  v5=("Mekkora eséllyel mondják le", [("Élvezi az edzést", "1×", 43.5, "lo"), ("Nem élvezi", "2,3×", 100, "hi")], "Olyan tagok, akik a mozgás öröméért jöttek. TRP 10 000, 2013."),
  v6=("Állandó sorban állás, és az edző sem szól hozzájuk", "több mint 2×", "akkora eséllyel mondják le, mint azok, akiknek nem kell várniuk, és akikkel az edző rendszeresen beszélget.", "TRP 10 000, 2013."),
- nums="Meddig maradnak a tagok", curve="Négy év után százból tízen maradnak", cx=["kezdés", "1 év", "2 év", "3 év", "4 év"],
- age=("A fiatalabbak hamarabb elmennek", [("16–24 évesek", "50%", 50, ""), ("55 év felettiek", "66%", 66, "")], "A tagok ekkora része van még ott egy év után. 342 759 brit klubtag adatai, 2009–2012."),
+ nums="Meddig maradnak a tagok", curve="Száz tagból ennyien vannak még ott", cx=["kezdés", "3 hó", "6 hó", "1 év", "2 év"],
+ age=("Aki gyakran jár, tovább marad", [("Hetente egynél kevesebbszer", "11 hónap", 52, "lo"), ("Legalább heti kétszer", "22 hónap", 100, "hi")], "Milyen gyakran jártak az első 12 hétben, és jellemzően meddig maradtak. HFA, 12,4 millió tagság, 2026."),
  chains="A nagy láncok ma", crow=[("Basic-Fit", "egy átlagos tag marad", "24 hónap"), ("PureGym", "egy átlagos tag marad", "20 hónap"), ("David Lloyd", "egy év alatt távozik", "34%"), ("LifeFit", "egy év alatt távozik", "34%")], chsrc="A láncok saját jelentései, 2025–2026. Mindegyik kicsit máshogy méri.",
  calc="Mennyit ér pár plusz hónap?", calcp="Új tagot nehéz találni. Nézd meg, mennyit hoz, ha a meglévők kicsit tovább maradnak.",
  sl=("Új tagok havonta", "Havi bérlet ára", "Ennyi hónappal maradnak tovább"), price=(20000, 5000, 60000, 500), money="Ft", loc="hu-HU",
  res=("Ez évente körülbelül ennyit hoz", "Egy év alatt csatlakozik", "Egy tag ennyivel fizet többet"), rnote="Becslés, nem ígéret. Új tagok évente × havi bérlet × plusz hónapok.",
- m1="Hogyan vizsgáltuk?", m1p=["Átnéztük 20 nagy európai edzőteremlánc éves jelentéseit, befektetői prezentációit és weboldalait, és hozzávettük a tagok távozásáról megjelent kutatásokat. Mi magunk nem kérdeztünk meg tagokat.", "A legnagyobb kutatások brit adatokra épülnek, és több mint tízévesek. Az okok az újabb jelentésekben is visszatérnek, de a pontos százalékok ma mások lehetnek.", "A kutatások azt mutatják, mi jár együtt a távozással. Azt nem bizonyítják, hogy az egyik okozza a másikat. Aki elment egy teremből, akár egy másikba is átmehetett."],
+ m1="Hogyan vizsgáltuk?", m1p=["Átnéztük 20 nagy európai edzőteremlánc éves jelentéseit, befektetői prezentációit és weboldalait, és hozzávettük a tagok távozásáról megjelent kutatásokat. Mi magunk nem kérdeztünk meg tagokat.", "Hogy meddig maradnak a tagok, azt a Health & Fitness Association 2026-os jelentése mutatja: 12,4 millió tagság 38 országból, 2024 januárjától 2026 áprilisáig. A legtöbb adat Európából származik, de a számok nem írnak le minden termet és országot.", "A 3–6. ok részben egy több mint tízéves brit kutatásra épül. A pontos százalékok ma mások lehetnek.", "A kutatások azt mutatják, mi jár együtt a távozással. Azt nem bizonyítják, hogy az egyik okozza a másikat. Aki elment egy teremből, akár egy másikba is átmehetett."],
  m2="Honnan vannak a számok?", nohtml="A Gym Lead Lab egyik említett céggel sem áll kapcsolatban."),
 }
 
 HCM = "https://www.healthclubmanagement.co.uk/health-club-management-features/"
 SOURCES = [
- ("48%, 342 759", "Paul Bedford, The National Retention Report, UK 2013", HCM + "Retention-series-Attention-retention/28332"),
+ ("46%, 78 / 66 / 54 / 36, 11 / 22", "Health & Fitness Association (Paul Bedford), 2026 Global Retention Report", "https://www.healthandfitness.org/global-fitness-study-finds-54-of-members-remain-active-after-one-year/"),
  ("40%, 37%, 90%, 2.3×, 2×", "Melvyn Hillsdon, TRP 10,000, UK 2013–2014", HCM + "What-do-10000-members-say/29553"),
  ("10%, 2 / 5, 6", "Hillsdon & Bedford, 2017", HCM + "Did-you-know…/31620"),
  ("45%, 35%, 25%", "SATS, Treningsrapporten 2026 (Verian, n = 4002)", "https://satsgroup.com/wp-content/uploads/2025/12/Treningsrapporten-2026_Norge.pdf"),
@@ -110,13 +110,13 @@ CSS = """
 
 def curve_svg(l):
     """Members still there out of 100, by year. The study's own picture (cards, opening, share image)."""
-    s, vals, xs = S[l], (100, 52, 24, 14, 10), (26, 107, 188, 269, 350)
+    s, vals, xs = S[l], (100, 78, 66, 54, 36), (26, 66.5, 107, 188, 350)  # x = months 0, 3, 6, 12, 24
     pts = [(x, 262 - v * 2.2) for x, v in zip(xs, vals)]
     line = " ".join(f"{x},{y:g}" for x, y in pts)
-    marks = "".join(f'<circle cx="{x}" cy="{y:g}" r="{8 if i == 1 else 5.5}" fill="{"#C6F432" if i == 1 else "#3E7BFA"}" stroke="#0E1524" stroke-width="3"/>'
-                    f'<text x="{x + (10 if i == 0 else 4)}" y="{y - 15:g}" text-anchor="{"start" if i < 4 else "middle"}" font-size="{30 if i == 1 else 19}" font-weight="600" fill="#fff">{v}</text>'
+    marks = "".join(f'<circle cx="{x}" cy="{y:g}" r="{8 if i == 3 else 5.5}" fill="{"#C6F432" if i == 3 else "#3E7BFA"}" stroke="#0E1524" stroke-width="3"/>'
+                    f'<text x="{x + (10 if i == 0 else 4)}" y="{y - 15:g}" text-anchor="{"start" if i < 4 else "middle"}" font-size="{30 if i == 3 else 19}" font-weight="600" fill="#fff">{v}</text>'
                     for i, ((x, y), v) in enumerate(zip(pts, vals)))
-    labels = "".join(f'<text x="{x}" y="288" text-anchor="{"start" if i == 0 else "middle"}" font-size="13" fill="#94A3B8">{t}</text>' for i, (x, t) in enumerate(zip([12] + list(xs[1:]), s["cx"])))
+    labels = "".join(f'<text x="{x}" y="288" text-anchor="middle" font-size="13" fill="#94A3B8">{t}</text>' for i, (x, t) in enumerate(zip(xs, s["cx"])))
     return (f'<svg class="curve" viewBox="0 0 380 300" role="img" aria-label="{s["curve"]}: ' + ", ".join(f"{t} {v}" for t, v in zip(s["cx"], vals)) + '">'
             f'<defs><linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E7BFA" stop-opacity=".5"/><stop offset="1" stop-color="#3E7BFA" stop-opacity=".04"/></linearGradient></defs>'
             f'<polygon points="26,262 {line} 350,262" fill="url(#cg)"/><line x1="12" y1="262" x2="372" y2="262" stroke="#94A3B8" stroke-opacity=".35"/>'
